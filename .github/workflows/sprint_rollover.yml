@@ -3,7 +3,7 @@ name: Sprint rollover
 # to the current sprint
 on:
   schedule:
-    - cron: '0 1 * * *' # Daily, shortly after sprints change at midnight UTC
+    - cron: "0 4 * * 6" # 04:00 UTC every Saturday
   workflow_dispatch:
     inputs:
       dry_run:
