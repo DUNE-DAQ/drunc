@@ -16,29 +16,23 @@ permissions: {}
 jobs:
   track_prs_drunc_internal:
     name: Add new pull request to DRUNC Internal project
+    # Allows the dunedaqbot job to skip where necessary: PRs from forks and runs inside forks
+    # do not receive the bot token (BOT_CI_ISSUES), so skip instead of failing.
+    if: github.event.pull_request.head.repo.full_name == 'DUNE-DAQ/drunc'
+
     runs-on: ubuntu-latest
     permissions:
       contents: read # Check out the scripts
       pull-requests: write # Assign the PR author
-    env:
-      # Bot secrets are required for writing to a PR. If running from a fork, the bot token will not be available.
-      HAS_BOT_TOKEN: ${{ secrets.BOT_CI_ISSUES != '' }}
     steps:
-      - name: Note skipped project tracking
-        if: ${{ env.HAS_BOT_TOKEN != 'true' }}
-        run: echo "::notice::BOT_CI_ISSUES is not available; skipping DRUNC Internal project tracking"
-
       - uses: actions/checkout@v4
-        if: ${{ env.HAS_BOT_TOKEN == 'true' }}
         with:
           persist-credentials: false
 
       - uses: ./.github/actions/setup-scripts
-        if: ${{ env.HAS_BOT_TOKEN == 'true' }}
 
       # Add the pull request to the DRUNC Internal project and sets its fields
       - name: Add PR to DRUNC Internal and set its fields
-        if: ${{ env.HAS_BOT_TOKEN == 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.BOT_CI_ISSUES }} # Bot token with org project access
         run: python .github/scripts/track_new_pr_drunc_internal.py

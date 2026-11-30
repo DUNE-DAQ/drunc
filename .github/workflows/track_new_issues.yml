@@ -7,11 +7,18 @@ on:
 jobs:
   track_issues_dispatch:
     name: Add new issue to DUNE DAQ project
+    # Allows the dunedaqbot job to skip where necessary: PRs from forks and runs inside forks
+    # do not receive the bot token (BOT_CI_ISSUES), so skip instead of failing.
+    if: github.event.pull_request.head.repo.full_name == 'DUNE-DAQ/drunc'
+
     uses: DUNE-DAQ/.github/.github/workflows/track_new_issues.yml@develop
     secrets:
       BOT_CI_ISSUES: ${{ secrets.BOT_CI_ISSUES }}
 
   track_issues_drunc_project:
+    # Allows the dunedaqbot (BOT_CI_ISSUES) job to skip where necessary: runs inside forks
+    # do not receive the bot token, so skip instead of failing.
+    if: github.repository == 'DUNE-DAQ/drunc'
     runs-on: ubuntu-latest
     steps:
       - name: Add issue to drunc project

@@ -23,29 +23,23 @@ permissions: {}
 jobs:
   sync_draft_status:
     name: Set DRUNC Internal status from draft state
+    # Allows the dunedaqbot job to skip where necessary: PRs from forks and runs inside forks
+    # do not receive the bot token (BOT_CI_ISSUES), so skip instead of failing.
+    if: github.event.pull_request.head.repo.full_name == 'DUNE-DAQ/drunc'
+
     runs-on: ubuntu-latest
     permissions:
       contents: read # Check out the scripts
-    env:
-      # Bot secrets are required for writing to a PR. If running from a fork, the bot token will not be available.
-      HAS_BOT_TOKEN: ${{ secrets.BOT_CI_ISSUES != '' }}
     steps:
-      - name: Note skipped status sync
-        if: ${{ env.HAS_BOT_TOKEN != 'true' }}
-        run: echo "::notice::BOT_CI_ISSUES is not available; skipping DRUNC Internal status sync"
-
       - uses: actions/checkout@v4
-        if: ${{ env.HAS_BOT_TOKEN == 'true' }}
         with:
           # Do not use the default GITHUB_TOKEN
           persist-credentials: false
 
       - uses: ./.github/actions/setup-scripts
-        if: ${{ env.HAS_BOT_TOKEN == 'true' }}
 
       # Set the pull request's Status on the DRUNC Internal project
       - name: Set DRUNC Internal status
-        if: ${{ env.HAS_BOT_TOKEN == 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.BOT_CI_ISSUES }} # Bot token with org project access
         run: python .github/scripts/sync_pr_draft_status.py

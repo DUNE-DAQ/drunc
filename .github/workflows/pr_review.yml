@@ -11,7 +11,13 @@ permissions:
 
 jobs:
   enforce-draft-if-new:
-    if: ( github.event.action == 'opened' || github.event.action == 'reopened' ) && !github.event.pull_request.draft
+    # Allows the dunedaqbot job to skip where necessary: PRs from forks and runs inside forks
+    # do not receive the bot token (BOT_CI_ISSUES), so skip instead of failing.
+    if: >-
+      github.event.pull_request.head.repo.full_name == 'DUNE-DAQ/drunc'
+      && ( github.event.action == 'opened' || github.event.action == 'reopened' )
+      && !github.event.pull_request.draft
+
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
