@@ -973,7 +973,8 @@ class Controller(ControllerServicer):
             ]
             if failed_children:
                 response.fsm_flag = FSMResponseFlag.FSM_FAILED
-                self.stateful_node.to_error()
+                # TODO: decide if we put the parent in error
+                # self.stateful_node.to_error()
                 self.log.error(
                     f"FSM command '{command_name}' failed on: {', '.join(failed_children)}",
                     extra=self.handlerconf.ERS,
