@@ -55,9 +55,7 @@ class RunControl(abc.ABC, RunControlServicer):
         self.name = "run_control"  # TODO Skeleton: needs to update
         self.session_config = SessionConfig()
         self.override_logs = True
-        self.process_manager_address: str | None = None
         self.process_manager_driver: ProcessManagerDriver | None = None
-        self.controller_address: str | None = None
         self.controller_driver: ControllerDriver | None = None
 
         dach = DummyAuthoriserConfHandler.from_pyobject(
@@ -343,21 +341,24 @@ class RunControl(abc.ABC, RunControlServicer):
                 message=message,
             )
 
-        self.controller_address = self.process_manager_driver.controller_address
+        ctrl_address = self.process_manager_driver.controller_address
 
-        if not self.controller_address:
-            self.log.error("Could not understand where the controller is!")
-            # TODO: add error handling here
-            return
+        if not ctrl_address:
+            session_query = ProcessQuery(session=self.session_config.session_name)
+            result = self.process_manager_driver.kill(session_query)
+            message = "Could not understand where the controller is!"
+            self.log.error(message)
+            return RCBootResponse(
+                token=request.token,
+                name=self.name,
+                flag=ResponseFlag.FAILED,
+                message=message,
+            )
 
-        self.log.debug(f"Controller endpoint is '{self.controller_address}'")
+        self.log.debug(f"Controller endpoint is '{ctrl_address}'")
         self.log.debug("Connecting the unified_shell to the controller endpoint")
 
-        self.controller_driver = ControllerDriver(
-            self.controller_address, request.token
-        )
-
-        # TODO: add error handling here
+        self.controller_driver = ControllerDriver(ctrl_address, request.token)
 
         return RCBootResponse(
             token=request.token,
@@ -373,16 +374,10 @@ class RunControl(abc.ABC, RunControlServicer):
         self.log.info("PM address received: %s", request.address)
 
         address_raw: ParseResult = urlparse(request.address)
-        self.process_manager_address = (
-            str(address_raw.netloc) if address_raw.netloc is not None else ""
-        )
-        self.process_manager_address = resolve_localhost_to_hostname(
-            self.process_manager_address
-        )
+        pm_address = str(address_raw.netloc) if address_raw.netloc is not None else ""
+        pm_address = resolve_localhost_to_hostname(pm_address)
 
-        self.process_manager_driver = ProcessManagerDriver(
-            self.process_manager_address, request.token
-        )
+        self.process_manager_driver = ProcessManagerDriver(pm_address, request.token)
 
         self.log.debug("made process manager driver")
 
@@ -473,7 +468,6 @@ class RunControl(abc.ABC, RunControlServicer):
         # Note we're using kill here!
         result = self.process_manager_driver.kill(session_query)
 
-        self.controller_address = None
         self.controller_driver = None
 
         return result
