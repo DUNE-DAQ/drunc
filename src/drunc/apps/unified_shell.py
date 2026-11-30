@@ -1,7 +1,9 @@
+import traceback
+
 from drunc.unified_shell.context import UnifiedShellContext
 from drunc.unified_shell.shell import unified_shell
 from drunc.utils.utils import get_logger, get_root_logger
-import traceback
+
 
 def main() -> None:
     context = UnifiedShellContext()

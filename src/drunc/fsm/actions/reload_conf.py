@@ -1,18 +1,11 @@
-from os import environ
-from typing import Optional
 from pathlib import Path
-
-
+from typing import Optional
 
 import conffwk
-from sh import Command, ErrorReturnCode  # type: ignore[import-untyped]
 
 from drunc.exceptions import DruncSetupException
 from drunc.fsm._protocols import ContextProtocol, InitConfigurationProtocol
 from drunc.fsm.core import FSMAction
-from drunc.fsm.exceptions import ThreadPinningFailed
-from drunc.process_manager.oks_parser import collect_apps
-from drunc.process_manager.utils import get_rte_script
 from drunc.utils.utils import get_logger
 
 
@@ -66,4 +59,3 @@ class ReloadConf(FSMAction):
             check_existence = check_existence,
             _input_data=_input_data
         )
-

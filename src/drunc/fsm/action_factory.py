@@ -13,6 +13,7 @@ from drunc.fsm._protocols import (
 from drunc.fsm.actions.db_run_registry import DBRunRegistry
 from drunc.fsm.actions.file_logbook import FileLogbook
 from drunc.fsm.actions.file_run_registry import FileRunRegistry
+from drunc.fsm.actions.reload_conf import ReloadConf
 from drunc.fsm.actions.some_test_action import SomeTestAction
 from drunc.fsm.actions.thread_pinning import ThreadPinning
 from drunc.fsm.actions.timing.master_send_fl_command import MasterSendFLCommand
@@ -20,7 +21,6 @@ from drunc.fsm.actions.trigger_rate_specifier import TriggerRateSpecifier
 from drunc.fsm.actions.user_provided_run_number import UserProvidedRunNumber
 from drunc.fsm.actions.usvc_elisa_logbook import ElisaLogbook
 from drunc.fsm.actions.usvc_provided_run_number import UsvcProvidedRunNumber
-from drunc.fsm.actions.reload_conf import ReloadConf
 
 
 class FSMActionFactory:
