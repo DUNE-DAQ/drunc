@@ -11,7 +11,8 @@ on:
         type: boolean
         default: true
 
-# Remove the default GITHUB_TOKEN permissions
+# Remove the default GITHUB_TOKEN permissions to use least privilege access.
+# This works generically for all workflows, so can be duplicated for other repos should they choose to use smaller project tracking boards.
 permissions: {}
 
 # Make sure only one instance of this workflow runs at a time
