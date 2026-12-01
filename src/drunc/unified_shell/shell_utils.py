@@ -1,4 +1,7 @@
 import functools
+import logging
+import multiprocessing as mp
+import time
 from collections.abc import Sequence
 from typing import Protocol, cast
 
@@ -243,3 +246,32 @@ def generate_fsm_sequence_command(
     )(cmd_fn_with_obj)
 
     return cmd, format_name_for_cli(sequence.id)
+
+
+def stop_internal_pm(pm_process: mp.Process, log: logging.Logger) -> None:
+    """
+    Stop the internal process manager, sending SIGKILL if it does not exit in time.
+
+    Args:
+        pm_process: The internal process manager process.
+        log: Logger to report the shutdown on.
+
+    Returns:
+        None
+    """
+
+    # Ask the process manager to shut down and wait for it to exit.
+    start = time.monotonic()
+    pm_process.terminate()  # Send a SIGTERM to the pm_process
+    pm_process.join(timeout=10.0)
+
+    # Exceeding the timeout means the process manager is stuck, so force it to exit.
+    if pm_process.is_alive():
+        log.warning(
+            f"Process manager did not exit within {10.0:.0f}s, sending SIGKILL."
+        )
+        pm_process.kill()  # Send a SIGKILL
+        pm_process.join()  # Block until the process is dead
+        return
+
+    log.debug(f"Process manager exited in {time.monotonic() - start:.2f}s")

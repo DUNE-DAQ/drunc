@@ -63,7 +63,10 @@ from drunc.unified_shell.commands import (
     terminate,
 )
 from drunc.unified_shell.context import UnifiedShellMode
-from drunc.unified_shell.shell_utils import generate_fsm_sequence_command
+from drunc.unified_shell.shell_utils import (
+    generate_fsm_sequence_command,
+    stop_internal_pm,
+)
 from drunc.utils.configuration import OKSKey
 from drunc.utils.grpc_utils import ServerUnreachable
 from drunc.utils.utils import (
@@ -337,9 +340,10 @@ def unified_shell(
                 f"{ctx.obj.pm_process.exitcode}"
             )
 
-        if ctx.obj.pm_process.is_alive():
-            ctx.obj.pm_process.terminate()
-            ctx.obj.pm_process.join()
+        # Only the internal process manager is owned by this shell; an external one
+        # has no pm_process.
+        if internal_pm and ctx.obj.pm_process.is_alive():
+            stop_internal_pm(ctx.obj.pm_process, ctx.obj.log)
 
         sys.exit(1)
     ctx.obj.log.debug("Communication with the process manager verified successfully")
@@ -561,15 +565,7 @@ def unified_shell(
 
         # Remove the process manager
         if internal_pm:
-            ctx.obj.pm_process.terminate()  # Send a SIGTERM to the pm_process
-            ctx.obj.pm_process.join(timeout=10)  # Block continuing execution for 10s
-            if ctx.obj.pm_process.is_alive():
-                ctx.obj.log.info(
-                    "Process manager did not exit in time, terminating forcefully."
-                )
-                ctx.obj.pm_process.kill()  # Send a SIGKILL
-                ctx.obj.pm_process.join()  # Block until the process is dead
-            ctx.obj.log.debug("Process manager terminated")
+            stop_internal_pm(ctx.obj.pm_process, ctx.obj.log)
 
         ctx.obj.log.info("[green]unified_shell exited successfully[/green]")
         logging.shutdown()
