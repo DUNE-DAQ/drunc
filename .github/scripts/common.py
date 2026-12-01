@@ -1,6 +1,5 @@
 """
-Constants and helpers shared by the scripts that keep pull requests up to date on the
-DRUNC Internal project board (track_new_pr_drunc_internal.py and sync_pr_draft_status.py).
+Constants and helpers shared by the github workflow scripts.
 """
 
 from __future__ import annotations
@@ -13,11 +12,11 @@ from pathlib import Path
 
 from lib_github_api import RoutingError, append_summary
 
-ORG = "DUNE-DAQ"
+ORG = "DUNE-DAQ" # GitHub organization for the project
 
-PROJECT_NUMBER = 8  # DRUNC Internal
+PROJECT_NUMBER = 8  # DRUNC Internal project number
 
-STATUS_FIELD = "Status"
+STATUS_FIELD = "Status" # Name of the status field in the DRUNC Internal project board
 
 # Matches "In Progress", "In progress", "🏗 In progress", ...
 IN_PROGRESS = re.compile(r"in progress$", re.IGNORECASE)
@@ -29,6 +28,8 @@ READY_FOR_REVIEW = re.compile(r"ready for review$", re.IGNORECASE)
 def option_matching(field: dict, predicate: Callable[[str], bool]) -> dict:
     """
     Return the first single-select option whose name satisfies `predicate`.
+    
+    This function selects options as either issues or PRs based on the predicate.
 
     Args:
         field (dict): The project field containing single-select options.
@@ -37,16 +38,21 @@ def option_matching(field: dict, predicate: Callable[[str], bool]) -> dict:
     Returns:
         dict: The first option that satisfies the predicate.
     """
+
+    # Iterate over the options in the field and return the first one that matches the
+    # predicate.
     for option in field.get("options") or []:
         if predicate(option["name"]):
             return option
+
+    # If no matching option is found, raise a RoutingError with the available options.
     names = ", ".join(repr(option["name"]) for option in field.get("options") or [])
     raise RoutingError(f"No matching option in '{field['name']}' (options: {names})")
 
 
 def pull_request_from_event() -> dict:
     """
-    Read the pull request from the Actions event payload.
+    Read the pull request from the github Actions event payload.
 
     Args:
         None

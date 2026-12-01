@@ -14,13 +14,21 @@ from lib_graphql_queries import FIELD_QUERY, ITEMS_QUERY, MOVE_MUTATION
 
 
 def sprint_end(sprint: dict) -> date:
-    """Return the exclusive end date of a sprint (start + duration days)."""
+    """
+    Return the exclusive end date of a sprint (start + duration days).
+
+    Args:
+        sprint: dict, the sprint data containing startDate and duration.
+
+    Returns:
+        date: The exclusive end date of the sprint.
+    """
     return date.fromisoformat(sprint["startDate"]) + timedelta(days=sprint["duration"])
 
 
 def pick_sprints(sprints: list[dict], today: date) -> tuple[dict, dict] | str:
     """
-    Return (previous, current) sprints for today, or a reason nothing should move.
+    Retrieve the current and previous sprints relative to today.
 
     The current sprint is the one with start <= today < end. The previous sprint is the
     most recent one that has already ended (end <= today).
@@ -31,7 +39,7 @@ def pick_sprints(sprints: list[dict], today: date) -> tuple[dict, dict] | str:
 
     Returns:
         tuple[dict, dict] | str: A tuple of (previous, current) sprints if found,
-                                    otherwise a string explaining why nothing should move.
+        otherwise a string explaining why nothing should move.
     """
 
     # Sort sprints by start date to determine the current and previous sprints.
@@ -60,7 +68,7 @@ def pick_sprints(sprints: list[dict], today: date) -> tuple[dict, dict] | str:
 
 def is_unfinished(item: dict) -> bool:
     """
-    Treat an item as unfinished unless its Status contains "Done".
+    Check if an item is unfinished based on its status containing "Done".
 
     Args:
         item: dict, the item to check.
@@ -75,6 +83,12 @@ def is_unfinished(item: dict) -> bool:
 def items_to_move(items: list[dict], previous_id: str) -> list[dict]:
     """
     Select unarchived, unfinished items assigned to the previous sprint.
+
+    Filters are defined as
+        - The item is not archived (isArchived is False).
+        - The item is assigned to the previous sprint (sprint.iterationId matches
+            previous_id).
+        - The item is unfinished (status does not contain "Done").
 
     Args:
         items: list[dict], the list of all items to filter.
@@ -93,7 +107,17 @@ def items_to_move(items: list[dict], previous_id: str) -> list[dict]:
 
 
 def item_label(item: dict) -> str:
-    """Describe an item for logs and the step summary."""
+    """
+    Describe an item (issue or PR) for logs and the step summary.
+
+    Format the item as a markdown link with its title and URL if available.
+    
+    Args:
+        item: dict, the item to describe.
+
+    Returns:
+        str: A string describing the item for logs and the step summary.
+    """
     content = item.get("content") or {}
     title = content.get("title") or item["id"]
     url = content.get("url")
@@ -113,7 +137,8 @@ def fetch_sprint_field(
         field_name: str, the name of the sprint field.
 
     Returns:
-        tuple[str, str, list[dict]]: The project ID, sprint field ID, and all sprints (past and upcoming).
+        tuple[str, str, list[dict]]: The project ID, sprint field ID, and all sprints 
+        (past and upcoming).
 
     """
     # Fetch the project and sprint field information from GitHub.
@@ -145,7 +170,7 @@ def fetch_sprint_field(
 
 def fetch_items(api: GitHubApi, project_id: str, field_name: str) -> list[dict]:
     """
-    Fetch every item on the project, following GraphQL pagination.
+    Fetch every item (issues and PRs) on the project, following GraphQL pagination.
 
     Args:
         api: GitHubApi, the API client to use for GraphQL requests.
@@ -188,7 +213,7 @@ def move_item(
     api: GitHubApi, project_id: str, field_id: str, item_id: str, iteration_id: str
 ) -> None:
     """
-    Assign one project item to the given sprint.
+    Move a project item to the specified sprint iteration.
 
     Args:
         api: GitHubApi, the API client to use for GraphQL requests.
