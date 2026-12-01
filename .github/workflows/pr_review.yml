@@ -21,9 +21,15 @@ jobs:
 
       - uses: ./.github/actions/setup-scripts
 
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.DRUNC_DRAFTER_APP_ID }}
+          private-key: ${{ secrets.DRUNC_DRAFTER_APP_KEY }}
+
       - name: Convert to draft
         env:
-          GITHUB_TOKEN: ${{ secrets.DRUNC_DRAFTER }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: python .github/scripts/convert_to_draft.py
 
