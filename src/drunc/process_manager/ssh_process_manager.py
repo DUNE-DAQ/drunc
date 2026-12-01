@@ -73,6 +73,25 @@ class SSHProcessManager(ProcessManager):
         # stores the exit statuses for all dead processes by uuid
         self.archived_exit_statuses: dict[str, ExitStatus] = {}
 
+    def _shutdown_impl(self) -> None:
+        """
+        Release all resources owned by the SSH process manager.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+        # Stop opmon publishing first.
+        super()._shutdown_impl()
+
+        # Shut down the lifetime manager
+        try:
+            self.ssh_lifetime_manager.shutdown()
+        except Exception as e:
+            self.log.error(f"Failed to shut down the SSH lifetime manager: {e}")
+
     def _build_process_instance(
         self,
         uuid: str,
@@ -588,9 +607,13 @@ class SSHProcessManager(ProcessManager):
             ProcessInstanceList containing status of killed/crashed processes
         """
         if query.names:
-            self.log.info(f"[red]Killing[/] {', '.join(query.names)} in session [green]{query.session}[/]")
+            self.log.info(
+                f"[red]Killing[/] {', '.join(query.names)} in session [green]{query.session}[/]"
+            )
         else:
-            self.log.info(f"[red]Killing all processes[/] in session [green]{query.session}[/]")
+            self.log.info(
+                f"[red]Killing all processes[/] in session [green]{query.session}[/]"
+            )
 
         if self.boot_request:
             uuids = ProcessManager._match_processes_against_query(

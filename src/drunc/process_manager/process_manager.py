@@ -169,6 +169,33 @@ class ProcessManager(abc.ABC, ProcessManagerServicer):
     def __del__(self) -> None:
         self.stop_opmon_publishing()
 
+    def shutdown(self) -> None:
+        """
+        Release process manager owned resources after the gRPC server has stopped.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+        self._shutdown_impl()
+
+    def _shutdown_impl(self) -> None:
+        """
+        Release the resources owned by the process manager.
+
+        Subclasses that own further resources override this and call the parent
+        implementation.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+        self.stop_opmon_publishing()
+
     def stop_opmon_publishing(self, timeout_s: float = 1.0) -> None:
         """
         Stop the opmon publishing thread, waiting at most `timeout_s` for it to exit.
