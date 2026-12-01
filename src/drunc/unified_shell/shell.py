@@ -562,9 +562,9 @@ def unified_shell(
         # Remove the process manager
         if internal_pm:
             ctx.obj.pm_process.terminate()  # Send a SIGTERM to the pm_process
-            ctx.obj.pm_process.join(timeout=2)  # Block continuing execution for 2s
+            ctx.obj.pm_process.join(timeout=10)  # Block continuing execution for 10s
             if ctx.obj.pm_process.is_alive():
-                ctx.obj.log.warning(
+                ctx.obj.log.info(
                     "Process manager did not exit in time, terminating forcefully."
                 )
                 ctx.obj.pm_process.kill()  # Send a SIGKILL
