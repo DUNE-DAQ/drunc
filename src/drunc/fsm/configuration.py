@@ -83,6 +83,7 @@ class FSMConfHandler(ConfHandler):
                     seq.add_callback(
                         action=self.actions[a.name],
                         mandatory=a.name in pre.mandatory,
+                        method_name = a.method_name,
                     )    
                 arguments += seq.get_arguments()
             self.pre_transitions[tr] = seq
@@ -100,6 +101,7 @@ class FSMConfHandler(ConfHandler):
                     seq.add_callback(
                         action=self.actions[a.name],
                         mandatory=a.name in post.mandatory,
+                        method_name = a.method_name
                     )    
                 arguments += seq.get_arguments()
             self.post_transitions[tr] = seq
