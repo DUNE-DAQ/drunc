@@ -235,7 +235,7 @@ class K8sProcessManager(ProcessManager):
         # Process UUID -> Kubernetes pod UID (metadata.uid) of the process's
         # current pod. None while a (re)boot is in progress. Lets the watcher
         # drop events from the process's old pods.
-        self._pod_uid_by_uuid: dict[str, str | None] = {}
+        self._pod_uid_by_process_uuid: dict[str, str | None] = {}
         # Guards inserts/deletes on boot_request against concurrent iteration
         self.boot_request_lock = threading.Lock()
         # Boot requests of processes killed by name/uuid, kept (like the SSH
@@ -396,7 +396,7 @@ class K8sProcessManager(ProcessManager):
         """
         self.log.debug(f"notify_termination called for '{proc_uuid}'.")
         # None if no pod was ever created for this boot
-        pod_uid = self._pod_uid_by_uuid.get(proc_uuid)
+        pod_uid = self._pod_uid_by_process_uuid.get(proc_uuid)
 
         # Only record/publish each pod's termination once. The batch
         # confirmation below must still run: a pod that already exited (and was
@@ -485,9 +485,9 @@ class K8sProcessManager(ProcessManager):
         Returns:
             True if the event should be handled, False if it is from a replaced pod.
         """
-        if proc_uuid not in self._pod_uid_by_uuid:
+        if proc_uuid not in self._pod_uid_by_process_uuid:
             return True
-        return self._pod_uid_by_uuid[proc_uuid] == pod_uid
+        return self._pod_uid_by_process_uuid[proc_uuid] == pod_uid
 
     def is_alive(self, podname: str, session: str) -> bool:
         """
@@ -1818,7 +1818,7 @@ class K8sProcessManager(ProcessManager):
             pod_uid = self._execute_pod_creation_api(session, podname, pod_manifest)
             proc_uuid = tree_labels.get(f"uuid.{self.drunc_label}")
             if proc_uuid:
-                self._pod_uid_by_uuid[proc_uuid] = pod_uid
+                self._pod_uid_by_process_uuid[proc_uuid] = pod_uid
 
             # Create associated service
             self._create_associated_service(
@@ -2320,7 +2320,7 @@ class K8sProcessManager(ProcessManager):
 
         # Ignore watch events for this process until its new pod exists, so a
         # late event from the pod being replaced on restart is not counted.
-        self._pod_uid_by_uuid[uuid] = None
+        self._pod_uid_by_process_uuid[uuid] = None
 
         # Resource Creation (Namespace, Pod, Labels)
         self._prepare_namespace(session)
@@ -2810,7 +2810,7 @@ class K8sProcessManager(ProcessManager):
                     killed_br = self.boot_request.pop(proc_uuid)
                     if keep_for_restart:
                         self._killed_boot_requests[proc_uuid] = killed_br
-                    pod_uid = self._pod_uid_by_uuid.pop(proc_uuid, None)
+                    pod_uid = self._pod_uid_by_process_uuid.pop(proc_uuid, None)
                     with self._pending_deletion_lock:
                         self._notified_pod_uids.discard(pod_uid)
 
@@ -2895,7 +2895,7 @@ class K8sProcessManager(ProcessManager):
         with self.boot_request_lock:
             for pi in dead:
                 self.boot_request.pop(pi.uuid.uuid, None)
-                self._pod_uid_by_uuid.pop(pi.uuid.uuid, None)
+                self._pod_uid_by_process_uuid.pop(pi.uuid.uuid, None)
                 self.final_exit_codes.pop(pi.uuid.uuid, None)
         for pi in dead:
             meta = pi.process_description.metadata
