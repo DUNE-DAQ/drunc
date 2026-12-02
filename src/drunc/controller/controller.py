@@ -45,7 +45,7 @@ from druncschema.opmon.generic_pb2 import RunInfo
 from druncschema.request_response_pb2 import ResponseFlag
 from druncschema.token_pb2 import Token
 from google.protobuf.message import Message
-from google.rpc import code_pb2, error_details_pb2
+from google.rpc import error_details_pb2
 from grpc import ServicerContext
 
 from drunc.authoriser.configuration import DummyAuthoriserConfHandler
@@ -63,7 +63,7 @@ from drunc.controller.utils import (
     get_detector_name,
     get_status_message,
 )
-from drunc.exceptions import ChildCommandException, DruncException
+from drunc.exceptions import DruncException
 from drunc.fsm.actions.utils import get_dotdrunc_json
 from drunc.fsm.configuration import FSMConfHandler
 from drunc.fsm.exceptions import (
@@ -79,6 +79,78 @@ from drunc.utils.grpc_utils import (
 from drunc.utils.utils import get_logger
 
 T = TypeVar("T")
+
+
+def _structured_error_details(
+    error: Exception,
+) -> tuple[str, list[Message], bool] | None:
+    """Return (message, rich details, unhandled) if the error carries structured details.
+
+    These are gRPC errors (or errors wrapping one) and DruncExceptions. ``unhandled``
+    is True when a child reported an unhandled failure. Returns None for anything else.
+    """
+    # ServerUnreachable wraps the original gRPC error, which holds the remote
+    # status and rich details. Need to follow the cause chain to recover them.
+    cause: BaseException | None = error
+    while cause is not None and not isinstance(cause, grpc.RpcError):
+        cause = cause.__cause__
+
+    if cause is not None:
+        rich = extract_grpc_rich_error(cause)
+        details = [detail for detail in rich.details if isinstance(detail, Message)]
+        # UNKNOWN is what gRPC reports for a handler exception the server interceptor
+        # did not catch. The interceptor marks the crashes it does catch with
+        # UNEXPECTED_SERVER_ERROR (code INTERNAL, which ordinary DruncExceptions
+        # also use, so the code alone is not enough).
+        unhandled = rich.code == "UNKNOWN" or any(
+            isinstance(detail, error_details_pb2.ErrorInfo)
+            and detail.domain == "drunc"
+            and detail.reason == "UNEXPECTED_SERVER_ERROR"
+            for detail in details
+        )
+        return rich.message, details, unhandled
+    if isinstance(error, DruncException):
+        return str(error), error.rich_details, False
+    return None
+
+
+def populate_response_error(
+    response, error: Exception, log, *, where: str, log_extra=None
+) -> None:
+    """Attach a failure to a response, without touching its children.
+
+    Errors with structured details (gRPC errors, DruncExceptions) keep their message
+    and rich details, and are flagged DRUNC_EXCEPTION_THROWN, or
+    UNHANDLED_EXCEPTION_THROWN if a child reported an unhandled failure. Anything else
+    is flagged UNHANDLED_EXCEPTION_THROWN with a generic message, and the traceback
+    goes to the logs.
+    """
+    structured_error_details = _structured_error_details(error)
+    if structured_error_details is not None:
+        message, details, unhandled = structured_error_details
+        message = f"Failure {where}: {message}"
+        log.error(message, extra=log_extra)
+        response.flag = (
+            ResponseFlag.UNHANDLED_EXCEPTION_THROWN
+            if unhandled
+            else ResponseFlag.DRUNC_EXCEPTION_THROWN
+        )
+    else:
+        message = f"Unexpected failure {where}; check controller logs"
+        log.exception(message, extra=log_extra)
+        response.flag = ResponseFlag.UNHANDLED_EXCEPTION_THROWN
+        details = [
+            error_details_pb2.ErrorInfo(
+                reason="UNEXPECTED_SERVER_ERROR",
+                domain="drunc",
+                metadata={"message": message},
+            )
+        ]
+    response.error.CopyFrom(
+        ResponseError(
+            message=message, details=[pack_to_any(detail) for detail in details]
+        )
+    )
 
 
 class Controller(ControllerServicer):
@@ -521,54 +593,14 @@ class Controller(ControllerServicer):
     def _populate_response_error(
         self, response, error: Exception, command_name: str, *, log_extra=None
     ) -> None:
-        """Populate common error fields without changing children or command state."""
-        if isinstance(error, DruncException):
-            self.log.error(f"Command '{command_name}' failed: {error}", extra=log_extra)
-            response.flag = ResponseFlag.DRUNC_EXCEPTION_THROWN
-            error_message = str(error)
-            error_details = error.rich_details
-        else:
-            self.log.exception(
-                f"Unexpected failure executing command '{command_name}'",
-                extra=log_extra,
-            )
-            response.flag = ResponseFlag.UNHANDLED_EXCEPTION_THROWN
-            error_message = (
-                f"Unexpected failure executing command '{command_name}' on "
-                f"'{self.name}'; check controller logs"
-            )
-            error_details = [
-                error_details_pb2.ErrorInfo(
-                    reason="UNEXPECTED_SERVER_ERROR",
-                    domain="drunc",
-                    metadata={"message": error_message},
-                )
-            ]
-        # populate the protobuf
-        response.error.CopyFrom(
-            ResponseError(
-                message=error_message,
-                details=[pack_to_any(detail) for detail in error_details],
-            )
+        """Populate the error fields of this controller's own response."""
+        populate_response_error(
+            response,
+            error,
+            self.log,
+            where=f"executing command '{command_name}' on '{self.name}'",
+            log_extra=log_extra,
         )
-
-    @staticmethod
-    def _child_error_response(
-        child: ChildNode,
-        failure_response: Callable[[ChildNode], T],
-        flag: int,
-        message: str,
-        details: list[Message],
-    ) -> T:
-        response = failure_response(child)
-        response.flag = flag
-        response.error.CopyFrom(
-            ResponseError(
-                message=message,
-                details=[pack_to_any(detail) for detail in details],
-            )
-        )
-        return response
 
     @staticmethod
     def propagate_concurrently(
@@ -587,11 +619,10 @@ class Controller(ControllerServicer):
             indices: Optional list of indices selecting which entries from
                 ``child_list`` to execute.
             failure_response: Factory creating an empty typed response for a
-                child whose call failed. When given, gRPC errors, DruncExceptions
-                (including timeouts) and unexpected exceptions are downgraded to
-                that response with the failure details in its ``error`` field, so
-                sibling responses are kept. When omitted, expected failures are
-                raised as ChildCommandException and others are re-raised as is.
+                child whose call failed. When given, any exception from a child
+                (including timeouts) is downgraded to that response, with the
+                failure details in its ``error`` field, so sibling responses are
+                kept. When omitted, exceptions are re-raised as is.
 
         Returns:
             List of responses from each child.
@@ -602,84 +633,13 @@ class Controller(ControllerServicer):
             try:
                 return child_callable(child, target)
             except Exception as error:
-                if not isinstance(error, (grpc.RpcError, DruncException)):
-                    if failure_response is None:
-                        raise  # if no failure_response provided, just reraise
-                    log.exception(
-                        "Unexpected failure contacting child '%s': %s",
-                        child.name,
-                        error,
-                    )
-                    message = (
-                        f"Unexpected failure contacting child '{child.name}'. "
-                        "Check controller logs"
-                    )
-                    return Controller._child_error_response(
-                        child,
-                        failure_response,
-                        ResponseFlag.UNHANDLED_EXCEPTION_THROWN,
-                        message,
-                        [
-                            error_details_pb2.ErrorInfo(
-                                reason="UNEXPECTED_SERVER_ERROR",
-                                domain="drunc",
-                                metadata={"child_name": child.name, "message": message},
-                            )
-                        ],
-                    )
-
-                # ServerUnreachable may wrap the original gRPC error, which contains the original status
-                # code and rich details. ServerUnreachable contains none so this has to recover them
-                rpc_error: BaseException | None = error
-                while rpc_error is not None and not isinstance(
-                    rpc_error, grpc.RpcError
-                ):
-                    rpc_error = rpc_error.__cause__
-
-                if rpc_error is not None:
-                    rich = extract_grpc_rich_error(rpc_error)
-                    child_details = [
-                        detail for detail in rich.details if isinstance(detail, Message)
-                    ]
-                    child_code = rich.code
-                    child_message = rich.message
-                else:  # fall back to the local's exception own rich details
-                    child_details = error.rich_details
-                    child_code = code_pb2.Code.Name(error.grpc_error_code)
-                    child_message = str(error)
-
-                child_error = ChildCommandException(
-                    child_name=child.name,
-                    child_details=child_details,
-                    child_code=child_code,
-                    child_message=child_message,
-                )
-
-                # If we don't want the response to be degraded just reraise the error
-                # but now this is done as a ChildCommandException, which contains more details
                 if failure_response is None:
-                    raise child_error from error
-
-                # Separate unexpected server errors from handled DRUNC exceptions.
-                unexpected_failure = any(
-                    isinstance(detail, error_details_pb2.ErrorInfo)
-                    and detail.domain == "drunc"
-                    and detail.reason == "UNEXPECTED_SERVER_ERROR"
-                    for detail in child_error.specialised_details
+                    raise
+                response = failure_response(child)
+                populate_response_error(
+                    response, error, log, where=f"contacting child '{child.name}'"
                 )
-                log.error(str(child_error))
-
-                # if unexpected failure, set flag to ResponseFlag.UNHANDLED_EXCEPTION_THROWN
-                # else DRUNC_EXCEPTION_THROWN
-                return Controller._child_error_response(
-                    child,
-                    failure_response,
-                    ResponseFlag.UNHANDLED_EXCEPTION_THROWN
-                    if unexpected_failure
-                    else ResponseFlag.DRUNC_EXCEPTION_THROWN,
-                    str(child_error),
-                    child_error.rich_details,
-                )
+                return response
 
         selected_child_list = (
             child_list if indices is None else [child_list[i] for i in indices]
