@@ -2,6 +2,8 @@ name: Bot token check
 # Reusable check for whether a bot token secret is available to this run. PRs from forks
 # and runs inside forks do not receive repository secrets, so jobs that need the token
 # should depend on this and skip if the token is required. 
+# Works by writing "$GITHUB_OUTPUT" and have the relevant jobs check for 
+#  needs.bot_token.outputs.available == 'true'
 
 on:
   workflow_call:
