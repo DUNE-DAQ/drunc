@@ -1,0 +1,58 @@
+name: Sprint rollover
+# Moves unfinished items from the DRUNC Internal project board from the previous sprint
+# to the current sprint
+on:
+  schedule:
+    - cron: "0 4 * * 6" # 04:00 UTC every Saturday
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: List the items that would move without changing anything
+        type: boolean
+        default: true
+
+# Remove the default GITHUB_TOKEN permissions to use least privilege access.
+# This works generically for all workflows, so can be duplicated for other repos should they choose to use smaller project tracking boards.
+permissions: {}
+
+# Make sure only one instance of this workflow runs at a time
+concurrency:
+  group: sprint-rollover
+  cancel-in-progress: false
+
+jobs:
+  # Allows the dunedaqbot jobs to skip where necessary: PRs from forks and runs inside
+  # forks do not receive the bot token (BOT_CI_ISSUES), so skip instead of failing.
+  bot_token:
+    uses: ./.github/workflows/bot_token_check.yml
+    with:
+      token-name: BOT_CI_ISSUES
+    secrets:
+      token: ${{ secrets.BOT_CI_ISSUES }}
+
+  rollover:
+    needs: bot_token
+    if: needs.bot_token.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read # Only needed to check out the script
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Prepare the environment and scripts for the sprint rollover job
+      - uses: ./.github/actions/setup-scripts
+
+      - name: Move unfinished items from the previous sprint to the current sprint
+        env:
+          GITHUB_TOKEN: ${{ secrets.BOT_CI_ISSUES }} # Use the bot token for CI issues
+          ORG: DUNE-DAQ
+          PROJECT_NUMBER: 8 # Specify which project should be scraped, this is the ID of the DRUNC Internal project
+          SPRINT_FIELD: Sprint
+          DRY_RUN: ${{ github.event_name == 'schedule' || inputs.dry_run }}
+          # Commented out to allow this workflow to run a couple of times through cron without changing the project
+          # board to validate functionality. Will be reinstated start of 2027.
+          # DRY_RUN: ${{ inputs.dry_run || false }} 
+        run: python .github/scripts/sprint_rollover.py

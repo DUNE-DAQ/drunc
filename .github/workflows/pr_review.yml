@@ -10,8 +10,21 @@ permissions:
   pull-requests: write
 
 jobs:
+  # Allows the dunedaqbot jobs to skip where necessary: PRs from forks and runs inside
+  # forks do not receive the bot token (DRUNC_DRAFTER), so skip instead of failing.
+  bot_token:
+    uses: ./.github/workflows/bot_token_check.yml
+    with:
+      token-name: DRUNC_DRAFTER
+    secrets:
+      token: ${{ secrets.DRUNC_DRAFTER }}
+
   enforce-draft-if-new:
-    if: ( github.event.action == 'opened' || github.event.action == 'reopened' ) && !github.event.pull_request.draft
+    needs: bot_token
+    if: >-
+      needs.bot_token.outputs.available == 'true'
+      && ( github.event.action == 'opened' || github.event.action == 'reopened' )
+      && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
