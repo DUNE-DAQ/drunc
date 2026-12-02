@@ -1,5 +1,4 @@
 import os
-from pathlib import Path
 from typing import Optional
 
 import conffwk
@@ -7,7 +6,7 @@ import conffwk
 from drunc.exceptions import DruncSetupException
 from drunc.fsm._protocols import ContextProtocol, InitConfigurationProtocol
 from drunc.fsm.core import FSMAction
-from drunc.utils.utils import file_is_read_only, get_logger
+from drunc.utils.utils import get_logger
 
 
 class ReloadConf(FSMAction):
