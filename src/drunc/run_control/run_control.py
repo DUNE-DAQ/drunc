@@ -344,10 +344,10 @@ class RunControl(abc.ABC, RunControlServicer):
         ctrl_address = self.process_manager_driver.controller_address
 
         if not ctrl_address:
-            session_query = ProcessQuery(session=self.session_config.session_name)
-            result = self.process_manager_driver.kill(session_query)
-            message = "Could not understand where the controller is!"
+            message = "Controller address not found. Killing Process Manager."
             self.log.error(message)
+            session_query = ProcessQuery(session=self.session_config.session_name)
+            self.process_manager_driver.kill(session_query)
             return RCBootResponse(
                 token=request.token,
                 name=self.name,
