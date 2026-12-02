@@ -154,7 +154,7 @@ class K8sPodWatcherThread(threading.Thread):
                         )
 
                         self.pm.notify_termination(
-                            proc_uuid, metadata.uid, exit_code, reason, session
+                            proc_uuid, exit_code, reason, session
                         )
 
             except ApiException as e:
@@ -377,26 +377,26 @@ class K8sProcessManager(ProcessManager):
     def notify_termination(
         self,
         proc_uuid: str,
-        pod_uid: str | None,
         exit_code: int,
         reason: str,
         session: str,
     ) -> None:
         """
-        Callback for when a pod terminates.
+        Callback for when the current pod of a process terminates.
 
         Updates the final exit code, and signals the waiting kill_and_wait()
-        batch (if any) once every uuid in it is confirmed.
+        batch (if any) once every uuid in it is confirmed. Events from replaced
+        pods are filtered out by the watcher (see _is_current_pod).
 
         Args:
             proc_uuid: The process UUID of the terminated process.
-            pod_uid: The Kubernetes pod UID (metadata.uid) of the terminated
-                pod, or None if no pod was ever created for this boot.
             exit_code: The integer exit code of the terminated pod.
             reason: A string describing the termination reason (e.g. 'GracefulShutdown', 'PodDeleted').
             session: The Kubernetes namespace (session) the pod belonged to.
         """
         self.log.debug(f"notify_termination called for '{proc_uuid}'.")
+        # None if no pod was ever created for this boot
+        pod_uid = self._pod_uid_by_uuid.get(proc_uuid)
 
         # Only record/publish each pod's termination once. The batch
         # confirmation below must still run: a pod that already exited (and was
@@ -2703,11 +2703,7 @@ class K8sProcessManager(ProcessManager):
                         f'{pd.metadata.name}" (UUID {proc_uuid}); confirming directly.'
                     )
                     self.notify_termination(
-                        proc_uuid,
-                        self._pod_uid_by_uuid.get(proc_uuid),
-                        -1,
-                        "PodDeleted",
-                        pd.metadata.session,
+                        proc_uuid, -1, "PodDeleted", pd.metadata.session
                     )
 
             with self._pending_deletion_lock:
