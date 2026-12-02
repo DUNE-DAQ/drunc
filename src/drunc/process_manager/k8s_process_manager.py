@@ -412,11 +412,31 @@ class K8sProcessManager(ProcessManager):
         if first_notification and proc_uuid in self.boot_request:
             # Get the exit data, and compose a message for tty viewing
             self.final_exit_codes[proc_uuid] = exit_code
-            meta = self.boot_request[proc_uuid].process_description.metadata
-            end_str = f"Pod '{meta.name}' (session: '{session}', user: '{meta.user}', uuid: {proc_uuid}) terminated with exit code {exit_code}. Reason: {reason}"
+            br = self.boot_request[proc_uuid]
+            meta = br.process_description.metadata
+            self.log.debug(f"Pod '{meta.name}' termination reason: {reason}")
+
+            # Same wording as the SSH process manager. Pods stopped by the
+            # process manager were killed through their PID 1 (the preStop hook
+            # sends SIGQUIT to C++ apps); other terminations are unexpected.
+            if proc_uuid in self.expected_dead_applications:
+                how = "by the process manager"
+                if exit_code == 0 and self._stops_with_sigquit(
+                    meta.name, compute_role_from_boot_request(br)
+                ):
+                    self.log.info(
+                        f"Remote process {proc_uuid} terminated gracefully "
+                        "following SIGQUIT signal."
+                    )
+            else:
+                how = "unexpectedly"
 
             # Publish this information
-            self.log.info(end_str)
+            self.log.info(
+                f"Process '{meta.name}' (session: '{session}', user: '{meta.user}') "
+                f"was terminated {how} through the remote pid. "
+                f"Reported exit code: {exit_code}."
+            )
 
             # If the terminated pod was the LCS for its session, remove all LCS
             # state for this session. A partial reset (e.g. only is_booted=False)
@@ -521,6 +541,22 @@ class K8sProcessManager(ProcessManager):
         return (
             tree_labels.get(role_key) == "infrastructure-applications"
             and "local-connection-server" in podname
+        )
+
+    def _stops_with_sigquit(self, podname: str, role: str) -> bool:
+        """
+        Check if a pod gets the preStop hook sending SIGQUIT to its PID 1, i.e.
+        it runs a C++ DAQ app (not a controller nor the local connection server).
+
+        Args:
+            podname: The name of the pod.
+            role: The role of the process (see compute_role_from_boot_request).
+
+        Returns:
+            True if the pod is stopped with SIGQUIT, False otherwise.
+        """
+        return "controller" not in role and not self._is_local_connection_server(
+            {f"role.{self.drunc_label}": role}, podname
         )
 
     def _is_root_controller(self, tree_labels: dict[str, str]) -> bool:
@@ -1320,9 +1356,7 @@ class K8sProcessManager(ProcessManager):
 
         # Lifecycle Hooks
         lifecycle_hook = None
-        if "controller" not in tree_labels[
-            "role." + self.drunc_label
-        ] and not self._is_local_connection_server(tree_labels, podname):
+        if self._stops_with_sigquit(podname, tree_labels["role." + self.drunc_label]):
             self.log.debug(
                 f"'{podname}' identified as a C++ app, adding preStop hook with SIGQUIT."
             )
@@ -2682,8 +2716,16 @@ class K8sProcessManager(ProcessManager):
                 for proc_uuid in unconfirmed:
                     self._pending_deletion_batches.pop(proc_uuid, None)
 
-            if unconfirmed:
-                self.log.warning(f"Timeout. Remaining: {unconfirmed}")
+            # Same wording and level as the SSH process manager
+            for proc_uuid in unconfirmed:
+                if proc_uuid not in self.boot_request:
+                    continue
+                meta = self.boot_request[proc_uuid].process_description.metadata
+                self.log.info(
+                    f"Process '{meta.name}' (session: '{meta.session}', user: "
+                    f"'{meta.user}') did not terminate within timeout of "
+                    f"{wait_timeout} seconds."
+                )
 
         # Execute staged shutdown
         all_pods = []
