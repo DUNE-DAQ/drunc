@@ -119,9 +119,7 @@ dunerc_commands = f"""
     boot <config_data_file> local-1x1-config {daq_session_name}_in_parent_dir -e ..
     echo test_boot_with_specified_path_done
 
-    echo cleanup
     terminate
-    echo cleanup_done
 
     """.split()
 
