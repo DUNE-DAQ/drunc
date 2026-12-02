@@ -108,7 +108,7 @@ class ReloadConf(FSMAction):
         
         return _input_data
 
- def pre_conf(
+    def pre_conf(
             self,
             _input_data: dict[str, object],
             _context: ContextProtocol, 
