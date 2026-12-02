@@ -355,10 +355,30 @@ class RunControl(abc.ABC, RunControlServicer):
                 message=message,
             )
 
-        self.log.debug(f"Controller endpoint is '{ctrl_address}'")
-        self.log.debug("Connecting the unified_shell to the controller endpoint")
+        self.log.info(f"Creating driver for root controller at '{ctrl_address}'.")
 
+        # Create driver for root controller.
         self.controller_driver = ControllerDriver(ctrl_address, request.token)
+
+        self.log.debug("Controller driver created.")
+
+        try:
+            # Check that Controller.describe works.
+            ctrl_response = self.controller_driver.describe()
+        except Exception as e:
+            # TODO: revisit after gRPC error-handling is done.
+            message = f"Could not connect to root controller: {e}"
+            self.log.error(message)
+            session_query = ProcessQuery(session=self.session_config.session_name)
+            self.process_manager_driver.kill(session_query)
+            return RCBootResponse(
+                token=request.token,
+                name=self.name,
+                flag=ResponseFlag.FAILED,
+                message=message,
+            )
+
+        self.log.info(f"Connected to controller: {ctrl_response.name}")
 
         return RCBootResponse(
             token=request.token,
