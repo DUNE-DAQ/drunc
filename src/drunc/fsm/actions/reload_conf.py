@@ -102,9 +102,10 @@ class ReloadConf(FSMAction):
         db.get_dal(class_name="Session", uid=session)
 
         # Add the information in the data sent to Applications
-        block = _input_data["reload_configuration"]
+        block = dict()
         block["confspec"] = file_path
-        block["session"] = session
+        block["session"] = session        
+        _input_data["reload_configuration"]=block
         
         return _input_data
 
