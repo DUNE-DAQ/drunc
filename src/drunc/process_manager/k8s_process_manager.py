@@ -389,7 +389,7 @@ class K8sProcessManager(ProcessManager):
         pods are filtered out by the watcher (see _is_current_pod).
 
         Args:
-            proc_uuid: The process UUID of the terminated process.
+            proc_uuid: UUID of the terminated process.
             exit_code: The integer exit code of the terminated pod.
             reason: A string describing the termination reason (e.g. 'GracefulShutdown', 'PodDeleted').
             session: The Kubernetes namespace (session) the pod belonged to.
@@ -480,7 +480,7 @@ class K8sProcessManager(ProcessManager):
 
         Args:
             proc_uuid: The process UUID, read from the pod's uuid label.
-            pod_uid: The Kubernetes pod UID (metadata.uid) of the pod in the event.
+            pod_uid: The event's pod UID.
 
         Returns:
             True if the event should be handled, False if it is from a replaced pod.
