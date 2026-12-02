@@ -16,7 +16,7 @@ class ReloadConf(FSMAction):
         self.log = get_logger("controller.iface.reload-conf")
         self.conf_dict = {p.name: p.value for p in configuration.parameters}
 
-    def get_full_db_path(self, file: str) -> bool:
+    def get_full_db_path(self, file: str) -> str:
         """
          Find the path of the DB
      
@@ -79,6 +79,7 @@ class ReloadConf(FSMAction):
 
         # Prefer the first writable match
         returned_path = unique_matched_files[0]
+        return returned_path
         
 
 
