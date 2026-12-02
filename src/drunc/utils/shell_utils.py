@@ -4,7 +4,6 @@ import abc
 import getpass
 import logging
 import os
-import sys
 from collections.abc import MutableMapping
 from typing import Any
 
@@ -13,7 +12,7 @@ from druncschema.token_pb2 import Token
 from rich.console import Console
 
 from drunc.controller.controller_driver import ControllerDriver
-from drunc.exceptions import DruncShellException
+from drunc.exceptions import DruncSetupException, DruncShellException
 from drunc.process_manager.process_manager_driver import ProcessManagerDriver
 from drunc.utils.utils import get_logger, resolve_localhost_to_hostname
 
@@ -331,13 +330,23 @@ def check_and_cd_execution_path(
     Raises:
         SystemExit: If the execution path is not a writable directory.
     """
-    if execution_path:
-        if not os.path.isdir(execution_path) or not os.access(execution_path, os.W_OK):
-            log.error(
-                f"[red]Execution path '{execution_path}' is not a writable directory[/red]"
-            )
-            sys.exit(1)
-        log.info(f"[green]Changing execution path to '{execution_path}'[/green]")
-        os.chdir(execution_path)
-    else:
+    # If no execution path is provided, use the default path (current working directory).
+    if execution_path is None:
         log.debug("[green]No execution path provided, using the default path[/green]")
+        return
+
+    # Check if the execution path exists.
+    if not os.path.isdir(execution_path):
+        raise DruncSetupException(
+            f"[red]Requested execution path '{execution_path}' is not a directory[/red]"
+        )
+
+    # Check if the execution path is writable.
+    if not os.access(execution_path, os.W_OK):
+        raise DruncSetupException(
+            f"[red]Execution path '{execution_path}' is not a writable directory[/red]"
+        )
+
+    # Change the current working directory to the execution path.
+    log.info(f"[green]Changing execution path to '{execution_path}'[/green]")
+    os.chdir(execution_path)

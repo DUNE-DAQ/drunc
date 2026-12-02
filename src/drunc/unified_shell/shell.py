@@ -283,7 +283,7 @@ def unified_shell(
                 # sigint gets sent to the PM, so we need to ignore it, otherwise everytime the user ctrl-c on the shell, the PM goes down
                 "generated_port": port,
                 "running_mode": running_mode,
-                "execution_path": execution_path,
+                "execution_path": None,
             },
         )
         ctx.obj.pm_process.start()
