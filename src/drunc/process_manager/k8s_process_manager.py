@@ -923,28 +923,20 @@ class K8sProcessManager(ProcessManager):
                     sleep(self.restart_cleanup_polling)
                     continue
 
-                is_port_conflict = False
-
-                # Check for 422="Unprocessable Entity" or 409="Conflict" status
-                if e.status == 422 or e.status == 409:
-                    if e.body and (
-                        "already allocated" in e.body.lower()
-                        or "port is already in use" in e.body.lower()
-                    ):
-                        is_port_conflict = True
-
-                if is_port_conflict:
+                # 409="Conflict" / 422="Unprocessable Entity" still failing after
+                # the retries: the NodePort is held by another service
+                body = (e.body or "").lower()
+                if e.status in (409, 422) and (
+                    "already allocated" in body or "port is already in use" in body
+                ):
                     error_message = (
                         f"NodePort {node_port} is already in use by another service. "
                         f"Cannot start '{podname}'."
                     )
-                    self.log.error(error_message)
-                    raise DruncK8sException(error_message) from e
                 else:
-                    # other K8s API error
                     error_message = f"Failed to create NodePort service for {podname}: {e.reason} ({e.status})"
-                    self.log.error(error_message)
-                    raise DruncK8sException(error_message) from e
+                self.log.error(error_message)
+                raise DruncK8sException(error_message) from e
 
     def _get_pod_volumes_and_mounts(
         self, boot_request: BootRequest
