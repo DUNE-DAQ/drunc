@@ -67,7 +67,7 @@ class PreOrPostTransitionSequence:
         be called will be "pre_start".
 
         Args:
-            action (conffwk.dal.FSMAction): The action to be added to the sequence.
+            action (FSMAction): The action to be added to the sequence.
             mandatory (bool): Whether the callback is mandatory or not.
 
         Returns:
