@@ -5,13 +5,26 @@ on:
       - opened   
       
 jobs:
+  # Allows the dunedaqbot jobs to skip where necessary: PRs from forks and runs inside
+  # forks do not receive the bot token (BOT_CI_ISSUES), so skip instead of failing.
+  bot_token:
+    uses: ./.github/workflows/bot_token_check.yml
+    with:
+      token-name: BOT_CI_ISSUES
+    secrets:
+      token: ${{ secrets.BOT_CI_ISSUES }}
+
   track_issues_dispatch:
     name: Add new issue to DUNE DAQ project
+    needs: bot_token
+    if: needs.bot_token.outputs.available == 'true'
     uses: DUNE-DAQ/.github/.github/workflows/track_new_issues.yml@develop
     secrets:
       BOT_CI_ISSUES: ${{ secrets.BOT_CI_ISSUES }}
 
   track_issues_drunc_project:
+    needs: bot_token
+    if: needs.bot_token.outputs.available == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Add issue to drunc project
