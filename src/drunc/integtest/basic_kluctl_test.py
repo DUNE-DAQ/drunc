@@ -108,7 +108,7 @@ pm_config = os.environ.get(
 pm_address = os.environ.get(
     "DRUNC_PM_POD_ADDRESS", os.environ.get("KIND_IP", socket.gethostname())
 )
-pm_namespace = "kube-services"
+pm_namespace = "dunedaq-control-services"
 pm_deployment = "deployment/drunc-process-manager"
 
 missing_requirements = [

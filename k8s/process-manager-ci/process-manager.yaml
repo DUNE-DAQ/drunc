@@ -12,13 +12,13 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: kube-services
+  name: dunedaq-control-services
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: drunc-process-manager
-  namespace: kube-services
+  namespace: dunedaq-control-services
 ---
 # API calls made by drunc/process_manager/k8s_process_manager.py.
 # Cluster-wide because the manager creates a namespace per session.
@@ -54,13 +54,13 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: drunc-process-manager
-    namespace: kube-services
+    namespace: dunedaq-control-services
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: drunc-process-manager-config
-  namespace: kube-services
+  namespace: dunedaq-control-services
 data:
   # drunc only calls load_kube_config(), so give it a kubeconfig that uses the
   # Pod's service-account token.
@@ -97,7 +97,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: drunc-process-manager
-  namespace: kube-services
+  namespace: dunedaq-control-services
 spec:
   replicas: 1
   strategy:
@@ -158,7 +158,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: drunc-process-manager
-  namespace: kube-services
+  namespace: dunedaq-control-services
 spec:
   type: ClusterIP
   selector:
