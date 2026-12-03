@@ -395,7 +395,11 @@ class RESTAPIChildNode(ChildNode):
             fsmch = FSMConfHandler.from_pyobject(data=fsm_configuration)
             self.fsm = FSM(conf=fsmch)
 
-        response_listener_host = socket.gethostname()
+        # On K8s the root controller runs off hostNetwork (NodePort service), so
+        # its hostname is the pod name, which the daq_application pods (on
+        # hostNetwork) cannot resolve. The K8s PM injects POD_IP for that case:
+        # advertise it for the reply instead.
+        response_listener_host = os.environ.get("POD_IP") or socket.gethostname()
         self.response_listener = ResponseListener.get()
 
         self.app_host, app_port = uri.split(":")
