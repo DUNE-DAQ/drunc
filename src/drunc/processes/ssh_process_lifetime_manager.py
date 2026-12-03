@@ -73,6 +73,20 @@ class ProcessLifetimeManager(ABC):
         self.log = logger if logger else get_logger(type(self).__name__)
         self._on_process_exit = on_process_exit
 
+    def shutdown(self) -> None:
+        """
+        Release any resources held by the lifetime manager.
+
+        At the time of writing, there are no resources that need explicit release.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+        return
+
     def wait_for_process_to_die(
         self,
         uuid: str,

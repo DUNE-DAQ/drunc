@@ -176,6 +176,14 @@ def run_pm(
             for coroutine in _cleanup_coroutines:
                 coroutine()
 
+        # Release process manager resources
+        log.info("Shutting down the process manager")
+        try:
+            pm.shutdown()
+        except Exception as e:
+            log.error(f"Failed to shut down the process manager: {e}")
+        log.info("Process manager shut down complete")
+
 
 @click.command()
 @click.argument("pm-conf", type=str)

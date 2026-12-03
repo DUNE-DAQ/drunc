@@ -91,7 +91,9 @@ def _resolve_parent_log_handlers() -> List[logging.Handler]:
     return root_handlers if root_handlers else [logging.StreamHandler()]
 
 
-def _configure_child_logging_to_queue(log_queue: multiprocessing.Queue[logging.LogRecord]) -> None:
+def _configure_child_logging_to_queue(
+    log_queue: multiprocessing.Queue[logging.LogRecord],
+) -> None:
     """
     Configure child-process logging to forward all records via QueueHandler.
 
@@ -179,7 +181,11 @@ def _worker_process_main(
         boot_request.ParseFromString(boot_request_bytes)
         self_inner.start_process(uuid, boot_request)
 
-    setattr(manager, "_start_process_from_bytes", types.MethodType(_start_process_from_bytes, manager))
+    setattr(
+        manager,
+        "_start_process_from_bytes",
+        types.MethodType(_start_process_from_bytes, manager),
+    )
 
     # IPC event loop: receive requests, dispatch, send responses.
     while True:
@@ -209,6 +215,7 @@ class _PendingSlot(TypedDict, total=False):
     Pending Slot for an outstanding request in the forked-process manager.
     Used for mypy type checking to ensure the correct structure of pending slots.
     """
+
     event: threading.Event
     result: object
     error: Optional[Tuple[str, str]]
@@ -264,14 +271,22 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         self._on_process_exit = on_process_exit
 
         # Queues for IPC between parent and child.
-        self._request_queue: multiprocessing.Queue[Optional[Request]] = multiprocessing.Queue()
-        self._response_queue: multiprocessing.Queue[Optional[Response]] = multiprocessing.Queue()
-        self._callback_queue: multiprocessing.Queue[Optional[CallbackMessage]] = multiprocessing.Queue()
+        self._request_queue: multiprocessing.Queue[Optional[Request]] = (
+            multiprocessing.Queue()
+        )
+        self._response_queue: multiprocessing.Queue[Optional[Response]] = (
+            multiprocessing.Queue()
+        )
+        self._callback_queue: multiprocessing.Queue[Optional[CallbackMessage]] = (
+            multiprocessing.Queue()
+        )
 
         # Dedicated queue for log records forwarded from the child process.
         # A QueueListener in the parent drains this queue and dispatches
         # records to drunc hierarchy handlers, with root fallback.
-        self._log_queue: multiprocessing.Queue[logging.LogRecord] = multiprocessing.Queue()
+        self._log_queue: multiprocessing.Queue[logging.LogRecord] = (
+            multiprocessing.Queue()
+        )
         self._log_listener = logging.handlers.QueueListener(
             self._log_queue,
             *_resolve_parent_log_handlers(),
@@ -355,7 +370,9 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         # Register the pending slot *before* enqueuing the request to eliminate
         # the race where a fast response arrives before registration completes.
         with self._pending_lock:
-            self._pending[request_id] = _PendingSlot(event=event, result=None, error=None) 
+            self._pending[request_id] = _PendingSlot(
+                event=event, result=None, error=None
+            )
 
         self._request_queue.put((request_id, method_name, args, kwargs))
 
@@ -467,7 +484,7 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         except Exception:
             pass
 
-        self._worker.join(timeout=5.0)
+        self._worker.join(timeout=2.0)
 
         if self._worker.is_alive():
             self.log.warning(
@@ -496,7 +513,6 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
             List of active process UUID strings.
         """
         return cast(List[str], self._call("get_active_process_keys"))
-
 
     def start_process(self, uuid: str, boot_request: BootRequest) -> None:
         """
@@ -527,7 +543,6 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
             True if the process is alive, False otherwise.
         """
         return cast(bool, self._call("is_process_alive", uuid))
-
 
     def pop_early_exit_status(self, uuid: str) -> Optional[ExitStatus]:
         """
@@ -619,7 +634,10 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         Returns:
             Dictionary mapping process UUIDs to their exit statuses.
         """
-        return cast(Dict[str, Optional[ExitStatus]], self._call("kill_processes", uuids, process_timeouts))
+        return cast(
+            Dict[str, Optional[ExitStatus]],
+            self._call("kill_processes", uuids, process_timeouts),
+        )
 
     def kill_all_processes(
         self,
@@ -634,7 +652,10 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         Returns:
             Dictionary mapping all process UUIDs to their exit statuses.
         """
-        return cast(Dict[str, Optional[ExitStatus]], self._call("kill_all_processes", process_timeouts))
+        return cast(
+            Dict[str, Optional[ExitStatus]],
+            self._call("kill_all_processes", process_timeouts),
+        )
 
     def kill_processes_by_role(
         self,
@@ -653,9 +674,12 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         Returns:
             Dictionary mapping terminated process UUIDs to their exit statuses.
         """
-        return cast(Dict[str, Optional[ExitStatus]], self._call(
-            "kill_processes_by_role", role, candidate_uuids, process_timeouts
-        ))
+        return cast(
+            Dict[str, Optional[ExitStatus]],
+            self._call(
+                "kill_processes_by_role", role, candidate_uuids, process_timeouts
+            ),
+        )
 
     def get_process_stdout(self, uuid: str) -> Optional[str]:
         """
@@ -700,7 +724,9 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         Returns:
             List of log lines.
         """
-        return cast(List[str], self._call("read_log_file", hostname, user, log_file, num_lines))
+        return cast(
+            List[str], self._call("read_log_file", hostname, user, log_file, num_lines)
+        )
 
     def validate_host_connection(
         self,
@@ -719,7 +745,9 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         Raises:
             RuntimeError: If the SSH connection validation fails.
         """
-        return cast(None, self._call("validate_host_connection", host, auth_method, user))
+        return cast(
+            None, self._call("validate_host_connection", host, auth_method, user)
+        )
 
     def get_remote_pid(self, uuid: str) -> RemotePidResult:
         """
