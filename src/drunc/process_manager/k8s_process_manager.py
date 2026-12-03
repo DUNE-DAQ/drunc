@@ -1233,22 +1233,25 @@ class K8sProcessManager(ProcessManager):
             )
 
             # The pod IP changes on every restart: advertise the NodePort
-            # address <node>:<port> instead (node_port == port), which does not.
+            # address <node IP>:<port> instead (node_port == port), which does
+            # not. The node IP is used rather than the node name, which clients
+            # may not resolve to the node (e.g. in kind, it is the CI runner's
+            # own hostname).
             port = self._extract_port_from_cmd(boot_request)
             if port:
                 container_env += [
                     client.V1EnvVar(
-                        name="NODE_NAME",
+                        name="HOST_IP",
                         value_from=client.V1EnvVarSource(
                             field_ref=client.V1ObjectFieldSelector(
-                                field_path="spec.nodeName"
+                                field_path="status.hostIP"
                             )
                         ),
                     ),
-                    # $(NODE_NAME) is expanded by Kubernetes
+                    # $(HOST_IP) is expanded by Kubernetes
                     client.V1EnvVar(
                         name=CONTROLLER_ADVERTISE_ADDRESS_ENV,
-                        value=f"grpc://$(NODE_NAME):{port}",
+                        value=f"grpc://$(HOST_IP):{port}",
                     ),
                 ]
 
