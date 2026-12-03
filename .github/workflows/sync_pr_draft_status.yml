@@ -22,14 +22,13 @@ concurrency:
 permissions: {}
 
 jobs:
-  # Allows the dunedaqbot jobs to skip where necessary: PRs from forks and runs inside
-  # forks do not receive the bot token (BOT_CI_ISSUES), so skip instead of failing.
+  # Skip when the GitHub App key is unavailable, such as in runs from forks.
   bot_token:
     uses: ./.github/workflows/bot_token_check.yml
     with:
-      token-name: BOT_CI_ISSUES
+      token-name: CCM_PROJECT_TRACKER_KEY
     secrets:
-      token: ${{ secrets.BOT_CI_ISSUES }}
+      token: ${{ secrets.CCM_PROJECT_TRACKER_KEY }}
 
   sync_draft_status:
     name: Set DRUNC Internal status from draft state
@@ -46,8 +45,16 @@ jobs:
 
       - uses: ./.github/actions/setup-scripts
 
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        id: app-token
+        with:
+          client-id: ${{ vars.CCM_PROJECT_TRACKER_ID }}
+          private-key: ${{ secrets.CCM_PROJECT_TRACKER_KEY }}
+          owner: DUNE-DAQ
+          repositories: drunc
+
       # Set the pull request's Status on the DRUNC Internal project
       - name: Set DRUNC Internal status
         env:
-          GITHUB_TOKEN: ${{ secrets.BOT_CI_ISSUES }} # Bot token with org project access
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: python .github/scripts/sync_pr_draft_status.py

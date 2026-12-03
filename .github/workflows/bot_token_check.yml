@@ -1,9 +1,8 @@
-name: Bot token check
-# Reusable check for whether a bot token secret is available to this run. PRs from forks
-# and runs inside forks do not receive repository secrets, so jobs that need the token
-# should depend on this and skip if the token is required. 
-# Works by writing "$GITHUB_OUTPUT" and have the relevant jobs check for 
-#  needs.bot_token.outputs.available == 'true'
+name: Credential availability check
+# Reusable check for whether a credential secret is available to this run. PRs from forks
+# and runs inside forks do not receive repository secrets, so jobs that need the credential
+# should depend on this and skip if it is unavailable.
+# The check writes to GITHUB_OUTPUT; consuming jobs check needs.bot_token.outputs.available.
 
 on:
   workflow_call:

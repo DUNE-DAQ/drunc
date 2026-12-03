@@ -10,14 +10,13 @@ permissions:
   pull-requests: write
 
 jobs:
-  # Allows the dunedaqbot jobs to skip where necessary: PRs from forks and runs inside
-  # forks do not receive the bot token (DRUNC_DRAFTER), so skip instead of failing.
+  # Allows draft enforcement to skip when the GitHub App key is unavailable, such as on fork PRs.
   bot_token:
     uses: ./.github/workflows/bot_token_check.yml
     with:
-      token-name: DRUNC_DRAFTER
+      token-name: DRUNC_DRAFTER_APP_KEY
     secrets:
-      token: ${{ secrets.DRUNC_DRAFTER }}
+      token: ${{ secrets.DRUNC_DRAFTER_APP_KEY }}
 
   enforce-draft-if-new:
     needs: bot_token
