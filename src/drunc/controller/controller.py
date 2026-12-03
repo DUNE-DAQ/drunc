@@ -81,16 +81,19 @@ from drunc.utils.utils import get_logger
 T = TypeVar("T")
 
 
-def _structured_error_details(
+def get_structured_error_details(
     error: Exception,
 ) -> tuple[str, list[Message], bool] | None:
-    """Return (message, rich details, unhandled) if the error carries structured details.
+    """Return (message, rich details, unhandled) if an error contaains structured details.
 
-    These are gRPC errors (or errors wrapping one) and DruncExceptions. ``unhandled``
-    is True when a child reported an unhandled failure. Returns None for anything else.
+    This deals with two scenarios:
+        - exceptions that wrap the original gRPC error such as ServerUnreachable. In this
+        case we want to extract the cause status code and details if they exist.
+        If the cause exception is of code 'UNKNOWN'
+        - DruncExceptions which all carry structured error details. These are all 'expected'
+        failues so will return 'handled' as true
     """
-    # ServerUnreachable wraps the original gRPC error, which holds the remote
-    # status and rich details. Need to follow the cause chain to recover them.
+    # First check for exceptions that are not RpcError but might wrap one, such as ServerUnreachable
     cause: BaseException | None = error
     while cause is not None and not isinstance(cause, grpc.RpcError):
         cause = cause.__cause__
@@ -98,10 +101,13 @@ def _structured_error_details(
     if cause is not None:
         rich = extract_grpc_rich_error(cause)
         details = [detail for detail in rich.details if isinstance(detail, Message)]
-        # UNKNOWN is what gRPC reports for a handler exception the server interceptor
-        # did not catch. The interceptor marks the crashes it does catch with
-        # UNEXPECTED_SERVER_ERROR (code INTERNAL, which ordinary DruncExceptions
-        # also use, so the code alone is not enough).
+        # A child can crash in different ways and sending different RPC statuses:
+        # * expected drunc error: this might carry status code INTERNAL depending on the exception.
+        # * unexpected error caught by the server interceptor: interceptor converts this to
+        #   INTERNAL with reason UNEXPECTED_SERVER_ERROR: status code is UNKWON and no error details
+        # * error that the interceptor doesn't catch: the code is UNKNOWN and carries no details
+
+        # an error is unhandled if a child failure was not an ordinary drunc error
         unhandled = rich.code == "UNKNOWN" or any(
             isinstance(detail, error_details_pb2.ErrorInfo)
             and detail.domain == "drunc"
@@ -125,7 +131,7 @@ def populate_response_error(
     is flagged UNHANDLED_EXCEPTION_THROWN with a generic message, and the traceback
     goes to the logs.
     """
-    structured_error_details = _structured_error_details(error)
+    structured_error_details = get_structured_error_details(error)
     if structured_error_details is not None:
         message, details, unhandled = structured_error_details
         message = f"Failure {where}: {message}"
