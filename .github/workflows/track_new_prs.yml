@@ -12,9 +12,9 @@ jobs:
   bot_token:
     uses: ./.github/workflows/bot_token_check.yml
     with:
-      token-name: DRUNC_DRAFTER_APP_KEY
+      token-name: CCM_PROJECT_TRACKER_KEY
     secrets:
-      token: ${{ secrets.DRUNC_DRAFTER_APP_KEY }}
+      token: ${{ secrets.CCM_PROJECT_TRACKER_KEY }}
 
   track_pr:
     name: Add new pull request to DUNE-DAQ tracking project
@@ -22,11 +22,11 @@ jobs:
     if: needs.bot_token.outputs.available == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/create-github-app-token@v3
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
         id: app-token
         with:
-          client-id: ${{ vars.DRUNC_DRAFTER_CLIENT_ID }}
-          private-key: ${{ secrets.DRUNC_DRAFTER_APP_KEY }}
+          client-id: ${{ vars.CCM_PROJECT_TRACKER_ID }}
+          private-key: ${{ secrets.CCM_PROJECT_TRACKER_KEY }}
           owner: DUNE-DAQ
           repositories: drunc
 
