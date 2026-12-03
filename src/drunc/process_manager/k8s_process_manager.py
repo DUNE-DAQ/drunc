@@ -2573,9 +2573,10 @@ class K8sProcessManager(ProcessManager):
         managed namespaces if no tracked processes remain.
 
         Processes killed by name or uuid are kept in _killed_boot_requests so
-        'restart' can boot them again. A kill of a whole scope (no names and no
-        uuids, e.g. terminate or the unified shell's terminate) keeps nothing
-        and forgets the processes killed earlier in that scope.
+        'restart' can boot them again. If the whole session is terminated (a
+        kill with no names and no uuids, e.g. terminate or the unified shell's
+        terminate), nothing is kept, and the processes killed earlier in that
+        session are forgotten.
 
         With query.crash, simulates a crash as the SSH process manager does: the
         pods are force-deleted (grace period 0, no staged shutdown) and the
