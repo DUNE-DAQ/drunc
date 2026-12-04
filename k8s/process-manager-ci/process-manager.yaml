@@ -33,6 +33,8 @@ rules:
   - apiGroups: [""]
     resources: ["namespaces"]
     verbs: ["get", "list", "create", "delete"]
+  # Creates and deletes below are limited to drunc's own session namespaces
+  # by the drunc-process-manager ValidatingAdmissionPolicy.
   - apiGroups: [""]
     resources: ["pods"]
     verbs: ["get", "list", "watch", "create", "delete"]
@@ -55,6 +57,51 @@ subjects:
   - kind: ServiceAccount
     name: drunc-process-manager
     namespace: dunedaq-control-services
+---
+# RBAC can't filter by namespace labels, so this policy does it. The process
+# manager may only create and delete namespaces, pods and services in
+# namespaces labelled creator.drunc.daq=K8sProcessManager, which drunc adds to
+# every session namespace it creates. Reads aren't restricted: admission
+# policies only see changes. Requires Kubernetes 1.30+.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: drunc-process-manager
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "DELETE"]
+        resources: ["namespaces", "pods", "services"]
+  matchConditions:
+    - name: is-drunc-process-manager
+      expression: >-
+        request.userInfo.username ==
+        'system:serviceaccount:dunedaq-control-services:drunc-process-manager'
+  variables:
+    # The session namespace the request is about.
+    - name: ns
+      expression: >-
+        request.resource.resource != 'namespaces' ? namespaceObject :
+        request.operation == 'DELETE' ? oldObject : object
+  validations:
+    - expression: >-
+        has(variables.ns.metadata.labels) &&
+        variables.ns.metadata.labels.exists(k, k == 'creator.drunc.daq') &&
+        variables.ns.metadata.labels['creator.drunc.daq'] == 'K8sProcessManager'
+      messageExpression: >-
+        'drunc-process-manager may only change namespaces labelled
+        creator.drunc.daq=K8sProcessManager, not ' + string(variables.ns.metadata.name)
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: drunc-process-manager
+spec:
+  policyName: drunc-process-manager
+  validationActions: [Deny]
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -129,7 +176,7 @@ spec:
               source env.sh
               dbt-workarea-env
               exec drunc-process-manager "{{ args.pm_config }}" {{ args.port }}
-          env:
+          env: # see if you can remove the path based args.pm_config 
             - name: KUBECONFIG
               value: /etc/drunc/kubeconfig
           ports:
@@ -139,14 +186,14 @@ spec:
             tcpSocket:
               port: grpc
             periodSeconds: 10
-          volumeMounts:
+          volumeMounts: # see if you can remove the path based args.pm_config 
             - name: config
               mountPath: /etc/drunc
               readOnly: true
             - name: host
               mountPath: "{{ args.host_mount }}"
-      volumes:
-        - name: config
+      volumes: # see if you can remove the path based args.pm_config 
+        - name: config 
           configMap:
             name: drunc-process-manager-config
         - name: host
