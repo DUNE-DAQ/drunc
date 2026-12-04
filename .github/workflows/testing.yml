@@ -415,6 +415,8 @@ jobs:
           EOF
 
       - name: Run basic_kluctl_test.py
+        env:
+          IS_CI: "true"
         run: |
           export DRUNC_KLUCTL_PROJECT=$(realpath k8s)
           export DRUNC_PM_POD_IMAGE=ghcr.io/dune-daq/alma9:ci-local

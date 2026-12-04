@@ -3,8 +3,8 @@
 #
 # The kluctl project (.kluctl.yaml and deployment.yaml pointing at the
 # process-manager-ci manifest) and the Kind cluster are expected to be set up
-# outside of this test, e.g. by the drunc-pm-pod-k8s CI job. The test is skipped
-# unless the following environment variables are set:
+# outside of this test, e.g. by the drunc-pm-pod-k8s CI job. Set IS_CI to run
+# this test (including locally); the following environment variables are also needed:
 #   DRUNC_KLUCTL_PROJECT     path to the kluctl project directory
 #   DRUNC_PM_POD_IMAGE       container image used for the process manager Pod
 #   DRUNC_PM_POD_HOST_MOUNT  host path mounted into the Pod (must contain the workarea)
@@ -125,6 +125,10 @@ missing_requirements = [
 ]
 
 pytestmark = [
+    pytest.mark.skipif(
+        not os.environ.get("IS_CI"),
+        reason="kluctl integration should only run in the CI",
+    ),
     require_drunc,
     pytest.mark.skipif(
         bool(missing_requirements),
