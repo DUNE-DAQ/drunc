@@ -17,47 +17,31 @@
 import functools
 import getpass
 import os
+import re
 import shlex
 import shutil
 import socket
-import re
 
 import integrationtest.data_classes as idc
 import integrationtest.utility_functions as utility_functions
 import pytest
 from daqconf.utils import find_free_port
 from integ_test_utils import (
-    require_drunc,
-    strip_ansi,
-    require_line_containing,
-)
-
-from integ_test_utils import (
     _parse_table_from_index,
     assert_contains_between_markers,
-    assert_match_contains_uuid,
-    assert_process_presence,
-    assert_rows_have_valid_uuids,
     find_line_index,
-    get_column_for_friendly_name,
     get_lines_between_markers,
-    get_ps_table_after_echo,
-    get_text_between_echo_markers,
-    require_echo_marker_index,
-    
-    require_pattern_match,
-    require_pattern_match_index,
+    require_drunc,
+    require_line_containing,
+    strip_ansi,
 )
 
 # Reuse the pm_pms_test command sequence and the checks that don't depend on the
 # process manager running locally (its log files live inside the Pod, and it is
 # not reachable through localhost).
 from pm_pms_test import (
-    daq_session_name,
     UUID_RE,
-    test_boot_pms,
-    test_unknown_log_command,
-    test_wait_command_duration_from_logs,
+    daq_session_name,
 )
 
 dunerc_commands = f"""
@@ -282,6 +266,7 @@ def test_root_controller_logs(run_dunerc) -> None:
         + "\n".join(between)
     )
 
+
 def test_terminate(run_dunerc) -> None:
     """Test terminate by checking both pm and pms shells"""
     lines_pms = strip_ansi(
@@ -330,19 +315,17 @@ def test_terminate(run_dunerc) -> None:
         )
 
 
-
 def test_boot_pm(run_dunerc) -> None:
     """Checks that boot starts in the pm. More lightweight, checks if root-controller boots"""
-    
+
     """Shared boot-check logic: verifies markers/message, and optionally the root-controller
     boot message (pm) or a populated, UUID-valid ps table (pmshell)."""
-    
+
     process_name = "pm"
     pre_marker = "pre_boot"
     post_marker = "post_boot"
     expected_message = "sent boot with arguments"
 
-    
     lines = strip_ansi(run_dunerc.completed_processes[process_name].stdout).splitlines()
 
     if expected_message:
@@ -352,10 +335,7 @@ def test_boot_pm(run_dunerc) -> None:
     else:
         get_lines_between_markers(lines, pre_marker, post_marker)
 
-    check_root_controller_boot = (
-        f"Drunc controller 'root-controller' is fully ready."
-    )
+    check_root_controller_boot = "Drunc controller 'root-controller' is fully ready."
     assert_contains_between_markers(
         lines, pre_marker, post_marker, check_root_controller_boot
     )
-

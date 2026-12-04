@@ -103,14 +103,38 @@ spec:
   policyName: drunc-process-manager
   validationActions: [Deny]
 ---
+# The process manager's OWN kubeconfig: tells drunc, running inside the Pod,
+# how to reach the Kubernetes API of the cluster it is running in.
+#
+# Not to be confused with:
+#   - args.pm_config: the drunc PM configuration (e.g. k8s, k8s-CERN).
+#   - your/the server's kubeconfig ($KUBECONFIG outside the cluster): used
+#     by kubectl/kluctl to decide which cluster to deploy this manifest to.
+#
+# Why it exists: drunc only calls kubernetes.config.load_kube_config(), which
+# needs a kubeconfig file and has no in-cluster fallback. This kubeconfig
+# points at the in-cluster API (kubernetes.default.svc) and authenticates as
+# the drunc-process-manager ServiceAccount, using the CA and token Kubernetes
+# auto-mounts into Pods under /var/run/secrets/kubernetes.io/serviceaccount.
+# The exec snippet re-reads the token whenever the credential it returns
+# expires (every 10 minutes), so token rotation is handled.
+#
+# No cluster address, certificate or token is hard-coded: it uses the
+# standard in-cluster names and paths, so it should carry over to other
+# clusters as long as:
+#   - service-account token automount is enabled for this Pod,
+#   - cluster DNS resolves kubernetes.default.svc (dnsPolicy below), and
+#   - the image provides python3 (for the exec snippet).
+# It could be dropped entirely if drunc tried config.load_incluster_config()
+# before load_kube_config().
+#
+# See the Deployment below for how this gets into the container.
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: drunc-process-manager-config
   namespace: dunedaq-control-services
 data:
-  # drunc only calls load_kube_config(), so give it a kubeconfig that uses the
-  # Pod's service-account token.
   kubeconfig: |
     apiVersion: v1
     kind: Config
@@ -177,6 +201,17 @@ spec:
               source env.sh
               dbt-workarea-env
               exec drunc-process-manager "{{ args.pm_config }}" {{ args.port }}
+          # Kubeconfig delivery, without a volume mount:
+          #   1. KUBECONFIG_CONTENT holds the ConfigMap's kubeconfig as text.
+          #   2. The first line of the startup command (printf above) writes
+          #      that text to /tmp/kubeconfig.
+          #   3. KUBECONFIG tells drunc's load_kube_config() to read that file.
+          # load_kube_config() needs a real file, so an env var alone isn't
+          # enough. Writing it at startup avoids a ConfigMap volume and an
+          # extra volumeMount; /tmp is inside the container, so nothing on the
+          # node is touched.
+          # Env vars are only read when the container starts: after editing
+          # the ConfigMap, restart the process manager to pick up changes.
           env:
             - name: KUBECONFIG
               value: /tmp/kubeconfig  # written by the startup command from KUBECONFIG_CONTENT
