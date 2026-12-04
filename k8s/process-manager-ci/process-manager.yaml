@@ -170,15 +170,21 @@ spec:
           command: ["/bin/bash", "-c"]
           args:
             - |
+              printf '%s\n' "$KUBECONFIG_CONTENT" > "$KUBECONFIG"
               source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
               setup_dbt latest
               cd "{{ args.workarea }}"
               source env.sh
               dbt-workarea-env
               exec drunc-process-manager "{{ args.pm_config }}" {{ args.port }}
-          env: # see if you can remove the path based args.pm_config 
+          env:
             - name: KUBECONFIG
-              value: /etc/drunc/kubeconfig
+              value: /tmp/kubeconfig  # written by the startup command from KUBECONFIG_CONTENT
+            - name: KUBECONFIG_CONTENT
+              valueFrom:
+                configMapKeyRef:
+                  name: drunc-process-manager-config
+                  key: kubeconfig
           ports:
             - name: grpc
               containerPort: {{ args.port }}
@@ -186,16 +192,10 @@ spec:
             tcpSocket:
               port: grpc
             periodSeconds: 10
-          volumeMounts: # see if you can remove the path based args.pm_config 
-            - name: config
-              mountPath: /etc/drunc
-              readOnly: true
+          volumeMounts:
             - name: host
               mountPath: "{{ args.host_mount }}"
-      volumes: # see if you can remove the path based args.pm_config 
-        - name: config 
-          configMap:
-            name: drunc-process-manager-config
+      volumes:
         - name: host
           hostPath:
             path: "{{ args.host_mount }}"
