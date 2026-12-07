@@ -44,6 +44,9 @@ def echo(ctx, text: str, server: bool, logger: int, severity: str) -> None:
     )
 
 
+from rich.panel import Panel
+
+
 @click.command("describe")
 @click.pass_context
 def describe(ctx) -> None:
@@ -90,3 +93,19 @@ def load_session(ctx, session_file: str, session_id: str) -> None:
         session_file, session_id
     )
     click.echo(response)
+
+
+@click.command("boot_run_control")
+@click.pass_context
+def boot_run_control(ctx) -> None:
+    ctx.obj.get_driver("session_manager").boot_run_control()
+
+    ctx.obj.print(
+        Panel(
+            "Controller endpoint: 'localhost:50005', point your 'drunc-run-controller-shell' to it.",
+            padding=(2, 6),
+            style="violet",
+            border_style="violet",
+        ),
+        justify="center",
+    )  # rich tables require console printing

@@ -160,5 +160,11 @@ class SessionManagerDriver:
             severity=severity,
             logger=logger,
         )
-        response: SendLogResponse = self.stub.send_log(request, timeout=timeout)
+        self.stub.send_log(request, timeout=timeout)
+
+    def boot_run_control(self, timeout: int | float = 60):
+        request = Request(token=copy_token(self.token))
+
+        response = self.stub.boot_run_control(request, timeout=timeout)
+
         return response

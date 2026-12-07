@@ -10,6 +10,7 @@ from druncschema.common_pb2 import LoggerTarget, SendLogRequest, SendLogResponse
 from druncschema.description_pb2 import CommandDescription, Description
 from druncschema.request_response_pb2 import (
     Request,
+    Response,
     ResponseFlag,
 )
 from druncschema.session_manager_pb2 import (
@@ -209,6 +210,97 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         return SendLogResponse(
             token=None, name=self.name, flag=ResponseFlag.EXECUTED_SUCCESSFULLY
         )
+
+    def boot_run_control(self, request: Request, context: ServicerContext):
+        import getpass
+        import os
+        import signal
+
+        import sh
+
+        from drunc.process_manager.utils import on_parent_exit
+
+        self.ssh = sh.Command("/usr/bin/ssh")
+
+        # finds empty port using the find empty port thing
+        port = 50005
+
+        # adds url + port somewhere in the session manager
+
+        # build SSH argument
+
+        user = getpass.getuser()
+        host = "localhost"
+
+        superuser_host = user + "@" + host
+        arguments = [superuser_host, "-o", "StrictHostKeyChecking=no"]
+        arguments.extend(
+            [
+                "-x",
+                "-o",
+                "LogLevel=error",
+                "-o",
+                "GlobalKnownHostsFile=/dev/null",
+                "-o",
+                "UserKnownHostsFile=/dev/null",
+            ]
+        )
+
+        # build arguments
+        try:
+            from drunc.process_manager.utils import get_rte_script
+
+            rte_script = get_rte_script()
+        except DruncSetupException as e:
+            log = get_logger("utils.check_rte")
+            errmsg = f"[red]Couldn't understand where to find the rte script [/red]. Did you run [green] dbt-build [/green] and [green]dbt-workarea-env[/green]?. {e}"
+            log.error(errmsg)
+            raise
+
+        import shlex
+
+        environment_names = (
+            "DUNEDAQ_DB_PATH",
+            "DBT_INSTALL_DIR",
+            "DBT_WORKAREA_ENV_SCRIPT_SOURCED",
+            "DBT_SETUP_RELEASE_SCRIPT_SOURCED",
+            "DUNE_DAQ_BASE_RELEASE",
+            "SPACK_RELEASES_DIR",
+        )
+
+        exports = [
+            f"export {name}={shlex.quote(os.environ[name])}"
+            for name in environment_names
+            if name in os.environ
+        ]
+
+        commands = [
+            f"source {shlex.quote(rte_script)}",
+            *exports,
+            f"exec drunc-run-control {int(port)}",
+        ]
+
+        remote_command = shlex.join(["bash", "-c", " && ".join(commands)])
+        arguments.append(remote_command)
+
+        self.run_control_process = self.ssh(
+            *arguments,
+            _out=self.log.info,
+            _err=self.log.error,
+            _bg=True,
+            _bg_exc=False,
+            _new_session=True,
+            _preexec_fn=on_parent_exit(signal.SIGTERM),
+        )
+
+        return Response(
+            name="temp",
+            token=request.token,
+            flag=ResponseFlag.EXECUTED_SUCCESSFULLY,
+            children=[],
+        )
+
+        # advertises
 
     def load_session(
         self, request: LoadSessionRequest, context: ServicerContext

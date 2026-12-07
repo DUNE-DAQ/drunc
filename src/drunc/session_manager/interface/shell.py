@@ -5,6 +5,7 @@ import click_shell
 from daqpytools.logging import logging_log_levels
 
 from drunc.session_manager.interface.commands import (
+    boot_run_control,
     describe,
     echo,
     list_all_configs,
@@ -46,6 +47,7 @@ def session_manager_shell(ctx, session_manager_address: str, log_level: str) -> 
     ctx.command.add_command(list_all_sessions, "list_all_sessions")
     ctx.command.add_command(list_all_configs, "list_all_configs")
     ctx.command.add_command(load_session, "load_session")
+    ctx.command.add_command(boot_run_control, "boot_run_control")
     ctx.call_on_close(cleanup)
 
     log.info("Starting session manager shell")
