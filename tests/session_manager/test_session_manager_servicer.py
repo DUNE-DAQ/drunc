@@ -189,6 +189,16 @@ def test_load_session(session_manager, mock_context, mock_logger):
     assert response.session.config_key == mock_config
 
 
+def test_load_session_custom_name(session_manager, mock_context):
+    mock_config = ConfigKey(file="dummy_config_file", session_id="custom_session_id")
+    mock_request = LoadSessionRequest(config_key=mock_config, name="custom_name")
+
+    response = session_manager.load_session(mock_request, mock_context)
+
+    assert response.session.name == "custom_name"
+    assert session_manager._active_sessions["custom_session_id"].name == "custom_name"
+
+
 def test_load_session_duplicate_id(session_manager, mock_context):
     """
     Test loading a session with a duplicate session ID.

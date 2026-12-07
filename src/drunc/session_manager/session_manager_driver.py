@@ -106,7 +106,11 @@ class SessionManagerDriver:
         return response
 
     def load_session(
-        self, file: str, session_id: str, timeout: int | float = 60
+        self,
+        file: str,
+        session_id: str,
+        name: str,
+        timeout: int | float = 60,
     ) -> LoadSessionResponse:
         """Load a session based on the provided configuration key.
 
@@ -126,7 +130,8 @@ class SessionManagerDriver:
             config_key=ConfigKey(
                 file=file,
                 session_id=session_id,
-            )
+            ),
+            name=name,
         )
 
         response: LoadSessionResponse = self.stub.load_session(request, timeout=timeout)

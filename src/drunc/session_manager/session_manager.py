@@ -229,7 +229,9 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         self.log.info(f"Loading session: '{session_id}' from file: '{file}'")
 
         session = ActiveSession(
-            name="session_name", user="session_user", config_key=request.config_key
+            name=request.name,
+            user="session_user",
+            config_key=request.config_key,
         )
 
         with self._active_sessions_lock:
