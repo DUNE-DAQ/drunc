@@ -17,6 +17,27 @@ class FSMConfHandler(ConfHandler):
 
     data: FSMData
 
+    def _fill_x_transition(self, 
+                           seq:PreOrPostTransitionSequence,
+                           xt:FSMxTransition) -> None:
+        """
+        this functions fills the pre or post transition sequence with the actions defined in the FSMxTransition object.
+        
+        Args:
+            seq: PreOrPostTransitionSequence object to be filled
+            xt: FSMxTransition OKS object associated to an FSMtransition OKS object.
+
+        """
+        for a in xt.actions :
+            ## The action could be registerered by many transisionts 
+            if a.name not in self.actions:
+                self.actions[a.name] = FSMActionFactory.get().get_action(a.name, a)
+                seq.add_callback(action=self.actions[a.name],
+                                 mandatory=a.name in xt.mandatory,
+                                 method_name = a.method_name,
+                                )    
+        
+
     def _post_process_oks(self) -> None:
         """
         Post-process the configuration data after it has been loaded and validated.
@@ -73,36 +94,14 @@ class FSMConfHandler(ConfHandler):
             seq = PreOrPostTransitionSequence(tr,"pre")
             pre = transition.pre_transition
             if pre is not None:
-                ## add the action
-                for a in pre.actions :
-                    ## The action could be registerered by many transisionts 
-                    if a.name not in self.actions:
-                        self.actions[a.name] = FSMActionFactory.get().get_action(
-                            a.name, a 
-                    )
-                    seq.add_callback(
-                        action=self.actions[a.name],
-                        mandatory=a.name in pre.mandatory,
-                        method_name = a.method_name,
-                    )    
+                self._fill_x_transition(seq, pre)
                 arguments += seq.get_arguments()
             self.pre_transitions[tr] = seq
 
             seq = PreOrPostTransitionSequence(tr,"post")                
             post = transition.post_transition
             if post is not None:
-                ## add the action
-                for a in post.actions :
-                    ## The action could be registerered by many transisionts 
-                    if a.name not in self.actions:
-                        self.actions[a.name] = FSMActionFactory.get().get_action(
-                            a.name, a 
-                    )
-                    seq.add_callback(
-                        action=self.actions[a.name],
-                        mandatory=a.name in post.mandatory,
-                        method_name = a.method_name
-                    )    
+                self._fill_x_transition(seq, post)
                 arguments += seq.get_arguments()
             self.post_transitions[tr] = seq
 
