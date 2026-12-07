@@ -61,13 +61,6 @@ class ReloadConf(FSMAction):
                 matched_configuration_files.append(os.path.abspath(candidate_path))
                 continue
 
-            ## Check the parent of the DB path
-            #parent_candidate = os.path.join(os.path.dirname(path), file)
-            #if os.path.exists(parent_candidate):
-            #    abs_parent_candidate = os.path.abspath(parent_candidate)
-            #    if abs_parent_candidate not in matched_configuration_files:
-            #        matched_configuration_files.append(abs_parent_candidate)
-
         # Clean up duplicates (in case of symlinks or trailing slashes)
         unique_matched_files: list[str] = list(set(matched_configuration_files))
 
