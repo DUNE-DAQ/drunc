@@ -32,10 +32,11 @@ class FSMConfHandler(ConfHandler):
             ## The action could be registerered by many transisionts 
             if a.name not in self.actions:
                 self.actions[a.name] = FSMActionFactory.get().get_action(a.name, a)
-                seq.add_callback(action=self.actions[a.name],
-                                 mandatory=a.name in xt.mandatory,
-                                 method_name = a.method_name,
-                                )    
+
+            seq.add_callback(action=self.actions[a.name],
+                             mandatory=a.name in xt.mandatory,
+                             method_name = a.method_name,
+                             )    
         
 
     def _post_process_oks(self) -> None:
