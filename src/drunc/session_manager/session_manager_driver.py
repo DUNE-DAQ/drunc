@@ -140,7 +140,20 @@ class SessionManagerDriver:
         logger: LoggerTarget.ValueType = LoggerTarget.MAIN,
         timeout: int | float = 60,
     ) -> SendLogResponse:
-        """Send a log message to the session manager over gRPC."""
+        """Send a log message to the process manager over gRPC.
+
+        Args:
+            text: The message to log.
+            severity: The log severity, such as ``INFO`` or ``ERROR``.
+            logger: The server logger target.
+            timeout: The gRPC request timeout in seconds.
+
+        Returns:
+            The response from the process manager.
+
+        Raises:
+            grpc.RpcError: If the gRPC request fails.
+        """
         request = SendLogRequest(
             token=copy_token(self.token),
             text=text,
