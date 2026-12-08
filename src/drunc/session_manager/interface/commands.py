@@ -1,4 +1,47 @@
 import click
+from druncschema.common_pb2 import LoggerTarget
+
+from drunc.utils.utils import get_logger, log_echo
+
+
+@click.command("echo")
+@click.argument("text", required=True)
+@click.option(
+    "--server/--local",
+    default=False,
+    help="Send the message to the server via RPC (default: log locally only).",
+)
+@click.option(
+    "--logger",
+    type=click.Choice(["echo", "main"]),
+    default="echo",
+    callback=lambda context, parameter, value: LoggerTarget.Value(value.upper()),
+    help="Which logger to target when logging on the server.",
+)
+@click.option(
+    "-s",
+    "--severity",
+    type=str,
+    default="INFO",
+    help="Severity level of the log message (default INFO).",
+)
+@click.pass_context
+def echo(ctx, text: str, server: bool, logger: int, severity: str) -> None:
+    """Log a message locally or send it to the session manager server."""
+    if not server:
+        target_log = (
+            log_echo
+            if logger == LoggerTarget.ECHO
+            else get_logger("session_manager.echo")
+        )
+        getattr(target_log, severity.lower(), target_log.info)(text)
+        return
+
+    ctx.obj.get_driver("session_manager").send_log(
+        text=text,
+        severity=severity,
+        logger=logger,
+    )
 
 
 @click.command("describe")
