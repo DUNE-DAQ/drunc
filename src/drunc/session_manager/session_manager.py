@@ -17,6 +17,7 @@ from druncschema.session_manager_pb2 import (
     ActiveSession,
     AllActiveSessions,
     AllConfigKeys,
+    BootRunControlRequest,
     ConfigKey,
     LoadSessionRequest,
     LoadSessionResponse,
@@ -211,7 +212,9 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             token=None, name=self.name, flag=ResponseFlag.EXECUTED_SUCCESSFULLY
         )
 
-    def boot_run_control(self, request: Request, context: ServicerContext):
+    def boot_run_control(
+        self, request: BootRunControlRequest, context: ServicerContext
+    ):
         import getpass
         import os
         import signal
@@ -220,6 +223,15 @@ class SessionManager(abc.ABC, SessionManagerServicer):
 
         from drunc.process_manager.utils import on_parent_exit
 
+        session_id = request.session_id
+        with self._active_sessions_lock:
+            session = self._active_sessions.get(session_id)
+
+        if session is None:
+            raise DruncSetupException(
+                message="Unable to boot run control",
+                details=f"No active session with ID '{session_id}' found.",
+            )
         self.ssh = sh.Command("/usr/bin/ssh")
 
         # finds empty port using the find empty port thing
@@ -293,8 +305,11 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             _preexec_fn=on_parent_exit(signal.SIGTERM),
         )
 
+        with self._active_sessions_lock:
+            self._active_sessions[session_id].run_control_address = f"{host}:{port}"
+
         return Response(
-            name="temp",
+            name=session.name,
             token=request.token,
             flag=ResponseFlag.EXECUTED_SUCCESSFULLY,
             children=[],

@@ -7,6 +7,7 @@ from druncschema.request_response_pb2 import Request
 from druncschema.session_manager_pb2 import (
     AllActiveSessions,
     AllConfigKeys,
+    BootRunControlRequest,
     ConfigKey,
     LoadSessionRequest,
     LoadSessionResponse,
@@ -162,8 +163,10 @@ class SessionManagerDriver:
         )
         self.stub.send_log(request, timeout=timeout)
 
-    def boot_run_control(self, timeout: int | float = 60):
-        request = Request(token=copy_token(self.token))
+    def boot_run_control(self, session_id: str, timeout: int | float = 60):
+        request = BootRunControlRequest(
+            token=copy_token(self.token), session_id=session_id
+        )
 
         response = self.stub.boot_run_control(request, timeout=timeout)
 

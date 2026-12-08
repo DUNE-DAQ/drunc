@@ -8,6 +8,7 @@ from druncschema.session_manager_pb2 import (
     ActiveSession,
     AllActiveSessions,
     AllConfigKeys,
+    BootRunControlRequest,
     ConfigKey,
     LoadSessionRequest,
     LoadSessionResponse,
@@ -206,3 +207,38 @@ def test_load_session_duplicate_id(session_manager, mock_context):
     assert "Unable to load session" in str(excinfo.value)
     assert len(session_manager._active_sessions) == 1
     assert session_manager._active_sessions[session_id].config_key == mock_config
+
+
+def test_boot_run_control_saves_address(session_manager, mock_context, monkeypatch):
+    session = ActiveSession(
+        name="session_to_boot",
+        user="dummy_user",
+        config_key=ConfigKey(file="dummy_file", session_id="session_id"),
+    )
+    session_manager._active_sessions["session_id"] = session
+    other_session = ActiveSession(
+        name="session_to_boot",
+        user="dummy_user",
+        config_key=ConfigKey(file="dummy_file", session_id="other_id"),
+    )
+    session_manager._active_sessions["other_id"] = other_session
+    monkeypatch.setattr(
+        "drunc.process_manager.utils.get_rte_script", lambda: "/tmp/rte.sh"
+    )
+
+    request = BootRunControlRequest(session_id="session_id")
+    with patch("sh.Command") as ssh_command:
+        response = session_manager.boot_run_control(request, mock_context)
+
+    assert session.run_control_address == "localhost:50005"
+    assert not other_session.HasField("run_control_address")
+    assert response.name == "session_to_boot"
+    ssh_command.assert_called_once_with("/usr/bin/ssh")
+
+
+def test_boot_run_control_rejects_missing_session(session_manager, mock_context):
+    request = BootRunControlRequest(session_id="missing_session")
+
+    with pytest.raises(DruncSetupException) as excinfo:
+        session_manager.boot_run_control(request, mock_context)
+    assert "No active session with ID 'missing_session'" in excinfo.value.details

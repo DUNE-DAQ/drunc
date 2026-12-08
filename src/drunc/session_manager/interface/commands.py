@@ -96,9 +96,10 @@ def load_session(ctx, session_file: str, session_id: str) -> None:
 
 
 @click.command("boot_run_control")
+@click.argument("session_id", type=str)
 @click.pass_context
-def boot_run_control(ctx) -> None:
-    ctx.obj.get_driver("session_manager").boot_run_control()
+def boot_run_control(ctx, session_id: str) -> None:
+    ctx.obj.get_driver("session_manager").boot_run_control(session_id)
 
     ctx.obj.print(
         Panel(
