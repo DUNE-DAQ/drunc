@@ -64,7 +64,7 @@ class ReloadConf(FSMAction):
         # Clean up duplicates (in case of symlinks or trailing slashes)
         unique_matched_files: list[str] = list(set(matched_configuration_files))
 
-        # If no matches are found in DUNEDAQ_DB_PATH or its parents
+        # If no matches are found in DUNEDAQ_DB_PATH
         if not unique_matched_files:
             err_str = f"No files found in DUNEDAQ_DB_PATH matching {file}."
             raise DruncSetupException(err_str)
