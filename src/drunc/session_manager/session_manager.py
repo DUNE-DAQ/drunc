@@ -4,10 +4,19 @@ import abc
 from os import getenv
 from pathlib import Path
 from threading import Lock
+from uuid import uuid4
 
 from conffwk import Configuration
 from druncschema.common_pb2 import LoggerTarget, SendLogRequest, SendLogResponse
 from druncschema.description_pb2 import CommandDescription, Description
+
+# Absolutely will need to be refactored. I dont want the SM to be dependent on PM stuff
+from druncschema.process_manager_pb2 import (
+    BootRequest,
+    ProcessDescription,
+    ProcessMetadata,
+    ProcessRestriction,
+)
 from druncschema.request_response_pb2 import (
     Request,
     Response,
@@ -50,10 +59,23 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         self.configuration = configuration
         self._active_sessions: dict[str, ActiveSession] = {}
         self._active_sessions_lock = Lock()
+        self._run_control_process_uuids: dict[str, str] = {}
+        self._run_control_lifetime_manager = None
+        self._run_control_lifetime_manager_lock = Lock()
 
         self.log = get_logger("session_manager", rich_handler=True)
         self.log.debug(pid_info_str())
         self.log.debug("Initialised session manager")
+
+    def prepare_for_serving(self) -> None:
+        self._get_run_control_lifetime_manager()
+
+    def shutdown(self) -> None:
+        with self._run_control_lifetime_manager_lock:
+            lifetime_manager = self._run_control_lifetime_manager
+            self._run_control_lifetime_manager = None
+        if lifetime_manager is not None:
+            lifetime_manager.shutdown()
 
     def describe(self, request: Request, context: ServicerContext) -> Description:
         """Respond with a description of this session manager service.
@@ -217,11 +239,6 @@ class SessionManager(abc.ABC, SessionManagerServicer):
     ):
         import getpass
         import os
-        import signal
-
-        import sh
-
-        from drunc.process_manager.utils import on_parent_exit
 
         session_id = request.session_id
         with self._active_sessions_lock:
@@ -232,33 +249,14 @@ class SessionManager(abc.ABC, SessionManagerServicer):
                 message="Unable to boot run control",
                 details=f"No active session with ID '{session_id}' found.",
             )
-        self.ssh = sh.Command("/usr/bin/ssh")
-
-        # finds empty port using the find empty port thing
+        if session.HasField("run_control_address"):
+            raise DruncSetupException(
+                message="Unable to boot run control",
+                details=f"Run control is already assigned to session with ID '{session_id}'.",
+            )
         port = 50005
-
-        # adds url + port somewhere in the session manager
-
-        # build SSH argument
-
         user = getpass.getuser()
         host = "localhost"
-
-        superuser_host = user + "@" + host
-        arguments = [superuser_host, "-o", "StrictHostKeyChecking=no"]
-        arguments.extend(
-            [
-                "-x",
-                "-o",
-                "LogLevel=error",
-                "-o",
-                "GlobalKnownHostsFile=/dev/null",
-                "-o",
-                "UserKnownHostsFile=/dev/null",
-            ]
-        )
-
-        # build arguments
         try:
             from drunc.process_manager.utils import get_rte_script
 
@@ -269,8 +267,7 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             log.error(errmsg)
             raise
 
-        import shlex
-
+        process_uuid = str(uuid4())
         environment_names = (
             "DUNEDAQ_DB_PATH",
             "DBT_INSTALL_DIR",
@@ -279,34 +276,39 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             "DUNE_DAQ_BASE_RELEASE",
             "SPACK_RELEASES_DIR",
         )
+        environment = {
+            name: os.environ[name] for name in environment_names if name in os.environ
+        }
+        environment["DRUNC_HOST_NAME"] = host
 
-        exports = [
-            f"export {name}={shlex.quote(os.environ[name])}"
-            for name in environment_names
-            if name in os.environ
-        ]
-
-        commands = [
-            f"source {shlex.quote(rte_script)}",
-            *exports,
-            f"exec drunc-run-control {int(port)}",
-        ]
-
-        remote_command = shlex.join(["bash", "-c", " && ".join(commands)])
-        arguments.append(remote_command)
-
-        self.run_control_process = self.ssh(
-            *arguments,
-            _out=self.log.info,
-            _err=self.log.error,
-            _bg=True,
-            _bg_exc=False,
-            _new_session=True,
-            _preexec_fn=on_parent_exit(signal.SIGTERM),
+        boot_request = BootRequest(
+            token=request.token,
+            process_description=ProcessDescription(
+                metadata=ProcessMetadata(
+                    user=user,
+                    session=session.name,
+                    name=f"{session.name}-run-control",
+                    hostname=host,
+                ),
+                env=environment,
+                executable_and_arguments=[
+                    ProcessDescription.ExecAndArgs(exec="source", args=[rte_script]),
+                    ProcessDescription.ExecAndArgs(
+                        exec="drunc-run-control", args=[str(port)]
+                    ),
+                ],
+                process_execution_directory="/tmp",
+                process_logs_path=f"/tmp/drunc-run-control-{process_uuid}.log",
+            ),
+            process_restriction=ProcessRestriction(allowed_hosts=[host]),
+        )
+        self._get_run_control_lifetime_manager().start_process(
+            process_uuid, boot_request
         )
 
         with self._active_sessions_lock:
             self._active_sessions[session_id].run_control_address = f"{host}:{port}"
+            self._run_control_process_uuids[session_id] = process_uuid
 
         return Response(
             name=session.name,
@@ -314,6 +316,21 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             flag=ResponseFlag.EXECUTED_SUCCESSFULLY,
             children=[],
         )
+
+    def _get_run_control_lifetime_manager(self):
+        with self._run_control_lifetime_manager_lock:
+            if self._run_control_lifetime_manager is None:
+                from drunc.processes.ssh_process_lifetime_manager_from_forked_process import (
+                    SSHProcessLifetimeManagerShellOnForkedProcess,
+                )
+
+                self._run_control_lifetime_manager = (
+                    SSHProcessLifetimeManagerShellOnForkedProcess(
+                        disable_localhost_host_key_check=True,
+                        logger=self.log,
+                    )
+                )
+            return self._run_control_lifetime_manager
 
         # advertises
 

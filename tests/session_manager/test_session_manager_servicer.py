@@ -225,15 +225,27 @@ def test_boot_run_control_saves_address(session_manager, mock_context, monkeypat
     monkeypatch.setattr(
         "drunc.process_manager.utils.get_rte_script", lambda: "/tmp/rte.sh"
     )
+    lifetime_manager = MagicMock()
+    monkeypatch.setattr(
+        session_manager,
+        "_get_run_control_lifetime_manager",
+        lambda: lifetime_manager,
+    )
 
     request = BootRunControlRequest(session_id="session_id")
-    with patch("sh.Command") as ssh_command:
-        response = session_manager.boot_run_control(request, mock_context)
+    response = session_manager.boot_run_control(request, mock_context)
 
     assert session.run_control_address == "localhost:50005"
     assert not other_session.HasField("run_control_address")
     assert response.name == "session_to_boot"
-    ssh_command.assert_called_once_with("/usr/bin/ssh")
+    lifetime_manager.start_process.assert_called_once()
+    process_uuid, boot_request = lifetime_manager.start_process.call_args.args
+    assert process_uuid == session_manager._run_control_process_uuids["session_id"]
+    assert boot_request.process_description.metadata.session == session.name
+    assert boot_request.process_description.executable_and_arguments[-1].exec == (
+        "drunc-run-control"
+    )
+    assert boot_request.process_restriction.allowed_hosts == ["localhost"]
 
 
 def test_boot_run_control_rejects_missing_session(session_manager, mock_context):

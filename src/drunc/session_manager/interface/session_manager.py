@@ -25,16 +25,20 @@ def serve(session_manager: SessionManager, address: str) -> None:
         address: The address to bind the server to.
     """
     logger = get_logger("session_manager.serve")
-    server = grpc.server(
-        futures.ThreadPoolExecutor(max_workers=MANAGER_SERVER_GRPC_MAX_WORKERS),
-        options=MANAGER_SERVER_GRPC_CONFIG,
-        interceptors=[RichErrorServerInterceptor()],
-    )
-    add_SessionManagerServicer_to_server(session_manager, server)
-    port = server.add_insecure_port(address)
-    server.start()
-    logger.info(f"{session_manager.name} listening on port {port}")
-    server.wait_for_termination(timeout=None)
+    session_manager.prepare_for_serving()
+    try:
+        server = grpc.server(
+            futures.ThreadPoolExecutor(max_workers=MANAGER_SERVER_GRPC_MAX_WORKERS),
+            options=MANAGER_SERVER_GRPC_CONFIG,
+            interceptors=[RichErrorServerInterceptor()],
+        )
+        add_SessionManagerServicer_to_server(session_manager, server)
+        port = server.add_insecure_port(address)
+        server.start()
+        logger.info(f"{session_manager.name} listening on port {port}")
+        server.wait_for_termination(timeout=None)
+    finally:
+        session_manager.shutdown()
 
 
 @click.command()
