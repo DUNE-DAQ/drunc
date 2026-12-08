@@ -90,21 +90,19 @@ class FSMConfHandler(ConfHandler):
 
             arguments = []
 
-            # pre and post transitions shall always be created 
-            # even if they are empty in the configuration
-            seq = PreOrPostTransitionSequence(tr,"pre")
-            pre = transition.pre_transition
-            if pre is not None:
-                self._fill_x_transition(seq, pre)
-                arguments += seq.get_arguments()
-            self.pre_transitions[tr] = seq
+            # this maps the pre/post with the attribute for configuration
+            function_map = { "pre":"pre_transition",
+                             "post":"post_transition" }
 
-            seq = PreOrPostTransitionSequence(tr,"post")                
-            post = transition.post_transition
-            if post is not None:
-                self._fill_x_transition(seq, post)
-                arguments += seq.get_arguments()
-            self.post_transitions[tr] = seq
+            for prefix, attribute in function_map.items():
+                # pre and post transitions shall always be created 
+                # even if they are empty in the configuration
+                seq = PreOrPostTransitionSequence(tr, prefix)
+                conf = getattr(transition, attribute)
+                if conf is not None :
+                    self._fill_x_transition(seq, conf)
+                    arguments += seq.get_arguments()
+                getattr(self, f"{attribute}s")[tr] = seq
 
             ## fill the arguments
             ## at this points all the actions are registered we just need to register arguments
