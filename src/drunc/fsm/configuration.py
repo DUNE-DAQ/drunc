@@ -88,21 +88,24 @@ class FSMConfHandler(ConfHandler):
                 arguments=[],  # list(google.protobuf.any_pb2.Any)
             )
 
+            # now that the transition is created
+            # we create the pre and post transition sequences
+            # The operation are the same for pre and post
+            # so we optimise a bit to avoid copying code
             arguments = []
-
-            # this maps the pre/post with the attribute for configuration
-            function_map = { "pre":"pre_transition",
-                             "post":"post_transition" }
-
-            for prefix, attribute in function_map.items():
+            transition_map = (
+                ("pre", transition.pre_transition, self.pre_transitions ),
+                ("post", transition.post_transition, self.post_transitions ),
+                )
+            
+            for prefix, conf, self_x_transitions in transition_map :
                 # pre and post transitions shall always be created 
                 # even if they are empty in the configuration
                 seq = PreOrPostTransitionSequence(tr, prefix)
-                conf = getattr(transition, attribute)
                 if conf is not None :
                     self._fill_x_transition(seq, conf)
                     arguments += seq.get_arguments()
-                getattr(self, f"{attribute}s")[tr] = seq
+                self_x_transitions[tr] = seq
 
             ## fill the arguments
             ## at this points all the actions are registered we just need to register arguments
