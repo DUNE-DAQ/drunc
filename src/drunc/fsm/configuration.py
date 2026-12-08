@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import cast
 
-from conffwk.dal import FSMData
+from conffwk.dal import FSMData, FSMxTransition
 from druncschema.controller_pb2 import FSMSequence
 
 from drunc.fsm._protocols import FSMActionProtocol
