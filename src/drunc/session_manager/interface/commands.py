@@ -99,11 +99,25 @@ def load_session(ctx, session_file: str, session_id: str) -> None:
 @click.argument("session_id", type=str)
 @click.pass_context
 def boot_run_control(ctx, session_id: str) -> None:
-    ctx.obj.get_driver("session_manager").boot_run_control(session_id)
+    driver = ctx.obj.get_driver("session_manager")
+    driver.boot_run_control(session_id)
+    sessions = driver.list_all_sessions().active_sessions
+    session = next(
+        (
+            session
+            for session in sessions
+            if session.config_key.session_id == session_id
+        ),
+        None,
+    )
+    if session is None or not session.HasField("run_control_address"):
+        raise click.ClickException(
+            f"Run control address for session '{session_id}' is unavailable."
+        )
 
     ctx.obj.print(
         Panel(
-            "Controller endpoint: 'localhost:50005', point your 'drunc-run-controller-shell' to it.",
+            f"Controller endpoint: '{session.run_control_address}' for session ID '{session_id}', point your 'drunc-run-control-shell' to it.",
             padding=(2, 6),
             style="violet",
             border_style="violet",

@@ -2,6 +2,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+from click.testing import CliRunner
 from druncschema.description_pb2 import Description
 from druncschema.request_response_pb2 import ResponseFlag
 from druncschema.session_manager_pb2 import (
@@ -16,6 +17,7 @@ from druncschema.session_manager_pb2 import (
 )
 
 from drunc.exceptions import DruncSetupException
+from drunc.session_manager.interface.commands import boot_run_control
 
 
 def test_describe(
@@ -226,6 +228,13 @@ def test_boot_run_control_saves_address(session_manager, mock_context, monkeypat
     monkeypatch.setattr(
         "drunc.process_manager.utils.get_rte_script", lambda: "/tmp/rte.sh"
     )
+    monkeypatch.setattr(
+        "drunc.session_manager.session_manager.find_free_port",
+        lambda start, end: 50123,
+    )
+    monkeypatch.setattr(
+        "drunc.session_manager.session_manager.socket.gethostname", lambda: "test-host"
+    )
     lifetime_manager = MagicMock()
     monkeypatch.setattr(
         session_manager,
@@ -236,7 +245,7 @@ def test_boot_run_control_saves_address(session_manager, mock_context, monkeypat
     request = BootRunControlRequest(session_id="session_id")
     response = session_manager.boot_run_control(request, mock_context)
 
-    assert session.run_control_address == "localhost:50005"
+    assert session.run_control_address == "test-host:50123"
     assert not other_session.HasField("run_control_address")
     assert response.name == "session_to_boot"
     lifetime_manager.start_process.assert_called_once()
@@ -246,6 +255,9 @@ def test_boot_run_control_saves_address(session_manager, mock_context, monkeypat
     assert boot_request.process_description.executable_and_arguments[-1].exec == (
         "drunc-run-control"
     )
+    assert boot_request.process_description.executable_and_arguments[-1].args == [
+        "50123"
+    ]
     assert boot_request.process_restriction.allowed_hosts == ["localhost"]
 
 
@@ -255,6 +267,28 @@ def test_boot_run_control_rejects_missing_session(session_manager, mock_context)
     with pytest.raises(DruncSetupException) as excinfo:
         session_manager.boot_run_control(request, mock_context)
     assert "No active session with ID 'missing_session'" in excinfo.value.details
+
+
+def test_boot_run_control_command_displays_session_address():
+    driver = MagicMock()
+    driver.list_all_sessions.return_value = AllActiveSessions(
+        active_sessions=[
+            ActiveSession(
+                config_key=ConfigKey(session_id="session_id"),
+                run_control_address="test-host:50123",
+            )
+        ]
+    )
+    context = MagicMock()
+    context.get_driver.return_value = driver
+
+    result = CliRunner().invoke(boot_run_control, ["session_id"], obj=context)
+
+    assert result.exit_code == 0, result.output
+    driver.boot_run_control.assert_called_once_with("session_id")
+    assert "Controller endpoint: 'test-host:50123' for session ID 'session_id'" in (
+        context.print.call_args.args[0].renderable
+    )
 
 
 def test_terminate_run_control_uses_lifetime_manager(

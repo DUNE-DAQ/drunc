@@ -1,12 +1,14 @@
 """The session manager service."""
 
 import abc
+import socket
 from os import getenv
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
 
 from conffwk import Configuration
+from daqconf.utils import find_free_port
 from druncschema.common_pb2 import LoggerTarget, SendLogRequest, SendLogResponse
 from druncschema.description_pb2 import CommandDescription, Description
 
@@ -286,9 +288,10 @@ class SessionManager(abc.ABC, SessionManagerServicer):
                 message="Unable to boot run control",
                 details=f"Run control is already assigned to session with ID '{session_id}'.",
             )
-        port = 50005
+        port = find_free_port(50020, 52000)
         user = getpass.getuser()
         host = "localhost"
+        advertised_host = socket.gethostname()
         try:
             from drunc.process_manager.utils import get_rte_script
 
@@ -339,7 +342,9 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         )
 
         with self._active_sessions_lock:
-            self._active_sessions[session_id].run_control_address = f"{host}:{port}"
+            self._active_sessions[
+                session_id
+            ].run_control_address = f"{advertised_host}:{port}"
             self._run_control_process_uuids[session_id] = process_uuid
 
         return Response(
