@@ -4,8 +4,8 @@ import multiprocessing as mp
 import os
 import signal
 import sys
+import time
 import types
-from time import sleep
 from typing import cast
 from urllib.parse import ParseResult, urlparse
 
@@ -66,6 +66,7 @@ from drunc.unified_shell.context import UnifiedShellMode
 from drunc.unified_shell.shell_utils import generate_fsm_sequence_command
 from drunc.utils.configuration import OKSKey
 from drunc.utils.grpc_utils import ServerUnreachable
+from drunc.utils.shell_utils import check_and_cd_execution_path
 from drunc.utils.utils import (
     format_name_for_cli,
     get_logger,
@@ -127,6 +128,16 @@ from drunc.utils.utils import (
         "continue executing commands, mainly for use in testing scenarios."
     ),
 )
+@click.option(
+    "-e",
+    "--execution-path",
+    type=click.Path(exists=True, file_okay=False, writable=True, resolve_path=True),
+    default=None,
+    help=(
+        "Define the working path for which the unified shell will operate. Sets the "
+        "current working directory for all operations."
+    ),
+)
 @click.pass_context
 def unified_shell(
     ctx: click.core.Context,
@@ -139,6 +150,7 @@ def unified_shell(
     log_path: str,
     safe_mode: bool,
     no_stop_error_batch_mode: bool,
+    execution_path: str | None,
 ) -> None:
     """
     The unified shell is a command line interface to interact with the process manager
@@ -156,6 +168,8 @@ def unified_shell(
         override_logs: Whether to override logs or not.
         log_path: The log path to use.
         safe_mode: Whether to enable safe mode or not.
+        no_stop_error_batch_mode: Do not stop on errors if running in batch mode.
+        execution_path: The working path for which the unified shell will operate.
 
     Returns:
         None
@@ -172,6 +186,9 @@ def unified_shell(
     ctx.obj.log.info(
         f"User {getpass.getuser()} [green]starting the unified_shell[/green]"
     )
+
+    # Check the execution path is a writable directory, switch to it if it is
+    check_and_cd_execution_path(ctx.obj.log, execution_path)
 
     # Parse the process manager argument to determine if it's a config or an address
     # If the process manager is already running, connect to it.
@@ -266,6 +283,7 @@ def unified_shell(
                 # sigint gets sent to the PM, so we need to ignore it, otherwise everytime the user ctrl-c on the shell, the PM goes down
                 "generated_port": port,
                 "running_mode": running_mode,
+                "execution_path": None,
             },
         )
         ctx.obj.pm_process.start()
@@ -290,7 +308,7 @@ def unified_shell(
                     "[red]Please check the full traceback in the terminal above this message.[/red]"
                 )
                 sys.exit(exit_code if exit_code else 1)
-            sleep(0.1)
+            time.sleep(0.1)
 
         if not process_started:
             # This message will only show if the process is *alive* but never sent the "ready" signal
@@ -337,9 +355,10 @@ def unified_shell(
                 f"{ctx.obj.pm_process.exitcode}"
             )
 
-        if ctx.obj.pm_process.is_alive():
-            ctx.obj.pm_process.terminate()
-            ctx.obj.pm_process.join()
+        # Only the internal process manager is owned by this shell; an external one
+        # has no pm_process.
+        if internal_pm and ctx.obj.pm_process.is_alive():
+            stop_internal_pm(ctx.obj.pm_process, ctx.obj.log)
 
         sys.exit(1)
     ctx.obj.log.debug("Communication with the process manager verified successfully")
@@ -561,15 +580,7 @@ def unified_shell(
 
         # Remove the process manager
         if internal_pm:
-            ctx.obj.pm_process.terminate()  # Send a SIGTERM to the pm_process
-            ctx.obj.pm_process.join(timeout=2)  # Block continuing execution for 2s
-            if ctx.obj.pm_process.is_alive():
-                ctx.obj.log.warning(
-                    "Process manager did not exit in time, terminating forcefully."
-                )
-                ctx.obj.pm_process.kill()  # Send a SIGKILL
-                ctx.obj.pm_process.join()  # Block until the process is dead
-            ctx.obj.log.debug("Process manager terminated")
+            stop_internal_pm(ctx.obj.pm_process, ctx.obj.log)
 
         ctx.obj.log.info("[green]unified_shell exited successfully[/green]")
         logging.shutdown()
@@ -719,3 +730,32 @@ def validate_chain(ctx: click.core.Context, chain_args: list[str]) -> None:
 
     except click.ClickException as e:
         raise DruncBatchShellError(str(e)) from e
+
+
+def stop_internal_pm(pm_process: mp.Process, log: logging.Logger) -> None:
+    """
+    Stop the internal process manager, sending SIGKILL if it does not exit in time.
+
+    Args:
+        pm_process: The internal process manager process.
+        log: Logger to report the shutdown on.
+
+    Returns:
+        None
+    """
+
+    # Ask the process manager to shut down and wait for it to exit.
+    start = time.monotonic()
+    pm_process.terminate()  # Send a SIGTERM to the pm_process
+    pm_process.join(timeout=10.0)
+
+    # Exceeding the timeout means the process manager is stuck, so force it to exit.
+    if pm_process.is_alive():
+        log.warning(
+            f"Process manager did not exit within {10.0:.0f}s, sending SIGKILL."
+        )
+        pm_process.kill()  # Send a SIGKILL
+        pm_process.join()  # Block until the process is dead
+        return
+
+    log.debug(f"Process manager exited in {time.monotonic() - start:.2f}s")
