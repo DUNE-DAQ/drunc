@@ -301,3 +301,31 @@ def test_terminate_run_control_rejects_missing_session(session_manager, mock_con
     with pytest.raises(DruncSetupException) as excinfo:
         session_manager.terminate_run_control(request, mock_context)
     assert "No active session with ID 'missing_session'" in excinfo.value.details
+
+
+def test_shutdown_terminates_all_run_controls(session_manager):
+    lifetime_manager = MagicMock()
+    lifetime_manager.is_process_alive.return_value = False
+    session_manager._run_control_lifetime_manager = lifetime_manager
+    for session_id, process_uuid in (
+        ("session_1", "run_control_1"),
+        ("session_2", "run_control_2"),
+    ):
+        session_manager._active_sessions[session_id] = ActiveSession(
+            name=session_id,
+            user="dummy_user",
+            config_key=ConfigKey(file="dummy_file", session_id=session_id),
+            run_control_address="localhost:50005",
+        )
+        session_manager._run_control_process_uuids[session_id] = process_uuid
+
+    session_manager.shutdown()
+
+    lifetime_manager.kill_process.assert_any_call("run_control_1")
+    lifetime_manager.kill_process.assert_any_call("run_control_2")
+    lifetime_manager.shutdown.assert_called_once()
+    assert not session_manager._run_control_process_uuids
+    assert all(
+        not session.HasField("run_control_address")
+        for session in session_manager._active_sessions.values()
+    )

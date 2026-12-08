@@ -72,11 +72,42 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         self._get_run_control_lifetime_manager()
 
     def shutdown(self) -> None:
+        with self._active_sessions_lock:
+            run_control_processes = list(self._run_control_process_uuids.items())
+
         with self._run_control_lifetime_manager_lock:
             lifetime_manager = self._run_control_lifetime_manager
-            self._run_control_lifetime_manager = None
-        if lifetime_manager is not None:
+
+        if lifetime_manager is None:
+            return
+
+        for session_id, process_uuid in run_control_processes:
+            try:
+                lifetime_manager.kill_process(process_uuid)
+                if lifetime_manager.is_process_alive(process_uuid):
+                    self.log.error(
+                        f"Run control for session '{session_id}' is still running after shutdown."
+                    )
+                    continue
+
+                with self._active_sessions_lock:
+                    session = self._active_sessions.get(session_id)
+                    if session is not None and session.HasField("run_control_address"):
+                        session.ClearField("run_control_address")
+                    self._run_control_process_uuids.pop(session_id, None)
+            except Exception as e:
+                self.log.error(
+                    f"Failed to terminate run control for session '{session_id}': {e}"
+                )
+
+        try:
             lifetime_manager.shutdown()
+        except Exception as e:
+            self.log.error(f"Failed to shut down run-control lifetime manager: {e}")
+        finally:
+            with self._run_control_lifetime_manager_lock:
+                if self._run_control_lifetime_manager is lifetime_manager:
+                    self._run_control_lifetime_manager = None
 
     def describe(self, request: Request, context: ServicerContext) -> Description:
         """Respond with a description of this session manager service.
