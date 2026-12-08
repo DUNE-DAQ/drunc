@@ -11,6 +11,7 @@ from druncschema.session_manager_pb2 import (
     ConfigKey,
     LoadSessionRequest,
     LoadSessionResponse,
+    TerminateRunControlRequest,
 )
 from druncschema.session_manager_pb2_grpc import SessionManagerStub
 from druncschema.token_pb2 import Token
@@ -171,3 +172,10 @@ class SessionManagerDriver:
         response = self.stub.boot_run_control(request, timeout=timeout)
 
         return response
+
+    def terminate_run_control(self, session_id: str, timeout: int | float = 60):
+        request = TerminateRunControlRequest(
+            token=copy_token(self.token), session_id=session_id
+        )
+
+        return self.stub.terminate_run_control(request, timeout=timeout)

@@ -30,6 +30,7 @@ from druncschema.session_manager_pb2 import (
     ConfigKey,
     LoadSessionRequest,
     LoadSessionResponse,
+    TerminateRunControlRequest,
 )
 from druncschema.session_manager_pb2_grpc import SessionManagerServicer
 from grpc import ServicerContext
@@ -331,6 +332,49 @@ class SessionManager(abc.ABC, SessionManagerServicer):
                     )
                 )
             return self._run_control_lifetime_manager
+
+    def terminate_run_control(
+        self, request: TerminateRunControlRequest, context: ServicerContext
+    ) -> Response:
+        session_id = request.session_id
+        with self._active_sessions_lock:
+            session = self._active_sessions.get(session_id)
+
+        if session is None:
+            raise DruncSetupException(
+                message="Unable to terminate run control",
+                details=f"No active session with ID '{session_id}' found.",
+            )
+        if not session.HasField("run_control_address"):
+            raise DruncSetupException(
+                message="Unable to terminate run control",
+                details=f"Session with ID '{session_id}' has no run control server.",
+            )
+        process_uuid = self._run_control_process_uuids.get(session_id)
+        if process_uuid is None:
+            raise DruncSetupException(
+                message="Unable to terminate run control",
+                details=f"No tracked run-control process for session with ID '{session_id}'.",
+            )
+
+        lifetime_manager = self._get_run_control_lifetime_manager()
+        lifetime_manager.kill_process(process_uuid)
+        if lifetime_manager.is_process_alive(process_uuid):
+            raise DruncSetupException(
+                message="Unable to terminate run control",
+                details=f"Run control for session with ID '{session_id}' is still running.",
+            )
+
+        with self._active_sessions_lock:
+            self._active_sessions[session_id].ClearField("run_control_address")
+            self._run_control_process_uuids.pop(session_id, None)
+
+        return Response(
+            name=session.name,
+            token=request.token,
+            flag=ResponseFlag.EXECUTED_SUCCESSFULLY,
+            children=[],
+        )
 
         # advertises
 

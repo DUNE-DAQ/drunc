@@ -12,6 +12,7 @@ from druncschema.session_manager_pb2 import (
     ConfigKey,
     LoadSessionRequest,
     LoadSessionResponse,
+    TerminateRunControlRequest,
 )
 
 from drunc.exceptions import DruncSetupException
@@ -253,4 +254,50 @@ def test_boot_run_control_rejects_missing_session(session_manager, mock_context)
 
     with pytest.raises(DruncSetupException) as excinfo:
         session_manager.boot_run_control(request, mock_context)
+    assert "No active session with ID 'missing_session'" in excinfo.value.details
+
+
+def test_terminate_run_control_uses_lifetime_manager(
+    session_manager, mock_context, monkeypatch
+):
+    session = ActiveSession(
+        name="session_to_stop",
+        user="dummy_user",
+        config_key=ConfigKey(file="dummy_file", session_id="session_id"),
+        run_control_address="localhost:50005",
+    )
+    session_manager._active_sessions["session_id"] = session
+    session_manager._run_control_process_uuids["session_id"] = "run_control_uuid"
+    other_session = ActiveSession(
+        name="session_to_stop",
+        user="dummy_user",
+        config_key=ConfigKey(file="dummy_file", session_id="other_id"),
+        run_control_address="localhost:50006",
+    )
+    session_manager._active_sessions["other_id"] = other_session
+    session_manager._run_control_process_uuids["other_id"] = "other_uuid"
+    lifetime_manager = MagicMock()
+    lifetime_manager.is_process_alive.return_value = False
+    monkeypatch.setattr(
+        session_manager,
+        "_get_run_control_lifetime_manager",
+        lambda: lifetime_manager,
+    )
+    request = TerminateRunControlRequest(session_id="session_id")
+
+    response = session_manager.terminate_run_control(request, mock_context)
+
+    lifetime_manager.kill_process.assert_called_once_with("run_control_uuid")
+    assert not session.HasField("run_control_address")
+    assert "session_id" not in session_manager._run_control_process_uuids
+    assert other_session.run_control_address == "localhost:50006"
+    assert session_manager._run_control_process_uuids["other_id"] == "other_uuid"
+    assert response.name == "session_to_stop"
+
+
+def test_terminate_run_control_rejects_missing_session(session_manager, mock_context):
+    request = TerminateRunControlRequest(session_id="missing_session")
+
+    with pytest.raises(DruncSetupException) as excinfo:
+        session_manager.terminate_run_control(request, mock_context)
     assert "No active session with ID 'missing_session'" in excinfo.value.details

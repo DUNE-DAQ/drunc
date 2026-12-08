@@ -110,3 +110,11 @@ def boot_run_control(ctx, session_id: str) -> None:
         ),
         justify="center",
     )  # rich tables require console printing
+
+
+@click.command("terminate_run_control")
+@click.argument("session_id", type=str)
+@click.pass_context
+def terminate_run_control(ctx, session_id: str) -> None:
+    response = ctx.obj.get_driver("session_manager").terminate_run_control(session_id)
+    click.echo(response)
