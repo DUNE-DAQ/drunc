@@ -10,27 +10,25 @@ from unittest.mock import call, patch
 import grpc
 import pytest
 from druncschema.session_manager_pb2 import (
-    BootRunControlRequest,
     ConfigKey,
+    DeprovisionRCRequest,
     LoadSessionRequest,
     LoadSessionResponse,
-    TerminateRunControlRequest,
+    ProvisionRCRequest,
 )
 
 from drunc.utils.grpc_utils import GrpcErrorDetails
 
 
-def test_terminate_session_uses_terminate_run_control_rpc(mock_driver):
+def test_terminate_session_uses_deprovision_rc_rpc(mock_driver):
     with patch.object(mock_driver, "stub") as stub:
         response = mock_driver.terminate_session("session_id", timeout=12)
 
-        stub.terminate_run_control.assert_called_once_with(
-            TerminateRunControlRequest(
-                token=mock_driver.token, session_id="session_id"
-            ),
+        stub.deprovision_rc.assert_called_once_with(
+            DeprovisionRCRequest(token=mock_driver.token, session_id="session_id"),
             timeout=12,
         )
-        assert response is stub.terminate_run_control.return_value
+        assert response is stub.deprovision_rc.return_value
 
 
 def test_load_session_boots_run_control(mock_driver):
@@ -50,14 +48,14 @@ def test_load_session_boots_run_control(mock_driver):
                 ),
                 timeout=12,
             ),
-            call.boot_run_control(
-                BootRunControlRequest(token=mock_driver.token, session_id="session_id"),
+            call.provision_rc(
+                ProvisionRCRequest(token=mock_driver.token, session_id="session_id"),
                 timeout=12,
             ),
         ]
 
 
-@pytest.mark.parametrize("failed_method", ["load_session", "boot_run_control"])
+@pytest.mark.parametrize("failed_method", ["load_session", "provision_rc"])
 def test_load_session_propagates_rpc_failure(mock_driver, failed_method):
     with patch.object(mock_driver, "stub") as stub:
         rpc_error = grpc.RpcError("Simulated gRPC failure")
@@ -69,9 +67,9 @@ def test_load_session_propagates_rpc_failure(mock_driver, failed_method):
         assert error.value is rpc_error
         stub.load_session.assert_called_once()
         if failed_method == "load_session":
-            stub.boot_run_control.assert_not_called()
+            stub.provision_rc.assert_not_called()
         else:
-            stub.boot_run_control.assert_called_once()
+            stub.provision_rc.assert_called_once()
 
 
 @pytest.mark.parametrize(

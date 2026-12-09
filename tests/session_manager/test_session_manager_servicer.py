@@ -9,11 +9,13 @@ from druncschema.session_manager_pb2 import (
     ActiveSession,
     AllActiveSessions,
     AllConfigKeys,
-    BootRunControlRequest,
     ConfigKey,
+    DeprovisionRCRequest,
+    DeprovisionRCResponse,
     LoadSessionRequest,
     LoadSessionResponse,
-    TerminateRunControlRequest,
+    ProvisionRCRequest,
+    ProvisionRCResponse,
 )
 
 from drunc.exceptions import DruncSetupException
@@ -212,7 +214,7 @@ def test_load_session_duplicate_id(session_manager, mock_context):
     assert session_manager._active_sessions[session_id].config_key == mock_config
 
 
-def test_boot_run_control_saves_address(session_manager, mock_context, monkeypatch):
+def test_provision_rc_saves_address(session_manager, mock_context, monkeypatch):
     session = ActiveSession(
         name="session_to_boot",
         user="dummy_user",
@@ -242,8 +244,9 @@ def test_boot_run_control_saves_address(session_manager, mock_context, monkeypat
         lambda: lifetime_manager,
     )
 
-    request = BootRunControlRequest(session_id="session_id")
-    response = session_manager.boot_run_control(request, mock_context)
+    request = ProvisionRCRequest(session_id="session_id")
+    response = session_manager.provision_rc(request, mock_context)
+    assert isinstance(response, ProvisionRCResponse)
 
     assert session.run_control_address == "test-host:50123"
     assert not other_session.HasField("run_control_address")
@@ -261,11 +264,11 @@ def test_boot_run_control_saves_address(session_manager, mock_context, monkeypat
     assert boot_request.process_restriction.allowed_hosts == ["localhost"]
 
 
-def test_boot_run_control_rejects_missing_session(session_manager, mock_context):
-    request = BootRunControlRequest(session_id="missing_session")
+def test_provision_rc_rejects_missing_session(session_manager, mock_context):
+    request = ProvisionRCRequest(session_id="missing_session")
 
     with pytest.raises(DruncSetupException) as excinfo:
-        session_manager.boot_run_control(request, mock_context)
+        session_manager.provision_rc(request, mock_context)
     assert "No active session with ID 'missing_session'" in excinfo.value.details
 
 
@@ -307,7 +310,7 @@ def test_load_session_command_does_not_boot_after_load_failure():
     )
 
     assert result.exit_code != 0
-    driver.boot_run_control.assert_not_called()
+    driver.provision_rc.assert_not_called()
     driver.list_all_sessions.assert_not_called()
     context.print.assert_not_called()
 
@@ -322,7 +325,7 @@ def test_terminate_session_command():
     driver.terminate_session.assert_called_once_with("session_id")
 
 
-def test_terminate_run_control_uses_lifetime_manager(
+def test_deprovision_rc_uses_lifetime_manager(
     session_manager, mock_context, monkeypatch
 ):
     session = ActiveSession(
@@ -348,9 +351,10 @@ def test_terminate_run_control_uses_lifetime_manager(
         "_get_run_control_lifetime_manager",
         lambda: lifetime_manager,
     )
-    request = TerminateRunControlRequest(session_id="session_id")
+    request = DeprovisionRCRequest(session_id="session_id")
 
-    response = session_manager.terminate_run_control(request, mock_context)
+    response = session_manager.deprovision_rc(request, mock_context)
+    assert isinstance(response, DeprovisionRCResponse)
 
     lifetime_manager.kill_process.assert_called_once_with("run_control_uuid")
     lifetime_manager.is_process_alive.assert_called_once_with("run_control_uuid")
@@ -364,7 +368,7 @@ def test_terminate_run_control_uses_lifetime_manager(
 
 
 @pytest.mark.parametrize("kill_raises", [False, True])
-def test_terminate_run_control_preserves_session_on_stop_failure(
+def test_deprovision_rc_preserves_session_on_stop_failure(
     session_manager, mock_context, monkeypatch, kill_raises
 ):
     session = ActiveSession(
@@ -384,8 +388,8 @@ def test_terminate_run_control_preserves_session_on_stop_failure(
     )
 
     with pytest.raises(RuntimeError if kill_raises else DruncSetupException):
-        session_manager.terminate_run_control(
-            TerminateRunControlRequest(session_id="session_id"), mock_context
+        session_manager.deprovision_rc(
+            DeprovisionRCRequest(session_id="session_id"), mock_context
         )
 
     assert session_manager._active_sessions["session_id"] is session
@@ -395,11 +399,11 @@ def test_terminate_run_control_preserves_session_on_stop_failure(
     )
 
 
-def test_terminate_run_control_rejects_missing_session(session_manager, mock_context):
-    request = TerminateRunControlRequest(session_id="missing_session")
+def test_deprovision_rc_rejects_missing_session(session_manager, mock_context):
+    request = DeprovisionRCRequest(session_id="missing_session")
 
     with pytest.raises(DruncSetupException) as excinfo:
-        session_manager.terminate_run_control(request, mock_context)
+        session_manager.deprovision_rc(request, mock_context)
     assert "No active session with ID 'missing_session'" in excinfo.value.details
 
 

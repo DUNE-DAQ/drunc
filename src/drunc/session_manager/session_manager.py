@@ -21,18 +21,19 @@ from druncschema.process_manager_pb2 import (
 )
 from druncschema.request_response_pb2 import (
     Request,
-    Response,
     ResponseFlag,
 )
 from druncschema.session_manager_pb2 import (
     ActiveSession,
     AllActiveSessions,
     AllConfigKeys,
-    BootRunControlRequest,
     ConfigKey,
+    DeprovisionRCRequest,
+    DeprovisionRCResponse,
     LoadSessionRequest,
     LoadSessionResponse,
-    TerminateRunControlRequest,
+    ProvisionRCRequest,
+    ProvisionRCResponse,
 )
 from druncschema.session_manager_pb2_grpc import SessionManagerServicer
 from grpc import ServicerContext
@@ -268,9 +269,9 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             token=None, name=self.name, flag=ResponseFlag.EXECUTED_SUCCESSFULLY
         )
 
-    def boot_run_control(
-        self, request: BootRunControlRequest, context: ServicerContext
-    ):
+    def provision_rc(
+        self, request: ProvisionRCRequest, context: ServicerContext
+    ) -> ProvisionRCResponse:
         import getpass
         import os
 
@@ -347,11 +348,10 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             ].run_control_address = f"{advertised_host}:{port}"
             self._run_control_process_uuids[session_id] = process_uuid
 
-        return Response(
+        return ProvisionRCResponse(
             name=session.name,
             token=request.token,
             flag=ResponseFlag.EXECUTED_SUCCESSFULLY,
-            children=[],
         )
 
     def _get_run_control_lifetime_manager(self):
@@ -369,9 +369,9 @@ class SessionManager(abc.ABC, SessionManagerServicer):
                 )
             return self._run_control_lifetime_manager
 
-    def terminate_run_control(
-        self, request: TerminateRunControlRequest, context: ServicerContext
-    ) -> Response:
+    def deprovision_rc(
+        self, request: DeprovisionRCRequest, context: ServicerContext
+    ) -> DeprovisionRCResponse:
         session_id = request.session_id
         with self._active_sessions_lock:
             session = self._active_sessions.get(session_id)
@@ -407,11 +407,10 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             # delete the session from the active sessions
             self._active_sessions.pop(session_id)
 
-        return Response(
+        return DeprovisionRCResponse(
             name=session.name,
             token=request.token,
             flag=ResponseFlag.EXECUTED_SUCCESSFULLY,
-            children=[],
         )
 
         # advertises

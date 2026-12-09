@@ -7,11 +7,12 @@ from druncschema.request_response_pb2 import Request
 from druncschema.session_manager_pb2 import (
     AllActiveSessions,
     AllConfigKeys,
-    BootRunControlRequest,
     ConfigKey,
+    DeprovisionRCRequest,
+    DeprovisionRCResponse,
     LoadSessionRequest,
     LoadSessionResponse,
-    TerminateRunControlRequest,
+    ProvisionRCRequest,
 )
 from druncschema.session_manager_pb2_grpc import SessionManagerStub
 from druncschema.token_pb2 import Token
@@ -136,10 +137,10 @@ class SessionManagerDriver:
         # Keep the boot command separate in the server, but have only a single call in the driver
         # This is by design, since the load session should do everything
         # but we still want to separate the RPC commands (afaik)
-        boot_request = BootRunControlRequest(
+        provision_request = ProvisionRCRequest(
             token=copy_token(self.token), session_id=session_id
         )
-        self.stub.boot_run_control(boot_request, timeout=timeout)
+        self.stub.provision_rc(provision_request, timeout=timeout)
 
         return response
 
@@ -172,10 +173,12 @@ class SessionManagerDriver:
         )
         self.stub.send_log(request, timeout=timeout)
 
-    def terminate_session(self, session_id: str, timeout: int | float = 60):
+    def terminate_session(
+        self, session_id: str, timeout: int | float = 60
+    ) -> DeprovisionRCResponse:
         """Stop the run control and remove its active session."""
-        request = TerminateRunControlRequest(
+        request = DeprovisionRCRequest(
             token=copy_token(self.token), session_id=session_id
         )
 
-        return self.stub.terminate_run_control(request, timeout=timeout)
+        return self.stub.deprovision_rc(request, timeout=timeout)
