@@ -14,9 +14,23 @@ from druncschema.session_manager_pb2 import (
     ConfigKey,
     LoadSessionRequest,
     LoadSessionResponse,
+    TerminateRunControlRequest,
 )
 
 from drunc.utils.grpc_utils import GrpcErrorDetails
+
+
+def test_terminate_session_uses_terminate_run_control_rpc(mock_driver):
+    with patch.object(mock_driver, "stub") as stub:
+        response = mock_driver.terminate_session("session_id", timeout=12)
+
+        stub.terminate_run_control.assert_called_once_with(
+            TerminateRunControlRequest(
+                token=mock_driver.token, session_id="session_id"
+            ),
+            timeout=12,
+        )
+        assert response is stub.terminate_run_control.return_value
 
 
 def test_load_session_boots_run_control(mock_driver):

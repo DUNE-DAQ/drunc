@@ -172,7 +172,8 @@ class SessionManagerDriver:
         )
         self.stub.send_log(request, timeout=timeout)
 
-    def terminate_run_control(self, session_id: str, timeout: int | float = 60):
+    def terminate_session(self, session_id: str, timeout: int | float = 60):
+        """Stop the run control and remove its active session."""
         request = TerminateRunControlRequest(
             token=copy_token(self.token), session_id=session_id
         )

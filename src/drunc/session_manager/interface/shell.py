@@ -10,7 +10,7 @@ from drunc.session_manager.interface.commands import (
     list_all_configs,
     list_all_sessions,
     load_session,
-    terminate_run_control,
+    terminate_session,
 )
 from drunc.utils.utils import (
     CONTEXT_SETTINGS,
@@ -47,7 +47,7 @@ def session_manager_shell(ctx, session_manager_address: str, log_level: str) -> 
     ctx.command.add_command(list_all_sessions, "list_all_sessions")
     ctx.command.add_command(list_all_configs, "list_all_configs")
     ctx.command.add_command(load_session, "load_session")
-    ctx.command.add_command(terminate_run_control, "terminate_run_control")
+    ctx.command.add_command(terminate_session, "terminate_session")
     ctx.call_on_close(cleanup)
 
     log.info("Starting session manager shell")

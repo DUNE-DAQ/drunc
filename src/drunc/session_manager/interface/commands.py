@@ -117,9 +117,10 @@ def load_session(ctx, session_file: str, session_id: str) -> None:
     )  # rich tables require console printing
 
 
-@click.command("terminate_run_control")
+@click.command("terminate_session")
 @click.argument("session_id", type=str)
 @click.pass_context
-def terminate_run_control(ctx, session_id: str) -> None:
-    response = ctx.obj.get_driver("session_manager").terminate_run_control(session_id)
+def terminate_session(ctx, session_id: str) -> None:
+    """Stop a session's run control and remove the active session."""
+    response = ctx.obj.get_driver("session_manager").terminate_session(session_id)
     click.echo(response)

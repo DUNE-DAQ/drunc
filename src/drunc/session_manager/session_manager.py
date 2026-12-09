@@ -404,6 +404,8 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         with self._active_sessions_lock:
             self._active_sessions[session_id].ClearField("run_control_address")
             self._run_control_process_uuids.pop(session_id, None)
+            # delete the session from the active sessions
+            self._active_sessions.pop(session_id)
 
         return Response(
             name=session.name,

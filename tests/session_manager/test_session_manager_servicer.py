@@ -17,7 +17,7 @@ from druncschema.session_manager_pb2 import (
 )
 
 from drunc.exceptions import DruncSetupException
-from drunc.session_manager.interface.commands import load_session
+from drunc.session_manager.interface.commands import load_session, terminate_session
 
 
 def test_describe(
@@ -312,6 +312,16 @@ def test_load_session_command_does_not_boot_after_load_failure():
     context.print.assert_not_called()
 
 
+def test_terminate_session_command():
+    context = MagicMock()
+    driver = context.get_driver.return_value
+
+    result = CliRunner().invoke(terminate_session, ["session_id"], obj=context)
+
+    assert result.exit_code == 0, result.output
+    driver.terminate_session.assert_called_once_with("session_id")
+
+
 def test_terminate_run_control_uses_lifetime_manager(
     session_manager, mock_context, monkeypatch
 ):
@@ -343,11 +353,46 @@ def test_terminate_run_control_uses_lifetime_manager(
     response = session_manager.terminate_run_control(request, mock_context)
 
     lifetime_manager.kill_process.assert_called_once_with("run_control_uuid")
+    lifetime_manager.is_process_alive.assert_called_once_with("run_control_uuid")
     assert not session.HasField("run_control_address")
+    assert "session_id" not in session_manager._active_sessions
     assert "session_id" not in session_manager._run_control_process_uuids
+    assert session_manager._active_sessions["other_id"] is other_session
     assert other_session.run_control_address == "localhost:50006"
     assert session_manager._run_control_process_uuids["other_id"] == "other_uuid"
     assert response.name == "session_to_stop"
+
+
+@pytest.mark.parametrize("kill_raises", [False, True])
+def test_terminate_run_control_preserves_session_on_stop_failure(
+    session_manager, mock_context, monkeypatch, kill_raises
+):
+    session = ActiveSession(
+        config_key=ConfigKey(session_id="session_id"),
+        run_control_address="localhost:50005",
+    )
+    session_manager._active_sessions["session_id"] = session
+    session_manager._run_control_process_uuids["session_id"] = "run_control_uuid"
+    lifetime_manager = MagicMock()
+    lifetime_manager.is_process_alive.return_value = True
+    if kill_raises:
+        lifetime_manager.kill_process.side_effect = RuntimeError("Stop failed")
+    monkeypatch.setattr(
+        session_manager,
+        "_get_run_control_lifetime_manager",
+        lambda: lifetime_manager,
+    )
+
+    with pytest.raises(RuntimeError if kill_raises else DruncSetupException):
+        session_manager.terminate_run_control(
+            TerminateRunControlRequest(session_id="session_id"), mock_context
+        )
+
+    assert session_manager._active_sessions["session_id"] is session
+    assert session.run_control_address == "localhost:50005"
+    assert (
+        session_manager._run_control_process_uuids["session_id"] == "run_control_uuid"
+    )
 
 
 def test_terminate_run_control_rejects_missing_session(session_manager, mock_context):
