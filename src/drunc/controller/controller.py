@@ -4,6 +4,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, List, TypeVar
 
+import grpc
 from daqpytools.logging import LogHandlerConf, setup_daq_ers_logger
 from druncschema.authoriser_pb2 import ActionType, SystemType
 from druncschema.common_pb2 import LoggerTarget, SendLogRequest, SendLogResponse
@@ -38,10 +39,13 @@ from druncschema.controller_pb2 import (
 )
 from druncschema.controller_pb2_grpc import ControllerServicer
 from druncschema.description_pb2 import Description
+from druncschema.generic_pb2 import ResponseError
 from druncschema.opmon.FSM_pb2 import FSMStatus
 from druncschema.opmon.generic_pb2 import RunInfo
 from druncschema.request_response_pb2 import ResponseFlag
 from druncschema.token_pb2 import Token
+from google.protobuf.message import Message
+from google.rpc import error_details_pb2
 from grpc import ServicerContext
 
 from drunc.authoriser.configuration import DummyAuthoriserConfHandler
@@ -59,6 +63,7 @@ from drunc.controller.utils import (
     get_detector_name,
     get_status_message,
 )
+from drunc.exceptions import DruncException
 from drunc.fsm.actions.utils import get_dotdrunc_json
 from drunc.fsm.configuration import FSMConfHandler
 from drunc.fsm.exceptions import (
@@ -66,10 +71,92 @@ from drunc.fsm.exceptions import (
     DotDruncJsonNotFound,
 )
 from drunc.fsm.utils import convert_fsm_transition
-from drunc.utils.grpc_utils import ServerTimeout
+from drunc.utils.grpc_utils import (
+    ServerTimeout,
+    extract_grpc_rich_error,
+    pack_to_any,
+)
 from drunc.utils.utils import get_logger
 
 T = TypeVar("T")
+
+
+def get_structured_error_details(
+    error: Exception,
+) -> tuple[str, list[Message], bool] | None:
+    """Return (message, rich details, unhandled) if an error contaains structured details.
+
+    This deals with two scenarios:
+        - exceptions that wrap the original gRPC error such as ServerUnreachable. In this
+        case we want to extract the cause status code and details if they exist.
+        If the cause exception is of code 'UNKNOWN'
+        - DruncExceptions which all carry structured error details. These are all 'expected'
+        failues so will return 'handled' as true
+    """
+    # First check for exceptions that are not RpcError but might wrap one, such as ServerUnreachable
+    cause: BaseException | None = error
+    while cause is not None and not isinstance(cause, grpc.RpcError):
+        cause = cause.__cause__
+
+    if cause is not None:
+        rich = extract_grpc_rich_error(cause)
+        details = [detail for detail in rich.details if isinstance(detail, Message)]
+        # A child can crash in different ways and sending different RPC statuses:
+        # * expected drunc error: this might carry status code INTERNAL depending on the exception.
+        # * unexpected error caught by the server interceptor: interceptor converts this to
+        #   INTERNAL with reason UNEXPECTED_SERVER_ERROR: status code is UNKWON and no error details
+        # * error that the interceptor doesn't catch: the code is UNKNOWN and carries no details
+
+        # an error is unhandled if a child failure was not an ordinary drunc error
+        unhandled = rich.code == "UNKNOWN" or any(
+            isinstance(detail, error_details_pb2.ErrorInfo)
+            and detail.domain == "drunc"
+            and detail.reason == "UNEXPECTED_SERVER_ERROR"
+            for detail in details
+        )
+        return rich.message, details, unhandled
+    if isinstance(error, DruncException):
+        return str(error), error.rich_details, False
+    return None
+
+
+def populate_response_error(
+    response, error: Exception, log, *, where: str, log_extra=None
+) -> None:
+    """Attach a failure to a response, without touching its children.
+
+    Errors with structured details (gRPC errors, DruncExceptions) keep their message
+    and rich details, and are flagged DRUNC_EXCEPTION_THROWN, or
+    UNHANDLED_EXCEPTION_THROWN if a child reported an unhandled failure. Anything else
+    is flagged UNHANDLED_EXCEPTION_THROWN with a generic message, and the traceback
+    goes to the logs.
+    """
+    structured_error_details = get_structured_error_details(error)
+    if structured_error_details is not None:
+        message, details, unhandled = structured_error_details
+        message = f"Failure {where}: {message}"
+        log.error(message, extra=log_extra)
+        response.flag = (
+            ResponseFlag.UNHANDLED_EXCEPTION_THROWN
+            if unhandled
+            else ResponseFlag.DRUNC_EXCEPTION_THROWN
+        )
+    else:
+        message = f"Unexpected failure {where}; check controller logs"
+        log.exception(message, extra=log_extra)
+        response.flag = ResponseFlag.UNHANDLED_EXCEPTION_THROWN
+        details = [
+            error_details_pb2.ErrorInfo(
+                reason="UNEXPECTED_SERVER_ERROR",
+                domain="drunc",
+                metadata={"message": message},
+            )
+        ]
+    response.error.CopyFrom(
+        ResponseError(
+            message=message, details=[pack_to_any(detail) for detail in details]
+        )
+    )
 
 
 class Controller(ControllerServicer):
@@ -509,11 +596,24 @@ class Controller(ControllerServicer):
             if child.included or include_excluded_nodes
         ]
 
+    def _populate_response_error(
+        self, response, error: Exception, command_name: str, *, log_extra=None
+    ) -> None:
+        """Populate the error fields of this controller's own response."""
+        populate_response_error(
+            response,
+            error,
+            self.log,
+            where=f"executing command '{command_name}' on '{self.name}'",
+            log_extra=log_extra,
+        )
+
     @staticmethod
     def propagate_concurrently(
         child_callable: Callable[[ChildNode, str], T],
         child_list: list[tuple[ChildNode, str]],
         indices: list[int] | None = None,
+        failure_response: Callable[[ChildNode], T] | None = None,
     ) -> list[T]:
         """Propagate commands concurrently to a list of children.
             maintaining the ordering of the children in the response list.
@@ -524,10 +624,29 @@ class Controller(ControllerServicer):
             child_list: List of (node, target) for each addressed child.
             indices: Optional list of indices selecting which entries from
                 ``child_list`` to execute.
+            failure_response: Factory creating an empty typed response for a
+                child whose call failed. When given, any exception from a child
+                (including timeouts) is downgraded to that response, with the
+                failure details in its ``error`` field, so sibling responses are
+                kept. When omitted, exceptions are re-raised as is.
 
         Returns:
             List of responses from each child.
         """
+        log = get_logger("controller.core.propagate_concurrently")
+
+        def safe_call(child: ChildNode, target: str) -> T:
+            try:
+                return child_callable(child, target)
+            except Exception as error:
+                if failure_response is None:
+                    raise
+                response = failure_response(child)
+                populate_response_error(
+                    response, error, log, where=f"contacting child '{child.name}'"
+                )
+                return response
+
         selected_child_list = (
             child_list if indices is None else [child_list[i] for i in indices]
         )
@@ -535,9 +654,7 @@ class Controller(ControllerServicer):
         with ThreadPoolExecutor() as executor:
             return list(
                 executor.map(
-                    lambda child_target: child_callable(
-                        child_target[0], child_target[1]
-                    ),
+                    lambda child_target: safe_call(child_target[0], child_target[1]),
                     selected_child_list,
                 )
             )
