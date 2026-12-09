@@ -40,6 +40,10 @@ session_manager_commands = """
     echo --server server_post_load_session
     echo post_load_session
     
+    echo pre_load_named_session
+    load_session -f example-configs.data.xml -i local-2x3-config -n test-name
+    echo post_load_named_session
+
     echo pre_list_sessions_after_load
     list_all_sessions
     echo post_list_sessions_after_load
@@ -158,6 +162,24 @@ def test_load_session(run_dunerc) -> None:
     )
 
 
+def test_load_named_session(run_dunerc) -> None:
+    shell_lines = strip_ansi(run_dunerc.completed_processes["sms"].stdout).splitlines()
+    loaded_response = get_text_between_echo_markers(
+        shell_lines, "pre_load_named_session", "post_load_named_session"
+    )
+    expected_session_fields = (
+        'name: "test-name"',
+        'file: "example-configs.data.xml"',
+        'session_id: "local-2x3-config"',
+    )
+    missing_fields = [
+        field for field in expected_session_fields if field not in loaded_response
+    ]
+    assert not missing_fields, (
+        f"Missing named-session fields: {missing_fields}\n{loaded_response}"
+    )
+
+
 def test_list_sessions_after_load(run_dunerc) -> None:
     shell_lines = strip_ansi(run_dunerc.completed_processes["sms"].stdout).splitlines()
     final_sessions = get_text_between_echo_markers(
@@ -170,6 +192,8 @@ def test_list_sessions_after_load(run_dunerc) -> None:
         'name: "session_name"',
         'user: "session_user"',
         'session_id: "local-1x1-config"',
+        'name: "test-name"',
+        'session_id: "local-2x3-config"',
     )
     missing_fields = [
         field for field in expected_active_session_fields if field not in final_sessions
