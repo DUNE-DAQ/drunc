@@ -110,12 +110,12 @@ class SessionManagerDriver:
     def load_session(
         self, file: str, session_id: str, timeout: int | float = 60
     ) -> LoadSessionResponse:
-        """Load a session based on the provided configuration key.
+        """Load a session and boot its run control.
 
         Args:
             file: The file containing the session to load.
             session_id: The ID of the session to load.
-            timeout: The timeout for the gRPC call in seconds.
+            timeout: The timeout for each gRPC call in seconds.
 
         Returns:
             LoadSessionResponse: A response containing loaded session metadata.
@@ -132,6 +132,14 @@ class SessionManagerDriver:
         )
 
         response: LoadSessionResponse = self.stub.load_session(request, timeout=timeout)
+
+        # Keep the boot command separate in the server, but have only a single call in the driver
+        # This is by design, since the load session should do everything
+        # but we still want to separate the RPC commands (afaik)
+        boot_request = BootRunControlRequest(
+            token=copy_token(self.token), session_id=session_id
+        )
+        self.stub.boot_run_control(boot_request, timeout=timeout)
 
         return response
 
@@ -163,15 +171,6 @@ class SessionManagerDriver:
             logger=logger,
         )
         self.stub.send_log(request, timeout=timeout)
-
-    def boot_run_control(self, session_id: str, timeout: int | float = 60):
-        request = BootRunControlRequest(
-            token=copy_token(self.token), session_id=session_id
-        )
-
-        response = self.stub.boot_run_control(request, timeout=timeout)
-
-        return response
 
     def terminate_run_control(self, session_id: str, timeout: int | float = 60):
         request = TerminateRunControlRequest(

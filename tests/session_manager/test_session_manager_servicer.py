@@ -1,5 +1,5 @@
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 
 import pytest
 from click.testing import CliRunner
@@ -17,7 +17,7 @@ from druncschema.session_manager_pb2 import (
 )
 
 from drunc.exceptions import DruncSetupException
-from drunc.session_manager.interface.commands import boot_run_control
+from drunc.session_manager.interface.commands import load_session
 
 
 def test_describe(
@@ -269,7 +269,7 @@ def test_boot_run_control_rejects_missing_session(session_manager, mock_context)
     assert "No active session with ID 'missing_session'" in excinfo.value.details
 
 
-def test_boot_run_control_command_displays_session_address():
+def test_load_session_command_boots_and_displays_session_address():
     driver = MagicMock()
     driver.list_all_sessions.return_value = AllActiveSessions(
         active_sessions=[
@@ -282,13 +282,34 @@ def test_boot_run_control_command_displays_session_address():
     context = MagicMock()
     context.get_driver.return_value = driver
 
-    result = CliRunner().invoke(boot_run_control, ["session_id"], obj=context)
+    result = CliRunner().invoke(
+        load_session, ["-f", "dummy_file", "-i", "session_id"], obj=context
+    )
 
     assert result.exit_code == 0, result.output
-    driver.boot_run_control.assert_called_once_with("session_id")
+    assert driver.method_calls == [
+        call.load_session("dummy_file", "session_id"),
+        call.list_all_sessions(),
+    ]
     assert "Controller endpoint: 'test-host:50123' for session ID 'session_id'" in (
         context.print.call_args.args[0].renderable
     )
+
+
+def test_load_session_command_does_not_boot_after_load_failure():
+    driver = MagicMock()
+    driver.load_session.side_effect = RuntimeError("Session could not be loaded")
+    context = MagicMock()
+    context.get_driver.return_value = driver
+
+    result = CliRunner().invoke(
+        load_session, ["-f", "dummy_file", "-i", "session_id"], obj=context
+    )
+
+    assert result.exit_code != 0
+    driver.boot_run_control.assert_not_called()
+    driver.list_all_sessions.assert_not_called()
+    context.print.assert_not_called()
 
 
 def test_terminate_run_control_uses_lifetime_manager(

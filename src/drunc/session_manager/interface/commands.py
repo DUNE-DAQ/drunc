@@ -88,19 +88,10 @@ def list_all_configs(ctx) -> None:
 )
 @click.pass_context
 def load_session(ctx, session_file: str, session_id: str) -> None:
-    """Load a session based on the provided configuration file path and ID."""
-    response = ctx.obj.get_driver("session_manager").load_session(
-        session_file, session_id
-    )
-    click.echo(response)
-
-
-@click.command("boot_run_control")
-@click.argument("session_id", type=str)
-@click.pass_context
-def boot_run_control(ctx, session_id: str) -> None:
+    """Load a session and boot its run control."""
     driver = ctx.obj.get_driver("session_manager")
-    driver.boot_run_control(session_id)
+    response = driver.load_session(session_file, session_id)
+    click.echo(response)
     sessions = driver.list_all_sessions().active_sessions
     session = next(
         (

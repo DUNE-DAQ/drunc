@@ -5,12 +5,59 @@ gRPC stub methods and properly handles gRPC exceptions.
 They use a real stub and interceptor and a mocked channel.
 """
 
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import grpc
 import pytest
+from druncschema.session_manager_pb2 import (
+    BootRunControlRequest,
+    ConfigKey,
+    LoadSessionRequest,
+    LoadSessionResponse,
+)
 
 from drunc.utils.grpc_utils import GrpcErrorDetails
+
+
+def test_load_session_boots_run_control(mock_driver):
+    with patch.object(mock_driver, "stub") as stub:
+        expected_response = LoadSessionResponse()
+        stub.load_session.return_value = expected_response
+
+        response = mock_driver.load_session("config.data.xml", "session_id", timeout=12)
+
+        assert response is expected_response
+        assert stub.method_calls == [
+            call.load_session(
+                LoadSessionRequest(
+                    config_key=ConfigKey(
+                        file="config.data.xml", session_id="session_id"
+                    )
+                ),
+                timeout=12,
+            ),
+            call.boot_run_control(
+                BootRunControlRequest(token=mock_driver.token, session_id="session_id"),
+                timeout=12,
+            ),
+        ]
+
+
+@pytest.mark.parametrize("failed_method", ["load_session", "boot_run_control"])
+def test_load_session_propagates_rpc_failure(mock_driver, failed_method):
+    with patch.object(mock_driver, "stub") as stub:
+        rpc_error = grpc.RpcError("Simulated gRPC failure")
+        getattr(stub, failed_method).side_effect = rpc_error
+
+        with pytest.raises(grpc.RpcError) as error:
+            mock_driver.load_session("config.data.xml", "session_id")
+
+        assert error.value is rpc_error
+        stub.load_session.assert_called_once()
+        if failed_method == "load_session":
+            stub.boot_run_control.assert_not_called()
+        else:
+            stub.boot_run_control.assert_called_once()
 
 
 @pytest.mark.parametrize(
