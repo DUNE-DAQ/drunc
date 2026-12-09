@@ -224,6 +224,12 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         """
         self.log.debug(f"{self.name} running load_session")
 
+        if not request.name.strip():
+            raise DruncSetupException(
+                message="Unable to load session",
+                details="Session name must not be empty or whitespace-only.",
+            )
+
         file = request.config_key.file
         session_id = request.config_key.session_id
         self.log.info(f"Loading session: '{session_id}' from file: '{file}'")
