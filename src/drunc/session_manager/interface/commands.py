@@ -44,6 +44,9 @@ def echo(ctx, text: str, server: bool, logger: int, severity: str) -> None:
     )
 
 
+from rich.panel import Panel
+
+
 @click.command("describe")
 @click.pass_context
 def describe(ctx) -> None:
@@ -85,8 +88,42 @@ def list_all_configs(ctx) -> None:
 )
 @click.pass_context
 def load_session(ctx, session_file: str, session_id: str) -> None:
-    """Load a session based on the provided configuration file path and ID."""
-    response = ctx.obj.get_driver("session_manager").load_session(
-        session_file, session_id
+    """Load a session and boot its run control."""
+    # Load session into the server first
+    driver = ctx.obj.get_driver("session_manager")
+    response = driver.load_session(session_file, session_id)
+    click.echo(response)
+
+    # Check if run control successfully added to the server
+    sessions = driver.list_all_sessions().active_sessions
+    session = next(
+        (
+            session
+            for session in sessions
+            if session.config_key.session_id == session_id
+        ),
+        None,
     )
+    if session is None or not session.HasField("run_control_address"):
+        raise click.ClickException(
+            f"Run control address for session '{session_id}' is unavailable."
+        )
+
+    ctx.obj.print(
+        Panel(
+            f"Controller endpoint: '{session.run_control_address}' for session ID '{session_id}', point your 'drunc-run-control-shell' to it.",
+            padding=(2, 6),
+            style="violet",
+            border_style="violet",
+        ),
+        justify="center",
+    )  # rich tables require console printing
+
+
+@click.command("terminate_session")
+@click.argument("session_id", type=str)
+@click.pass_context
+def terminate_session(ctx, session_id: str) -> None:
+    """Stop a session's run control and remove the active session."""
+    response = ctx.obj.get_driver("session_manager").terminate_session(session_id)
     click.echo(response)

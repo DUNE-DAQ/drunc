@@ -1,5 +1,6 @@
 """Session Manager CLI interface for Drunc."""
 
+import signal
 from concurrent import futures
 
 import click
@@ -25,16 +26,35 @@ def serve(session_manager: SessionManager, address: str) -> None:
         address: The address to bind the server to.
     """
     logger = get_logger("session_manager.serve")
-    server = grpc.server(
-        futures.ThreadPoolExecutor(max_workers=MANAGER_SERVER_GRPC_MAX_WORKERS),
-        options=MANAGER_SERVER_GRPC_CONFIG,
-        interceptors=[RichErrorServerInterceptor()],
-    )
-    add_SessionManagerServicer_to_server(session_manager, server)
-    port = server.add_insecure_port(address)
-    server.start()
-    logger.info(f"{session_manager.name} listening on port {port}")
-    server.wait_for_termination(timeout=None)
+    server = None
+
+    # Gracefully handel a sigterm and shutdown this + child RCs
+    def handle_sigterm(signum, frame) -> None:
+        logger.info("SIGTERM received, shutting down session manager server")
+        if server is None:
+            raise KeyboardInterrupt
+        server.stop(1)
+
+    previous_sigterm_handler = signal.signal(signal.SIGTERM, handle_sigterm)
+    try:
+        session_manager.prepare_for_serving()
+        server = grpc.server(
+            futures.ThreadPoolExecutor(max_workers=MANAGER_SERVER_GRPC_MAX_WORKERS),
+            options=MANAGER_SERVER_GRPC_CONFIG,
+            interceptors=[RichErrorServerInterceptor()],
+        )
+        add_SessionManagerServicer_to_server(session_manager, server)
+        port = server.add_insecure_port(address)
+        server.start()
+        logger.info(f"{session_manager.name} listening on port {port}")
+        server.wait_for_termination(timeout=None)
+    finally:
+        try:
+            if server is not None:
+                server.stop(0)
+        finally:
+            session_manager.shutdown()
+            signal.signal(signal.SIGTERM, previous_sigterm_handler)
 
 
 @click.command()

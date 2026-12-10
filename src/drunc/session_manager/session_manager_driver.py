@@ -3,13 +3,16 @@
 import grpc
 from druncschema.common_pb2 import LoggerTarget, SendLogRequest, SendLogResponse
 from druncschema.description_pb2 import Description
-from druncschema.request_response_pb2 import Request
+from druncschema.request_response_pb2 import Request, ResponseFlag
 from druncschema.session_manager_pb2 import (
     AllActiveSessions,
     AllConfigKeys,
     ConfigKey,
+    DeprovisionRCRequest,
+    DeprovisionRCResponse,
     LoadSessionRequest,
     LoadSessionResponse,
+    ProvisionRCRequest,
 )
 from druncschema.session_manager_pb2_grpc import SessionManagerStub
 from druncschema.token_pb2 import Token
@@ -108,12 +111,12 @@ class SessionManagerDriver:
     def load_session(
         self, file: str, session_id: str, timeout: int | float = 60
     ) -> LoadSessionResponse:
-        """Load a session based on the provided configuration key.
+        """Load a session and boot its run control.
 
         Args:
             file: The file containing the session to load.
             session_id: The ID of the session to load.
-            timeout: The timeout for the gRPC call in seconds.
+            timeout: The timeout for each gRPC call in seconds.
 
         Returns:
             LoadSessionResponse: A response containing loaded session metadata.
@@ -130,6 +133,14 @@ class SessionManagerDriver:
         )
 
         response: LoadSessionResponse = self.stub.load_session(request, timeout=timeout)
+
+        # Keep the boot command separate in the server, but have only a single call in the driver
+        # This is by design, since the load session should do everything
+        # but we still want to separate the RPC commands (afaik)
+        provision_request = ProvisionRCRequest(
+            token=copy_token(self.token), session_id=session_id
+        )
+        self.stub.provision_rc(provision_request, timeout=timeout)
 
         return response
 
@@ -160,5 +171,21 @@ class SessionManagerDriver:
             severity=severity,
             logger=logger,
         )
-        response: SendLogResponse = self.stub.send_log(request, timeout=timeout)
+        self.stub.send_log(request, timeout=timeout)
+
+    def terminate_session(
+        self, session_id: str, timeout: int | float = 60
+    ) -> DeprovisionRCResponse:
+        """Stop the run control and remove its active session."""
+        request = DeprovisionRCRequest(
+            token=copy_token(self.token), session_id=session_id
+        )
+
+        response: DeprovisionRCResponse = self.stub.deprovision_rc(
+            request, timeout=timeout
+        )
+        if response.flag == ResponseFlag.EXECUTED_SUCCESSFULLY:
+            self.log.info(
+                f"Session '{response.name}' (ID: '{session_id}') terminated successfully"
+            )
         return response

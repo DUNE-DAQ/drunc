@@ -5,12 +5,91 @@ gRPC stub methods and properly handles gRPC exceptions.
 They use a real stub and interceptor and a mocked channel.
 """
 
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import grpc
 import pytest
+from druncschema.request_response_pb2 import ResponseFlag
+from druncschema.session_manager_pb2 import (
+    ConfigKey,
+    DeprovisionRCRequest,
+    DeprovisionRCResponse,
+    LoadSessionRequest,
+    LoadSessionResponse,
+    ProvisionRCRequest,
+)
 
 from drunc.utils.grpc_utils import GrpcErrorDetails
+
+
+def test_terminate_session_uses_deprovision_rc_rpc(mock_driver):
+    with patch.object(mock_driver, "stub") as stub:
+        stub.deprovision_rc.return_value = DeprovisionRCResponse(
+            name="test-name", flag=ResponseFlag.EXECUTED_SUCCESSFULLY
+        )
+        response = mock_driver.terminate_session("session_id", timeout=12)
+
+        stub.deprovision_rc.assert_called_once_with(
+            DeprovisionRCRequest(token=mock_driver.token, session_id="session_id"),
+            timeout=12,
+        )
+        assert response is stub.deprovision_rc.return_value
+        mock_driver.log.info.assert_called_once_with(
+            "Session 'test-name' (ID: 'session_id') terminated successfully"
+        )
+
+
+def test_terminate_session_does_not_log_success_on_failure(mock_driver):
+    with patch.object(mock_driver, "stub") as stub:
+        stub.deprovision_rc.return_value = DeprovisionRCResponse(
+            name="test-name", flag=ResponseFlag.FAILED
+        )
+
+        response = mock_driver.terminate_session("session_id")
+
+        assert response.flag == ResponseFlag.FAILED
+        mock_driver.log.info.assert_not_called()
+
+
+def test_load_session_boots_run_control(mock_driver):
+    with patch.object(mock_driver, "stub") as stub:
+        expected_response = LoadSessionResponse()
+        stub.load_session.return_value = expected_response
+
+        response = mock_driver.load_session("config.data.xml", "session_id", timeout=12)
+
+        assert response is expected_response
+        assert stub.method_calls == [
+            call.load_session(
+                LoadSessionRequest(
+                    config_key=ConfigKey(
+                        file="config.data.xml", session_id="session_id"
+                    )
+                ),
+                timeout=12,
+            ),
+            call.provision_rc(
+                ProvisionRCRequest(token=mock_driver.token, session_id="session_id"),
+                timeout=12,
+            ),
+        ]
+
+
+@pytest.mark.parametrize("failed_method", ["load_session", "provision_rc"])
+def test_load_session_propagates_rpc_failure(mock_driver, failed_method):
+    with patch.object(mock_driver, "stub") as stub:
+        rpc_error = grpc.RpcError("Simulated gRPC failure")
+        getattr(stub, failed_method).side_effect = rpc_error
+
+        with pytest.raises(grpc.RpcError) as error:
+            mock_driver.load_session("config.data.xml", "session_id")
+
+        assert error.value is rpc_error
+        stub.load_session.assert_called_once()
+        if failed_method == "load_session":
+            stub.provision_rc.assert_not_called()
+        else:
+            stub.provision_rc.assert_called_once()
 
 
 @pytest.mark.parametrize(
