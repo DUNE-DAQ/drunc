@@ -3,7 +3,7 @@
 import grpc
 from druncschema.common_pb2 import LoggerTarget, SendLogRequest, SendLogResponse
 from druncschema.description_pb2 import Description
-from druncschema.request_response_pb2 import Request
+from druncschema.request_response_pb2 import Request, ResponseFlag
 from druncschema.session_manager_pb2 import (
     AllActiveSessions,
     AllConfigKeys,
@@ -181,4 +181,11 @@ class SessionManagerDriver:
             token=copy_token(self.token), session_id=session_id
         )
 
-        return self.stub.deprovision_rc(request, timeout=timeout)
+        response: DeprovisionRCResponse = self.stub.deprovision_rc(
+            request, timeout=timeout
+        )
+        if response.flag == ResponseFlag.EXECUTED_SUCCESSFULLY:
+            self.log.info(
+                f"Session '{response.name}' (ID: '{session_id}') terminated successfully"
+            )
+        return response

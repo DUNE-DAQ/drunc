@@ -9,9 +9,11 @@ from unittest.mock import call, patch
 
 import grpc
 import pytest
+from druncschema.request_response_pb2 import ResponseFlag
 from druncschema.session_manager_pb2 import (
     ConfigKey,
     DeprovisionRCRequest,
+    DeprovisionRCResponse,
     LoadSessionRequest,
     LoadSessionResponse,
     ProvisionRCRequest,
@@ -22,6 +24,9 @@ from drunc.utils.grpc_utils import GrpcErrorDetails
 
 def test_terminate_session_uses_deprovision_rc_rpc(mock_driver):
     with patch.object(mock_driver, "stub") as stub:
+        stub.deprovision_rc.return_value = DeprovisionRCResponse(
+            name="test-name", flag=ResponseFlag.EXECUTED_SUCCESSFULLY
+        )
         response = mock_driver.terminate_session("session_id", timeout=12)
 
         stub.deprovision_rc.assert_called_once_with(
@@ -29,6 +34,21 @@ def test_terminate_session_uses_deprovision_rc_rpc(mock_driver):
             timeout=12,
         )
         assert response is stub.deprovision_rc.return_value
+        mock_driver.log.info.assert_called_once_with(
+            "Session 'test-name' (ID: 'session_id') terminated successfully"
+        )
+
+
+def test_terminate_session_does_not_log_success_on_failure(mock_driver):
+    with patch.object(mock_driver, "stub") as stub:
+        stub.deprovision_rc.return_value = DeprovisionRCResponse(
+            name="test-name", flag=ResponseFlag.FAILED
+        )
+
+        response = mock_driver.terminate_session("session_id")
+
+        assert response.flag == ResponseFlag.FAILED
+        mock_driver.log.info.assert_not_called()
 
 
 def test_load_session_boots_run_control(mock_driver):
