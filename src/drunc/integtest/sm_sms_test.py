@@ -1,5 +1,6 @@
 import functools
 import os
+import re
 
 import integrationtest.data_classes as idc
 from daqconf.utils import find_free_port
@@ -43,6 +44,14 @@ session_manager_commands = """
     echo pre_list_sessions_after_load
     list_all_sessions
     echo post_list_sessions_after_load
+
+    echo pre_terminate_session
+    terminate_session local-1x1-config
+    echo post_terminate_session
+
+    echo pre_list_sessions_after_terminate
+    list_all_sessions
+    echo post_list_sessions_after_terminate
 """.split()
 
 session_manager_app = idc.DAQControlApplication(
@@ -72,8 +81,8 @@ session_manager_command_set = idc.DAQCommandSet(
     "sms",
     session_manager_commands,
     idc.KeyPhraseWaitParameters(
-        search_phrase="active_sessions {",
-        timeout_waiting_for_first_msg=30,
+        search_phrase="post_list_sessions_after_terminate",
+        timeout_waiting_for_first_msg=60,
         wait_time_after_last_msg=5,
     ),
 )
@@ -147,6 +156,13 @@ def test_load_session(run_dunerc) -> None:
     assert not missing_fields, (
         f"Missing loaded-session fields: {missing_fields}\n{loaded_response}"
     )
+    endpoint = re.search(
+        r"Controller endpoint:\s*'([a-zA-Z0-9][a-zA-Z0-9.-]*):(\d+)'\s*"
+        r"for session ID[\s\u2502]*'local-1x1-config'",
+        loaded_response,
+    )
+    assert endpoint, f"Missing controller endpoint for session:\n{loaded_response}"
+    assert 1 <= int(endpoint.group(2)) <= 65535
 
     server_lines = strip_ansi(run_dunerc.completed_processes["sm"].stdout).splitlines()
     server_load_log = get_text_between_echo_markers(
@@ -177,3 +193,25 @@ def test_list_sessions_after_load(run_dunerc) -> None:
     assert not missing_fields, (
         f"Missing active-session fields: {missing_fields}\n{final_sessions}"
     )
+
+
+def test_terminate_session(run_dunerc) -> None:
+    shell_lines = strip_ansi(run_dunerc.completed_processes["sms"].stdout).splitlines()
+    termination = get_text_between_echo_markers(
+        shell_lines, "pre_terminate_session", "post_terminate_session"
+    )
+    assert re.search(
+        r"Session\s+'session_name'\s*\(ID:\s*'local-1x1-config'\)\s*"
+        r"terminated\s+successfully",
+        termination,
+    ), f"Missing session termination confirmation:\n{termination}"
+
+
+def test_list_sessions_after_terminate(run_dunerc) -> None:
+    shell_lines = strip_ansi(run_dunerc.completed_processes["sms"].stdout).splitlines()
+    final_sessions = get_text_between_echo_markers(
+        shell_lines,
+        "pre_list_sessions_after_terminate",
+        "post_list_sessions_after_terminate",
+    )
+    assert "active_sessions {" not in final_sessions, final_sessions
