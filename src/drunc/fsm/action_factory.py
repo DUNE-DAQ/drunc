@@ -13,6 +13,7 @@ from drunc.fsm._protocols import (
 from drunc.fsm.actions.db_run_registry import DBRunRegistry
 from drunc.fsm.actions.file_logbook import FileLogbook
 from drunc.fsm.actions.file_run_registry import FileRunRegistry
+from drunc.fsm.actions.reload_conf import ReloadConf
 from drunc.fsm.actions.some_test_action import SomeTestAction
 from drunc.fsm.actions.thread_pinning import ThreadPinning
 from drunc.fsm.actions.timing.master_send_fl_command import MasterSendFLCommand
@@ -28,24 +29,25 @@ class FSMActionFactory:
     def __init__(self) -> None:
         raise DruncSetupException("Call get() instead")
 
-    def _get_pre_transitions(
-        self, action: FSMActionProtocol
-    ) -> Dict[str, ActionMethodProtocol]:
-        retr: Dict[str, ActionMethodProtocol] = {}
-        for name, method in inspect.getmembers(action):
-            if inspect.ismethod(method):
-                if name.startswith("pre_"):
-                    retr[name] = cast(ActionMethodProtocol, method)
-        return retr
 
-    def _get_post_transitions(
-        self, action: FSMActionProtocol
-    ) -> Dict[str, ActionMethodProtocol]:
+    def _get_functions(self,
+                      action: FSMActionProtocol,
+                      action_configuration:ConfigurationProtocol,
+                      prefix:str) -> Dict[str, ActionMethodProtocol]:
         retr: Dict[str, ActionMethodProtocol] = {}
         for name, method in inspect.getmembers(action):
             if inspect.ismethod(method):
-                if name.startswith("post_"):
+                valid = False
+                if action_configuration.method_name :
+                    if action_configuration.method_name == name :
+                        valid = True
+
+                else :
+                    if name.startswith(f"{prefix}_"):
+                        valid = True
+                if valid :
                     retr[name] = cast(ActionMethodProtocol, method)
+        
         return retr
 
     def _validate_signature(
@@ -67,9 +69,11 @@ class FSMActionFactory:
             if p.annotation is inspect._empty:
                 raise fsme.MethodSignatureMissingAnnotation(action, name, pname)
 
-    def _validate_action(self, action: FSMActionProtocol) -> None:
-        pre_transition = self._get_pre_transitions(action)
-        post_transition = self._get_post_transitions(action)
+    def _validate_action(self,
+                         action: FSMActionProtocol,
+                         action_configuration: ConfigurationProtocol ) -> None:
+        pre_transition = self._get_functions(action, action_configuration, "pre")
+        post_transition = self._get_functions(action, action_configuration, "post")
 
         if not pre_transition and not post_transition:
             raise fsme.InvalidAction(action.name)
@@ -116,6 +120,8 @@ class FSMActionFactory:
                 iface = DBRunRegistry(action_configuration)
             case "thread-pinning":
                 iface = ThreadPinning(action_configuration)
+            case "reload-conf":
+                iface = ReloadConf(action_configuration)
             case "master-send-fl-command":
                 iface = MasterSendFLCommand(action_configuration)
             case "trigger-rate-specifier":
@@ -126,7 +132,7 @@ class FSMActionFactory:
         # Validate the constructed action interface to ensure it has valid pre/post
         # transition methods.
         if iface:
-            self._validate_action(iface)
+            self._validate_action(iface, action_configuration)
 
         return iface
 
