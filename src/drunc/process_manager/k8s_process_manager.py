@@ -11,6 +11,7 @@ import urllib.request
 import uuid
 from dataclasses import dataclass
 from time import sleep, time
+from types import FrameType
 
 # Local Application Imports
 from druncschema.generic_pb2 import OutcomeFlag, OutcomeStatus
@@ -45,6 +46,7 @@ from drunc.process_manager.configuration import (
 )
 from drunc.process_manager.k8s_process_manager_settings import K8sProcessManagerSettings
 from drunc.process_manager.process_manager import ProcessManager
+from drunc.process_manager.process_manager_json_conf import require_type
 from drunc.process_manager.utils import (
     compute_role_from_boot_request,
     format_hostname,
@@ -71,7 +73,7 @@ class _LcsSessionState:
 
 
 class K8sPodWatcherThread(threading.Thread):
-    def __init__(self, pm) -> None:
+    def __init__(self, pm: "K8sProcessManager") -> None:
         """
         Initialize the pod watcher thread that monitors and notifies on pod events.
 
@@ -177,7 +179,7 @@ class K8sPodWatcherThread(threading.Thread):
 class K8sProcessManager(ProcessManager):
     pm_type = ProcessManagerTypes.K8s
 
-    def __init__(self, configuration: ProcessManagerConfHandler, **kwargs) -> None:
+    def __init__(self, configuration: ProcessManagerConfHandler, **kwargs: str) -> None:
         """
         Manages processes as Kubernetes Pods.
         This ProcessManager interfaces with the Kubernetes API to start, stop, and monitor
@@ -221,9 +223,9 @@ class K8sProcessManager(ProcessManager):
         self._api_error_v1_api = client.rest.ApiException
 
         # Storage for process orchestrator parameters
-        self.managed_sessions = set()
-        self.watchers = []
-        self.sessions_pending_deletion = set()
+        self.managed_sessions: set[str] = set()
+        self.watchers: list[K8sPodWatcherThread] = []
+        self.sessions_pending_deletion: set[str] = set()
         # proc_uuid -> (remaining_uuids, event) for its kill_and_wait() batch;
         # keeps concurrent kills (e.g. different sessions) from sharing state.
         self._pending_deletion_batches: dict[str, tuple[set[str], threading.Event]] = {}
@@ -231,7 +233,7 @@ class K8sProcessManager(ProcessManager):
         # Kubernetes pod UIDs whose termination was already logged/recorded.
         # Every pod has its own UID, so a restarted process starts clean.
         self._notified_pod_uids: set[str] = set()
-        self.final_exit_codes = {}
+        self.final_exit_codes: dict[str, int] = {}
         # Process UUID -> Kubernetes pod UID (metadata.uid) of the process's
         # current pod. None while a (re)boot is in progress. Lets the watcher
         # drop events from the process's old pods.
@@ -248,13 +250,20 @@ class K8sProcessManager(ProcessManager):
         self._lcs_state_lock = threading.Lock()
 
         # Host verification cache: {hostname: (is_valid, timestamp)}
-        self._host_cache = {}
+        self._host_cache: dict[str, tuple[bool, float]] = {}
         self._host_cache_lock = threading.Lock()
 
         # Get settings from the configuration object; this is the API used by the
         # current process-manager configuration handler and keeps the k8s manager
         # aligned with the rest of the PM stack.
-        settings: K8sProcessManagerSettings = configuration.settings
+        # The "k8s" config type always builds K8sProcessManagerSettings; narrow the
+        # SSH | K8s settings union for the type checker.
+        settings = require_type(
+            configuration.settings,
+            K8sProcessManagerSettings,
+            "The K8s process manager requires K8s process manager settings",
+        )
+        self._settings = settings
 
         # CONFIGURATION - label defaults
         self.drunc_label = settings.labels.get("drunc_label", "drunc.daq")
@@ -284,14 +293,15 @@ class K8sProcessManager(ProcessManager):
         self.volume_configs = settings.volumes
 
         # CONFIGURATION - home path definition
-        self.home_path_base = settings.home_path_base
-        if not self.home_path_base:
+        home_path_base = settings.home_path_base
+        if not home_path_base:
             self.log.error(
                 "No 'home_path_base' configured, exiting. Required as Kubernetes is "
                 "stateless, so we must tell the process manager where to mount the "
                 "user's home directory from the host."
             )
             sys.exit(1)
+        self.home_path_base: str = home_path_base
 
         # CONFIGURATION - timeouts and check parameters
         self.watcher_retry_sleep = settings.checking.get("watcher_retry_sleep", 5)
@@ -351,7 +361,7 @@ class K8sProcessManager(ProcessManager):
         parent process dies unexpectedly.
         """
 
-        def signal_handler(signum, frame):
+        def signal_handler(signum: int, frame: FrameType | None) -> None:
             self.log.info(f"Received signal {signum}, cleaning up all pods...")
             try:
                 self._terminate_impl()
@@ -518,7 +528,8 @@ class K8sProcessManager(ProcessManager):
         try:
             # Attempt to get the pod status, if you can the pod is alive
             pod_status = self._core_v1_api.read_namespaced_pod_status(podname, session)
-            return pod_status.status.phase == "Running"
+            is_running: bool = pod_status.status.phase == "Running"
+            return is_running
         except self._api_error_v1_api as e:
             # Error 404 implies that if pod is not found, i.e. it is not alive
             if e.status == 404:
@@ -740,7 +751,7 @@ class K8sProcessManager(ProcessManager):
 
         self.managed_sessions.add(session)
 
-    def _prepare_namespace(self, session) -> None:
+    def _prepare_namespace(self, session: str) -> None:
         """
         If the namespace already exists and is in 'Terminating' state, waits for it to
         be fully deleted before recreating it. If the namespace exists and is active,
@@ -804,7 +815,9 @@ class K8sProcessManager(ProcessManager):
             else:
                 raise DruncK8sException(f"Failed to check namespace '{session}': {e}")
 
-    def _create_headless_service(self, podname, session, pod_uid) -> None:
+    def _create_headless_service(
+        self, podname: str, session: str, pod_uid: str
+    ) -> None:
         """
         Create a headless Kubernetes Service for inter-pod DNS discovery.
 
@@ -952,7 +965,7 @@ class K8sProcessManager(ProcessManager):
                 self.log.error(error_message)
                 raise DruncK8sException(error_message) from e
 
-    def _get_pod_volumes_and_mounts(
+    def _get_pod_volumes_and_mounts(  # type: ignore[no-any-unimported]
         self, boot_request: BootRequest
     ) -> tuple[list[client.V1Volume], list[client.V1VolumeMount]]:
         """
@@ -1161,7 +1174,7 @@ class K8sProcessManager(ProcessManager):
         )
         return labels
 
-    def _build_container_env(
+    def _build_container_env(  # type: ignore[no-any-unimported]
         self, boot_request: BootRequest, tree_labels: dict[str, str]
     ) -> list[client.V1EnvVar]:
         """
@@ -1216,7 +1229,8 @@ class K8sProcessManager(ProcessManager):
         # here to ensure that if it is used, it is set to a consistent and expected path
         # as other functions (e.g. os.expanduser) may not work as expected in the k8s
         # environment without it.
-        home_path: str = self.home_path_base + "/" + env_vars.get("USER")
+        # USER is always set above (or a RuntimeError is raised)
+        home_path: str = self.home_path_base + "/" + env_vars["USER"]
         self.log.debug(f"Setting HOME environment variable to: {home_path}")
         if "HOME" in env_vars:
             self.log.warning(
@@ -1271,7 +1285,7 @@ class K8sProcessManager(ProcessManager):
 
         return container_env
 
-    def _build_pod_main_container(
+    def _build_pod_main_container(  # type: ignore[no-any-unimported]
         self,
         podname: str,
         boot_request: BootRequest,
@@ -1346,8 +1360,7 @@ class K8sProcessManager(ProcessManager):
         resource_reqs = None
         is_perf_app = self.perf_selector in podname.lower()
         if is_perf_app:
-            settings: K8sProcessManagerSettings = self.configuration.settings
-            host_configs = settings.host_configs
+            host_configs = self._settings.host_configs
 
             if not target_host or target_host not in host_configs:
                 error_msg = (
@@ -1427,7 +1440,7 @@ class K8sProcessManager(ProcessManager):
 
     def _get_pod_node_selector(
         self, podname: str, restriction: ProcessRestriction
-    ) -> dict:
+    ) -> dict[str, str]:
         """
         Build the Kubernetes node selector for a pod based on host restrictions.
 
@@ -1444,7 +1457,7 @@ class K8sProcessManager(ProcessManager):
             node_selector - a dictionary for the pod spec's nodeSelector field
                             (e.g. {'kubernetes.io/hostname': 'node-01'})
         """
-        node_selector = {}
+        node_selector: dict[str, str] = {}
         if restriction.allowed_hosts:
             target_host = restriction.allowed_hosts[0]
 
@@ -1463,7 +1476,7 @@ class K8sProcessManager(ProcessManager):
             )
         return node_selector
 
-    def _get_pod_host_aliases(
+    def _get_pod_host_aliases(  # type: ignore[no-any-unimported]
         self, podname: str, session: str, tree_labels: dict[str, str]
     ) -> list[client.V1HostAlias] | None:
         """
@@ -1575,12 +1588,12 @@ class K8sProcessManager(ProcessManager):
             except KeyError:
                 return str(os.getuid())
 
-    def _build_pod_manifest(
+    def _build_pod_manifest(  # type: ignore[no-any-unimported]
         self,
         podname: str,
         session: str,
         main_container: client.V1Container,
-        node_selector: dict,
+        node_selector: dict[str, str],
         host_aliases: list[client.V1HostAlias] | None,
         pod_volumes: list[client.V1Volume],
         extra_labels: dict[str, str] | None = None,
@@ -1640,7 +1653,7 @@ class K8sProcessManager(ProcessManager):
             ),
         )
 
-    def _execute_pod_creation_api(
+    def _execute_pod_creation_api(  # type: ignore[no-any-unimported]
         self, session: str, podname: str, pod_manifest: client.V1Pod
     ) -> str:
         """
@@ -1668,7 +1681,8 @@ class K8sProcessManager(ProcessManager):
                     session, pod_manifest
                 )
                 self.log.info(f'Creating pod "{session}.{podname}"')
-                return created_pod.metadata.uid
+                pod_uid: str = created_pod.metadata.uid
+                return pod_uid
 
             except self._api_error_v1_api as e:
                 is_409_conflict = e.status == 409
@@ -1749,7 +1763,11 @@ class K8sProcessManager(ProcessManager):
             self._create_headless_service(podname, session, pod_uid)
 
     def _create_pod(
-        self, podname, session, boot_request: BootRequest, tree_labels: dict[str, str]
+        self,
+        podname: str,
+        session: str,
+        boot_request: BootRequest,
+        tree_labels: dict[str, str],
     ) -> None:
         """
         Orchestrates the full pod creation pipeline: extracts the LCS port if
@@ -1856,7 +1874,7 @@ class K8sProcessManager(ProcessManager):
                 f"Failed to create pod '{session}.{podname}': {e}"
             ) from e
 
-    def _get_connection_server_cluster_ip(self, session: str) -> str:
+    def _get_connection_server_cluster_ip(self, session: str) -> str | None:
         """
         Get the ClusterIP of the connection server's Kubernetes Service.
 
@@ -1881,12 +1899,13 @@ class K8sProcessManager(ProcessManager):
             service = self._core_v1_api.read_namespaced_service(
                 name=lcs.podname, namespace=session
             )
-            return service.spec.cluster_ip
+            cluster_ip: str | None = service.spec.cluster_ip
+            return cluster_ip
         except self._api_error_v1_api as e:
             self.log.error(f"Failed to get connection server service IP: {e}")
             return None
 
-    def _extract_port_from_cmd(self, boot_request) -> int | None:
+    def _extract_port_from_cmd(self, boot_request: BootRequest) -> int | None:
         """
         Parses the boot request's command arguments to find a port.
 
@@ -2106,7 +2125,7 @@ class K8sProcessManager(ProcessManager):
                                 break
 
                     if is_ready:
-                        node_name = pod_status.spec.node_name
+                        node_name: str = pod_status.spec.node_name
                         self.log.info(
                             f"Stage 1: Pod '{podname}' is API Ready on node {node_name}."
                         )
@@ -2525,7 +2544,9 @@ class K8sProcessManager(ProcessManager):
 
         return ProcessInstanceList(values=ret)
 
-    def _kill_pod(self, podname, session, grace_period_seconds=None) -> None:
+    def _kill_pod(
+        self, podname: str, session: str, grace_period_seconds: int | None = None
+    ) -> None:
         """
         Deletes a specific pod from a namespace.
 
@@ -2644,7 +2665,7 @@ class K8sProcessManager(ProcessManager):
         )
 
         # Define the blocking kill_and_wait helper
-        def kill_and_wait(uuids, grace_period=None) -> None:
+        def kill_and_wait(uuids: list[str], grace_period: int | None = None) -> None:
             if not uuids:
                 return
             action = (
@@ -2748,7 +2769,7 @@ class K8sProcessManager(ProcessManager):
             self.log.error(f"Could not list pods for kill operation: {e}")
 
         # Map pods by their role label
-        pods_by_role = {
+        pods_by_role: dict[str, list[str]] = {
             "unknown": [],
             "application": [],
             "segment-controller": [],
