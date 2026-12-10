@@ -28,6 +28,7 @@ def serve(session_manager: SessionManager, address: str) -> None:
     logger = get_logger("session_manager.serve")
     server = None
 
+    # Gracefully handel a sigterm and shutdown this + child RCs
     def handle_sigterm(signum, frame) -> None:
         logger.info("SIGTERM received, shutting down session manager server")
         if server is None:

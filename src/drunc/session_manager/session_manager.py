@@ -1,6 +1,8 @@
 """The session manager service."""
 
 import abc
+import getpass
+import os
 import socket
 from os import getenv
 from pathlib import Path
@@ -63,6 +65,8 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         self.configuration = configuration
         self._active_sessions: dict[str, ActiveSession] = {}
         self._active_sessions_lock = Lock()
+
+        # Attributes for the SSH Lifetime manager
         self._run_control_process_uuids: dict[str, str] = {}
         self._run_control_lifetime_manager = None
         self._run_control_lifetime_manager_lock = Lock()
@@ -72,9 +76,11 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         self.log.debug("Initialised session manager")
 
     def prepare_for_serving(self) -> None:
+        """Initialise the run-control lifetime manager before serving requests."""
         self._get_run_control_lifetime_manager()
 
     def shutdown(self) -> None:
+        """Stop tracked run controls and shut down their lifetime manager."""
         with self._active_sessions_lock:
             run_control_processes = list(self._run_control_process_uuids.items())
 
@@ -272,8 +278,19 @@ class SessionManager(abc.ABC, SessionManagerServicer):
     def provision_rc(
         self, request: ProvisionRCRequest, context: ServicerContext
     ) -> ProvisionRCResponse:
-        import getpass
-        import os
+        """Start and track a run control for an active session.
+
+        Args:
+            request: The request identifying the session.
+            context: The gRPC context (not used).
+
+        Returns:
+            A response identifying the session and reporting success.
+        """
+        port = find_free_port(50020, 52000)
+        user = getpass.getuser()
+        host = "localhost"  # Hardcode localhost for now, configurable is future problem
+        advertised_host = socket.gethostname()
 
         session_id = request.session_id
         with self._active_sessions_lock:
@@ -289,10 +306,7 @@ class SessionManager(abc.ABC, SessionManagerServicer):
                 message="Unable to boot run control",
                 details=f"Run control is already assigned to session with ID '{session_id}'.",
             )
-        port = find_free_port(50020, 52000)
-        user = getpass.getuser()
-        host = "localhost"
-        advertised_host = socket.gethostname()
+
         try:
             from drunc.process_manager.utils import get_rte_script
 
@@ -304,6 +318,7 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             raise
 
         process_uuid = str(uuid4())
+
         environment_names = (
             "DUNEDAQ_DB_PATH",
             "DBT_INSTALL_DIR",
@@ -355,6 +370,7 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         )
 
     def _get_run_control_lifetime_manager(self):
+        """Return the shared SSH lifetime manager, creating it if needed."""
         with self._run_control_lifetime_manager_lock:
             if self._run_control_lifetime_manager is None:
                 from drunc.processes.ssh_process_lifetime_manager_from_forked_process import (
@@ -372,6 +388,15 @@ class SessionManager(abc.ABC, SessionManagerServicer):
     def deprovision_rc(
         self, request: DeprovisionRCRequest, context: ServicerContext
     ) -> DeprovisionRCResponse:
+        """Stop a session's run control and remove the active session.
+
+        Args:
+            request: The request identifying the session.
+            context: The gRPC context (not used).
+
+        Returns:
+            A response identifying the session and reporting success.
+        """
         session_id = request.session_id
         with self._active_sessions_lock:
             session = self._active_sessions.get(session_id)

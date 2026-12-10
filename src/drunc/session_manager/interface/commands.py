@@ -89,9 +89,12 @@ def list_all_configs(ctx) -> None:
 @click.pass_context
 def load_session(ctx, session_file: str, session_id: str) -> None:
     """Load a session and boot its run control."""
+    # Load session into the server first
     driver = ctx.obj.get_driver("session_manager")
     response = driver.load_session(session_file, session_id)
     click.echo(response)
+
+    # Check if run control successfully added to the server
     sessions = driver.list_all_sessions().active_sessions
     session = next(
         (
