@@ -642,7 +642,7 @@ class ProcessManager(abc.ABC, ProcessManagerServicer):
 
         return processes
 
-    def _unexpected_death_handling(self, uuid: str) -> None:
+    def _unexpected_death_handling(self, uuid: str, reason: str | None = None) -> None:
         empty_query = ProcessQuery()
         empty_results = self._ps_impl(empty_query)
         pi = next((p for p in empty_results.values if p.uuid.uuid == uuid), None)
@@ -651,6 +651,8 @@ class ProcessManager(abc.ABC, ProcessManagerServicer):
 
         pi_return_code = pi.return_code if pi.HasField("return_code") else "NONE"
         err_msg = f"Process {pi.process_description.metadata.name} of with UUID {uuid} has died with a return code {pi_return_code}"
+        if reason:
+            err_msg += f" (reason: {reason})"
 
         # Fix in notification system
         if not self.ers_handler_initialized:
@@ -662,7 +664,7 @@ class ProcessManager(abc.ABC, ProcessManagerServicer):
         self.log.critical(err_msg, extra=self.handlerconf.ERS)
 
     def add_process_to_expected_dead_processes(
-        self, uuid: str, unexpected: bool = False
+        self, uuid: str, unexpected: bool = False, reason: str | None = None
     ) -> None:
         """
         Add the process to the list of processes that are expected to die. Needed as the
@@ -671,6 +673,10 @@ class ProcessManager(abc.ABC, ProcessManagerServicer):
 
         Args:
             uuid: str - process UUId to add to the dict
+            unexpected: bool - the process has already died without being asked to,
+                so report it through ERS as critical
+            reason: str | None - optional cause of death (e.g. the Kubernetes
+                termination reason) added to the ERS message
 
         Returns:
             None
@@ -680,7 +686,7 @@ class ProcessManager(abc.ABC, ProcessManagerServicer):
         """
         # Also fix this in notification system
         if unexpected:
-            self._unexpected_death_handling(uuid)
+            self._unexpected_death_handling(uuid, reason)
         with self.dead_process_lock:
             if uuid in self.boot_request:
                 br = BootRequest()
