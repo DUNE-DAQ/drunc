@@ -27,7 +27,7 @@ from drunc.process_manager.ssh_process_manager_settings import (
     SSHProcessManagerSettings,
 )
 from drunc.processes.exit_status import ExitStatus
-from drunc.processes.ssh_process_lifetime_manager import ProcessLifetimeManager
+from drunc.processes.process_lifetime_manager import ProcessLifetimeManager
 from drunc.utils.utils import get_logger
 
 
@@ -58,7 +58,7 @@ class SSHProcessManager(ProcessManager):
         # self.children_logs_depth = 1000
         # self.children_logs = {}
 
-        self.ssh_lifetime_manager: ProcessLifetimeManager = LifetimeManagerClass(
+        self.lifetime_manager: ProcessLifetimeManager = LifetimeManagerClass(
             disable_host_key_check=self.disable_host_key_check,
             disable_localhost_host_key_check=self.disable_localhost_host_key_check,
             logger=self.log,
@@ -88,7 +88,7 @@ class SSHProcessManager(ProcessManager):
 
         # Shut down the lifetime manager
         try:
-            self.ssh_lifetime_manager.shutdown()
+            self.lifetime_manager.shutdown()
         except Exception as e:
             self.log.error(f"Failed to shut down the SSH lifetime manager: {e}")
 
@@ -198,7 +198,7 @@ class SSHProcessManager(ProcessManager):
             ProcessInstanceList containing status of terminated processes
         """
         # Delegate shutdown to lifetime manager and retrieve exit statuses
-        exit_statuses = self.ssh_lifetime_manager.kill_processes(
+        exit_statuses = self.lifetime_manager.kill_processes(
             uuids, self._get_process_timeouts(uuids)
         )
 
@@ -236,7 +236,7 @@ class SSHProcessManager(ProcessManager):
         Returns:
             List of active process UUID strings
         """
-        return list(self.ssh_lifetime_manager.get_active_process_keys())
+        return list(self.lifetime_manager.get_active_process_keys())
 
     def _terminate_impl(self) -> ProcessInstanceList:
         """
@@ -310,7 +310,7 @@ class SSHProcessManager(ProcessManager):
 
         try:
             # Read log file from remote host via SSH
-            lines = self.ssh_lifetime_manager.read_log_file(
+            lines = self.lifetime_manager.read_log_file(
                 hostname=host, user=user, log_file=logfile, num_lines=nlines
             )
 
@@ -329,8 +329,8 @@ class SSHProcessManager(ProcessManager):
             # Attempt to retrieve any captured stdout/stderr from SSH connection
             # Note: Most output is redirected to log files, so this is primarily
             # for SSH-level messages and diagnostics
-            stdout = self.ssh_lifetime_manager.get_process_stdout(uid)
-            stderr = self.ssh_lifetime_manager.get_process_stderr(uid)
+            stdout = self.lifetime_manager.get_process_stdout(uid)
+            stderr = self.lifetime_manager.get_process_stderr(uid)
 
             if stdout:
                 lines.append(f"stdout: {stdout}")
@@ -398,7 +398,7 @@ class SSHProcessManager(ProcessManager):
                     f"Attempting to start process {uuid} on host {host} via SSH lifetime manager"
                 )
                 # Start the process via SSH manager
-                self.ssh_lifetime_manager.start_process(
+                self.lifetime_manager.start_process(
                     uuid=uuid, boot_request=self.boot_request[uuid]
                 )
 
@@ -425,8 +425,8 @@ class SSHProcessManager(ProcessManager):
             self.log.info(boot_msg)
 
         # Query current process status
-        alive = self.ssh_lifetime_manager.is_process_alive(uuid)
-        return_status = self.ssh_lifetime_manager.pop_early_exit_status(uuid)
+        alive = self.lifetime_manager.is_process_alive(uuid)
+        return_status = self.lifetime_manager.pop_early_exit_status(uuid)
 
         # Archive exit code if process exited early
         if return_status is not None:
@@ -495,9 +495,7 @@ class SSHProcessManager(ProcessManager):
                         uuid=pu,
                         remote_pid="not available",
                     )
-                    remote_pid_result = self.ssh_lifetime_manager.get_remote_pid(
-                        proc_uuid
-                    )
+                    remote_pid_result = self.lifetime_manager.get_remote_pid(proc_uuid)
                     if remote_pid_result.successful:
                         pi.remote_pid = str(remote_pid_result.pid)
                     else:
@@ -520,7 +518,7 @@ class SSHProcessManager(ProcessManager):
                         return_code=None,
                     )
 
-                remote_pid_result = self.ssh_lifetime_manager.get_remote_pid(proc_uuid)
+                remote_pid_result = self.lifetime_manager.get_remote_pid(proc_uuid)
                 if remote_pid_result.successful:
                     pi.remote_pid = str(remote_pid_result.pid)
                 else:
@@ -566,7 +564,7 @@ class SSHProcessManager(ProcessManager):
         # reported as unexpectedly dead
         self.add_process_to_expected_dead_processes(uuid)
 
-        exit_status = self.ssh_lifetime_manager.kill_process(
+        exit_status = self.lifetime_manager.kill_process(
             uuid, self.configuration.kill_timeout
         )
         if exit_status is not None:
@@ -656,7 +654,7 @@ class SSHProcessManager(ProcessManager):
             self.log.info(
                 f"Simulating crash of process {this_uuid} (sending SIGKILL, no cleanup)."
             )
-            self.ssh_lifetime_manager.crash_process(this_uuid, signal="KILL")
+            self.lifetime_manager.crash_process(this_uuid, signal="KILL")
 
         ret = [
             self._build_process_instance(
@@ -702,7 +700,7 @@ class SSHProcessManager(ProcessManager):
         # and must not block the publish thread for extended periods.
         dead_uuids = []
         for proc_uuid in candidate_uuids:
-            if not self.ssh_lifetime_manager.is_process_alive(proc_uuid):
+            if not self.lifetime_manager.is_process_alive(proc_uuid):
                 dead_uuids.append(proc_uuid)
             else:
                 self.log.debug(
@@ -737,7 +735,7 @@ class SSHProcessManager(ProcessManager):
 
                 del self.boot_request[proc_uuid]
                 # Clean data associated with the process from the lifetime manager
-                self.ssh_lifetime_manager.kill_process(
+                self.lifetime_manager.kill_process(
                     proc_uuid, self.configuration.kill_timeout
                 )
 
