@@ -18,12 +18,13 @@ from druncschema.process_manager_pb2 import BootRequest
 from drunc.process_manager.configuration import PROCESS_SHUTDOWN_ORDERING
 from drunc.process_manager.utils import on_parent_exit
 from drunc.processes.connection_utils import wait_for
-from drunc.processes.exit_status import ExitStatus, ExitStatusSource
+from drunc.processes.exit_status import ExitStatus
 from drunc.processes.process_lifetime_manager import (
     ProcessLifetimeManager,
     RemotePidResult,
 )
 from drunc.processes.process_metadata import ProcessMetadata
+from drunc.processes.ssh_exit_status import SSHExitStatus, SSHExitStatusSource
 from drunc.processes.ssh_shell_process import RunningSSHProcess
 from drunc.utils.utils import get_logger
 
@@ -187,7 +188,7 @@ class ProcessWatcherThread(threading.Thread):
         self.manager._emit_exit_callback_once(
             self.uuid,
             self.running_process,
-            ExitStatusSource.REMOTE_MONITORING,
+            SSHExitStatusSource.REMOTE_MONITORING,
             raw_exit_code,
             exception,
         )
@@ -255,7 +256,7 @@ class SSHClientWatcherThread(threading.Thread):
         else:
             raw_exit_code = client_exit_code
 
-        default_source = ExitStatusSource.CLIENT_MONITORING
+        default_source = SSHExitStatusSource.CLIENT_MONITORING
         remote_pid = self.running_process.remote_pid
 
         # External SIGQUIT hit the SSH client unexpectedly; trigger remote-PID failsafe cleanup.
@@ -280,7 +281,7 @@ class SSHClientWatcherThread(threading.Thread):
                 remote_pid,
             )
         ):
-            default_source = ExitStatusSource.REMOTE_MONITORING
+            default_source = SSHExitStatusSource.REMOTE_MONITORING
 
         self.manager._emit_exit_callback_once(
             self.uuid,
@@ -519,7 +520,7 @@ class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
         self,
         uuid: str,
         running_process: RunningSSHProcess,
-        default_source: ExitStatusSource,
+        default_source: SSHExitStatusSource,
         raw_exit_code: Optional[int],
         exception: Optional[Exception],
     ) -> None:
@@ -602,8 +603,8 @@ class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
             return None
 
         if early_exit_code is not None:
-            exit_status = ExitStatus(
-                ExitStatusSource.CLIENT_MONITORING,
+            exit_status = SSHExitStatus(
+                SSHExitStatusSource.CLIENT_MONITORING,
                 early_exit_code,
             )
             self.log.warning(
@@ -1308,9 +1309,9 @@ class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
         signal_name = signal_name.upper()
 
         source_for_return = (
-            ExitStatusSource.MANUAL_KILL_THROUGH_SSH_CLIENT
+            SSHExitStatusSource.MANUAL_KILL_THROUGH_SSH_CLIENT
             if as_manual_pm_kill
-            else ExitStatusSource.CLIENT_MONITORING
+            else SSHExitStatusSource.CLIENT_MONITORING
         )
         # Ensure watcher callbacks classify this termination path as requested.
         with self.lock:
@@ -1344,7 +1345,7 @@ class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
 
         self._cleanup_process_resources(uuid)
 
-        return ExitStatus(source_for_return, exit_code)
+        return SSHExitStatus(source_for_return, exit_code)
 
     def wait_for_process_exit_code(self, uuid: str, timeout: float) -> Optional[int]:
         """
@@ -1438,12 +1439,12 @@ class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
                 self._cleanup_process_resources(uuid)
                 if exit_code is None:
                     return None
-                return ExitStatus(ExitStatusSource.REMOTE_MONITORING, exit_code)
+                return SSHExitStatus(SSHExitStatusSource.REMOTE_MONITORING, exit_code)
 
             if not process_dead:
                 with self.lock:
                     running_process.pending_exit_status_source = (
-                        ExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID
+                        SSHExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID
                     )
                 self.log.debug(f"Sending SIGQUIT to remote PID {remote_pid}")
                 self._send_remote_signal(hostname, user, remote_pid, "QUIT")
@@ -1487,8 +1488,8 @@ class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
                 self._cleanup_process_resources(uuid)
                 if exit_code is None:
                     return None
-                return ExitStatus(
-                    ExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID, exit_code
+                return SSHExitStatus(
+                    SSHExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID, exit_code
                 )
 
         except Exception as e:

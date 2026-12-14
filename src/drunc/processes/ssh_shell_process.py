@@ -4,8 +4,8 @@ import signal as _signal
 import threading
 from typing import Optional, Protocol, Union
 
-from drunc.processes.exit_status import ExitStatus, ExitStatusSource
 from drunc.processes.process_metadata import ProcessMetadata
+from drunc.processes.ssh_exit_status import SSHExitStatus, SSHExitStatusSource
 
 
 class _RunningCommandLike(Protocol):
@@ -13,11 +13,12 @@ class _RunningCommandLike(Protocol):
     exit_code: Optional[int]
     stdout: Optional[Union[bytes, str]]
     stderr: Optional[Union[bytes, str]]
+
     def wait(self) -> None: ...
     def is_alive(self) -> bool: ...
     def signal_group(self, sig: int) -> None: ...
 
-    
+
 class RunningSSHProcess:
     """Holds runtime state for a process launched via SSH shell."""
 
@@ -34,8 +35,8 @@ class RunningSSHProcess:
         self.user = user
         self.ssh_client_pid = getattr(self.process, "pid", None)
         self.remote_pid: Optional[int] = None
-        self.exit_status: Optional[ExitStatus] = None
-        self.pending_exit_status_source: Optional[ExitStatusSource] = None
+        self.exit_status: Optional[SSHExitStatus] = None
+        self.pending_exit_status_source: Optional[SSHExitStatusSource] = None
         self.remote_monitoring_pid: Optional[int] = (
             None  # PID of watcher SSH process running remote monitoring
         )
@@ -48,7 +49,9 @@ class RunningSSHProcess:
         """Populate runtime fields from asynchronously read process metadata."""
         self.remote_pid = metadata.pid
 
-    def consume_exit_status_source(self, default: ExitStatusSource) -> ExitStatusSource:
+    def consume_exit_status_source(
+        self, default: SSHExitStatusSource
+    ) -> SSHExitStatusSource:
         if self.pending_exit_status_source is None:
             return default
         source = self.pending_exit_status_source
@@ -56,16 +59,16 @@ class RunningSSHProcess:
         return source
 
     def finalise_exit(
-        self, default_source: ExitStatusSource, raw_exit_code: Optional[int]
-    ) -> ExitStatus:
-        """Consume the pending exit source, build an ExitStatus, and store it."""
+        self, default_source: SSHExitStatusSource, raw_exit_code: Optional[int]
+    ) -> SSHExitStatus:
+        """Consume the pending exit source, build an SSHExitStatus, and store it."""
         source = self.consume_exit_status_source(default_source)
-        self.exit_status = ExitStatus(source, raw_exit_code)
+        self.exit_status = SSHExitStatus(source, raw_exit_code)
         return self.exit_status
 
     def finalise_exit_once(
-        self, default_source: ExitStatusSource, raw_exit_code: Optional[int]
-    ) -> tuple[ExitStatus, bool]:
+        self, default_source: SSHExitStatusSource, raw_exit_code: Optional[int]
+    ) -> tuple[SSHExitStatus, bool]:
         """Set exit status once across concurrent watcher threads."""
         with self._exit_status_lock:
             if self.exit_status is not None:
