@@ -414,7 +414,6 @@ class K8sProcessManager(ProcessManager):
             self.final_exit_codes[proc_uuid] = exit_code
             br = self.boot_request[proc_uuid]
             meta = br.process_description.metadata
-            self.log.debug(f"Pod '{meta.name}' termination reason: {reason}")
 
             # Same wording as the SSH process manager. Pods stopped by the
             # process manager were killed through their PID 1 (the preStop hook
@@ -431,11 +430,12 @@ class K8sProcessManager(ProcessManager):
             else:
                 how = "unexpectedly"
 
-            # Publish this information
+            # Publish this information; -1 means no exit status was seen
+            shown_exit_code = "N/A" if exit_code == -1 else exit_code
             self.log.info(
                 f"Process '{meta.name}' (session: '{session}', user: '{meta.user}') "
                 f"was terminated {how} through the remote pid. "
-                f"Reported exit code: {exit_code}."
+                f"Reported exit code: {shown_exit_code}. Reason: {reason}."
             )
 
             # Same contract as the SSH process manager: a death the process
