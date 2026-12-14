@@ -916,6 +916,7 @@ class K8sProcessManager(ProcessManager):
             ),
         )
         start_time = time()
+        retried_after_gone = False
         while True:
             try:
                 self._core_v1_api.create_namespaced_service(
@@ -928,17 +929,29 @@ class K8sProcessManager(ProcessManager):
                 return
             except self._api_error_v1_api as e:
                 # On restart, the previous pod's service (same name and NodePort)
-                # is garbage-collected asynchronously after the pod is deleted:
-                # retry like _execute_pod_creation_api does for the pod
-                if (
-                    e.status in (409, 422)
-                    and time() - start_time < self.restart_cleanup_time
-                ):
-                    sleep(self.restart_cleanup_polling)
-                    continue
+                # is garbage-collected asynchronously after the pod is deleted.
+                # Retry only while that old service is still there; any other
+                # 409/422 (port held by another service, port out of range)
+                # fails straight away.
+                if e.status in (409, 422):
+                    try:
+                        old = self._core_v1_api.read_namespaced_service(
+                            podname, session
+                        ).metadata
+                        owners = {o.uid for o in old.owner_references or []}
+                        is_old = bool(old.deletion_timestamp or owners - {pod_uid})
+                        gone = False
+                    except self._api_error_v1_api as read_error:
+                        is_old, gone = False, read_error.status == 404
+                    if gone and not retried_after_gone:
+                        # It went away since the create call: try once more
+                        retried_after_gone = True
+                        continue
+                    if is_old and time() - start_time < self.restart_cleanup_time:
+                        sleep(self.restart_cleanup_polling)
+                        continue
 
-                # 409="Conflict" / 422="Unprocessable Entity" still failing after
-                # the retries: the NodePort is held by another service
+                # 409="Conflict" / 422="Unprocessable Entity"
                 body = (e.body or "").lower()
                 if e.status in (409, 422) and (
                     "already allocated" in body or "port is already in use" in body
