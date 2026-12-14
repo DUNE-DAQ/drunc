@@ -2806,12 +2806,13 @@ class K8sProcessManager(ProcessManager):
             role: [] for role in PROCESS_SHUTDOWN_ORDERING
         }
         segment_controller_depths: dict[str, int] = {}
-        for uuid, (role, tree_id) in stage_info.items():
+        for proc_uuid, (role, tree_id) in stage_info.items():
             if role not in pods_by_role:
                 role = "unknown"
-            pods_by_role[role].append(uuid)
+            pods_by_role[role].append(proc_uuid)
             if role == "segment-controller":
-                segment_controller_depths[uuid] = tree_id.count(".") if tree_id else 0
+                depth = tree_id.count(".") if tree_id else 0
+                segment_controller_depths[proc_uuid] = depth
 
         # Kill in stages using our sorted lists
         for role in PROCESS_SHUTDOWN_ORDERING:
@@ -2822,9 +2823,9 @@ class K8sProcessManager(ProcessManager):
             if role == "segment-controller":
                 # Group segment-controllers by depth and kill deepest first
                 by_depth: dict[int, list[str]] = {}
-                for uuid in uuids_in_step:
-                    depth = segment_controller_depths.get(uuid, 0)
-                    by_depth.setdefault(depth, []).append(uuid)
+                for proc_uuid in uuids_in_step:
+                    depth = segment_controller_depths.get(proc_uuid, 0)
+                    by_depth.setdefault(depth, []).append(proc_uuid)
 
                 for depth in sorted(by_depth.keys(), reverse=True):
                     depth_uuids = by_depth[depth]
