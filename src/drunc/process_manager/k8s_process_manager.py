@@ -2618,8 +2618,8 @@ class K8sProcessManager(ProcessManager):
         by tree-id depth, shutting down the deepest first (leaves before
         parents). Each stage issues delete requests and blocks until the
         watcher thread confirms all pods in that stage have terminated
-        (or a timeout is reached). After all pods are killed, cleans up
-        managed namespaces if no tracked processes remain.
+        (or a timeout is reached). After all pods are killed, deletes the
+        managed namespaces that no tracked or killed process uses any more.
 
         Processes killed by name or uuid are kept in _killed_boot_requests so
         'restart' can boot them again. If the whole session is terminated (a
@@ -2858,23 +2858,35 @@ class K8sProcessManager(ProcessManager):
                 with self.boot_request_lock:
                     self._killed_boot_requests[proc_uuid] = killed_br
 
-        # If our internal process list is empty, we can clean up the namespace we used.
-        if not self.boot_request:
-            self.log.info(
-                "All tracked processes terminated. Cleaning up managed namespace..."
-            )
-            try:
-                for session in list(self.managed_sessions):
-                    self.log.info(f'Session "{session}" is empty, deleting namespace.')
-                    self._core_v1_api.delete_namespace(session)
-                    self.managed_sessions.remove(session)
-                    with self._lcs_state_lock:
-                        self._lcs_state.pop(session, None)
-
-            except self._api_error_v1_api as e:
-                self.log.warning(f"Failed during namespace cleanup: {e}")
-
+        self._delete_unused_namespaces()
         return ProcessInstanceList(values=final_ret)
+
+    def _delete_unused_namespaces(self) -> None:
+        """
+        Deletes each managed namespace (session) that no process uses any
+        more: none tracked, and none kept for 'restart' after 'kill'. A
+        namespace with killed processes is kept, so restarting them does not
+        have to wait for it to be deleted and created again.
+        """
+        with self.boot_request_lock:
+            in_use = {
+                br.process_description.metadata.session
+                for br in [
+                    *self.boot_request.values(),
+                    *self._killed_boot_requests.values(),
+                ]
+            }
+        for session in self.managed_sessions - in_use:
+            self.log.info(f'Session "{session}" is empty, deleting namespace.')
+            try:
+                self._core_v1_api.delete_namespace(session)
+            except self._api_error_v1_api as e:
+                if e.status != 404:
+                    self.log.warning(f"Failed to delete namespace '{session}': {e}")
+                    continue
+            self.managed_sessions.discard(session)
+            with self._lcs_state_lock:
+                self._lcs_state.pop(session, None)
 
     def _terminate_impl(self) -> ProcessInstanceList:
         """
@@ -3004,4 +3016,5 @@ class K8sProcessManager(ProcessManager):
             for u, br in self._forget_killed(query).items()
         ]
         self.log.info(f"Flushed {len(dead)} dead process(es)")
+        self._delete_unused_namespaces()
         return ProcessInstanceList(values=dead)
