@@ -29,7 +29,7 @@ from typing import (
 from druncschema.process_manager_pb2 import BootRequest
 
 from drunc.processes.exit_status import ExitStatus
-from drunc.processes.ssh_process_lifetime_manager import (
+from drunc.processes.process_lifetime_manager import (
     ProcessLifetimeManager,
     RemotePidResult,
 )
