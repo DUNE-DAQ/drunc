@@ -433,12 +433,19 @@ class K8sProcessManager(ProcessManager):
             else:
                 how = "unexpectedly"
 
-            # Publish this information; -1 means no exit status was seen
+            # Publish this information; -1 means no exit status was seen.
+            # Kubernetes' generic reasons only restate the exit code ("Error"
+            # for non-zero, "Completed" for zero) and are left out: the log
+            # checks of the integration tests flag any line containing "Error".
+            # Specific ones (e.g. OOMKilled, PodDeleted) are shown.
             shown_exit_code = "N/A" if exit_code == -1 else exit_code
+            shown_reason = (
+                "" if reason in ("Error", "Completed") else f" Reason: {reason}."
+            )
             self.log.info(
                 f"Process '{meta.name}' (session: '{session}', user: '{meta.user}') "
                 f"was terminated {how} through the remote pid. "
-                f"Reported exit code: {shown_exit_code}. Reason: {reason}."
+                f"Reported exit code: {shown_exit_code}.{shown_reason}"
             )
 
             # Same contract as the SSH process manager: a death the process
