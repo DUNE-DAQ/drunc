@@ -54,7 +54,7 @@ dunerc_commands = f"""
     echo --server  pre_boot
     ps
     boot <config_data_file> local-1x1-config {daq_session_name}
-    wait 15
+    wait 20
     echo post_boot
     echo --server  post_boot
     ps
@@ -116,7 +116,7 @@ dunerc_commands = f"""
     echo --server  test_terminate_done
 
     echo test_boot_with_specified_path
-    boot <config_data_file> local-1x1-config {daq_session_name}_in_parent_dir -e ..
+    boot <config_data_file> local-1x1-config {daq_session_name}-in-parent-dir -e ..
     echo test_boot_with_specified_path_done
 
     terminate
@@ -180,7 +180,7 @@ def test_dunerc_success(run_dunerc, caplog) -> None:
     ("session_name", "log_dir"),
     [
         (daq_session_name, "."),
-        (f"{daq_session_name}_in_parent_dir", ".."),
+        (f"{daq_session_name}-in-parent-dir", ".."),
     ],
     ids=["default_dir", "parent_dir"],
 )
