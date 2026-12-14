@@ -23,6 +23,7 @@ from drunc.processes.process_lifetime_manager import (
 )
 from drunc.processes.process_metadata import ProcessMetadata
 from drunc.processes.ssh_exit_status import SSHExitStatus, SSHExitStatusSource
+from drunc.processes.ssh_process_lifetime_manager import SSHProcessLifetimeManager
 from drunc.processes.ssh_shell_process import RunningSSHProcess
 from drunc.utils.utils import get_logger
 
@@ -290,7 +291,7 @@ class SSHClientWatcherThread(threading.Thread):
         )
 
 
-class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
+class SSHProcessLifetimeManagerShell(SSHProcessLifetimeManager):
     """
     Manages process lifecycle using sh library for SSH connections.
     Uses the sh library's SSH command wrapper to start
@@ -439,6 +440,9 @@ class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
         log_file = boot_request.process_description.process_logs_path
         self.log.debug(
             f"Starting process {uuid} on {hostname} as {user} with log file {log_file}"
+        )
+        self._record_log_location(
+            uuid, hostname, user if user else getpass.getuser(), log_file
         )
 
         # Extract environment variables from boot request

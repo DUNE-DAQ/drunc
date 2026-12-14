@@ -33,6 +33,7 @@ from drunc.processes.process_lifetime_manager import (
     ProcessLifetimeManager,
     RemotePidResult,
 )
+from drunc.processes.ssh_process_lifetime_manager import SSHProcessLifetimeManager
 from drunc.processes.ssh_process_lifetime_manager_shell import (
     SSHProcessLifetimeManagerShell,
 )
@@ -221,7 +222,7 @@ class _PendingSlot(TypedDict, total=False):
     error: Optional[Tuple[str, str]]
 
 
-class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
+class SSHProcessLifetimeManagerShellOnForkedProcess(SSHProcessLifetimeManager):
     """
     A ProcessLifetimeManager that delegates process management to an
     SSHProcessLifetimeManagerShell instance running in a dedicated child process.
@@ -263,12 +264,18 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
                 The exception is reconstructed as a RuntimeError from the
                 serialised message forwarded by the child process.
         """
-        self.log = (
-            logger
-            if logger is not None
-            else get_logger("ssh_process_lifetime_manager_forked", rich_handler=True)
+        super().__init__(
+            disable_host_key_check=disable_host_key_check,
+            disable_localhost_host_key_check=disable_localhost_host_key_check,
+            logger=(
+                logger
+                if logger is not None
+                else get_logger(
+                    "ssh_process_lifetime_manager_forked", rich_handler=True
+                )
+            ),
+            on_process_exit=on_process_exit,
         )
-        self._on_process_exit = on_process_exit
 
         # Queues for IPC between parent and child.
         self._request_queue: multiprocessing.Queue[Optional[Request]] = (
@@ -716,6 +723,20 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
             Stderr content as a string, or None if not available.
         """
         return cast(Optional[str], self._call("get_process_stderr", uuid))
+
+    def read_logs(self, uuid: str, num_lines: int = 100) -> List[str]:
+        """
+        Read the last lines of a process's log file via the child process,
+        which records the log location when it starts the process.
+
+        Args:
+            uuid:      Process UUID.
+            num_lines: Number of lines to retrieve from the end of the log.
+
+        Returns:
+            List of log lines.
+        """
+        return cast(List[str], self._call("read_logs", uuid, num_lines))
 
     def read_log_file(
         self,

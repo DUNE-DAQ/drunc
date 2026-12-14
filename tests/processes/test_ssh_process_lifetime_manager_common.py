@@ -311,27 +311,22 @@ def verify_log_output(ssh_manager, process_uuids, process_info, timeout=10.0):
     """
     Verify that all processes have generated expected log output.
 
-    Polls remote log files until they contain startup and heartbeat messages,
-    or until timeout is reached.
+    Polls each process's log via read_logs() until it contains startup and
+    heartbeat messages, or until timeout is reached.
 
     Args:
         ssh_manager: SSH process lifetime manager instance
         process_uuids: List of process UUIDs to verify
-        process_info: Dictionary mapping UUIDs to process information including log_file
+        process_info: Dictionary mapping UUIDs to process information including name
         timeout: Maximum time in seconds to wait for log verification
 
     Raises:
         AssertionError: If log verification fails for any process
     """
 
-    def check_log_lines(log_file):
-        """Check if log file contains expected startup and heartbeat messages."""
-        log_lines = ssh_manager.read_log_file(
-            hostname="localhost",
-            user=getpass.getuser(),
-            log_file=log_file,
-            num_lines=100,
-        )
+    def check_log_lines(process_uuid):
+        """Check if the process log contains expected startup and heartbeat messages."""
+        log_lines = ssh_manager.read_logs(process_uuid, num_lines=100)
 
         if not len(log_lines) > 0:
             return False
@@ -342,10 +337,9 @@ def verify_log_output(ssh_manager, process_uuids, process_info, timeout=10.0):
     print("\n=== Checking log output ===")
     for process_uuid in process_uuids:
         process_name = process_info[process_uuid]["name"]
-        log_file = process_info[process_uuid]["log_file"]
 
         log_lines_correct = wait_for(
-            lambda lf=log_file: check_log_lines(lf),
+            lambda u=process_uuid: check_log_lines(u),
             True,
             timeout=timeout,
             poll_interval=0.5,

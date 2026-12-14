@@ -1,19 +1,24 @@
 """
 Abstract base class for process lifetime management.
 
-Defines the common interface for managing remote process lifecycles,
+Defines the backend-independent interface for managing process lifecycles,
 including process startup, monitoring, termination, and output capture.
+Backend-specific behaviour (e.g. SSH host key handling) belongs in
+intermediate subclasses such as SSHProcessLifetimeManager.
 """
 
 import logging
 from abc import ABC, abstractmethod
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, List, Optional, Self
 
 from druncschema.process_manager_pb2 import BootRequest
 
-from drunc.process_manager.configuration import PROCESS_SHUTDOWN_ORDERING
+from drunc.process_manager.configuration import (
+    PROCESS_SHUTDOWN_ORDERING,
+    ProcessManagerConfHandler,
+)
 from drunc.processes.connection_utils import wait_for
 from drunc.processes.exit_status import ExitStatus
 from drunc.utils.utils import get_logger
@@ -25,7 +30,11 @@ class RemotePidResult:
     Result of a remote PID query.
 
     Either ``pid`` is set (success) or ``reason`` explains why it is unavailable.
+    Backends with no meaningful host PID (e.g. containers) return
+    ``reason=NOT_APPLICABLE``.
     """
+
+    NOT_APPLICABLE = "not applicable"
 
     pid: Optional[int] = None
     reason: Optional[str] = None
@@ -40,8 +49,8 @@ class ProcessLifetimeManager(ABC):
     Abstract base class for process lifetime management.
 
     Provides a common interface for starting, monitoring, and terminating
-    processes on remote hosts via SSH. Concrete implementations use
-    different underlying SSH libraries (e.g., Paramiko, sh library).
+    processes. Concrete implementations use different backends
+    (e.g. SSH via the sh library or Paramiko).
     """
 
     # The maximum amount of time to wait for a process to die after kill is called
@@ -54,26 +63,44 @@ class ProcessLifetimeManager(ABC):
 
     def __init__(
         self,
-        disable_host_key_check: bool = False,
-        disable_localhost_host_key_check: bool = False,
         logger: Optional[logging.Logger] = None,
         on_process_exit: Optional[
             Callable[[str, Optional[ExitStatus], Optional[Exception]], None]
         ] = None,
     ) -> None:
         """
-        Common constructor signature for all lifetime managers.
+        Common constructor for all lifetime managers.
 
         Args:
-            disable_host_key_check: Disable SSH host key verification for all hosts
-            disable_localhost_host_key_check: Disable SSH host key verification for localhost
             logger: Logger instance for real-time output logging
             on_process_exit: Optional callback function(uuid, exit_status, exception) invoked when process exits
         """
-        self.disable_host_key_check = disable_host_key_check
-        self.disable_localhost_host_key_check = disable_localhost_host_key_check
         self.log = logger if logger else get_logger(type(self).__name__)
         self._on_process_exit = on_process_exit
+
+    @classmethod
+    def from_configuration(
+        cls,
+        configuration: ProcessManagerConfHandler,
+        logger: Optional[logging.Logger] = None,
+        on_process_exit: Optional[
+            Callable[[str, Optional[ExitStatus], Optional[Exception]], None]
+        ] = None,
+    ) -> Self:
+        """
+        Build a lifetime manager from the process manager configuration.
+
+        The process manager calls this rather than the constructor, so that
+        backend-specific settings (e.g. SSH host key options) are read by the
+        backend and not by the process manager. Backends with settings should
+        override this; the default ignores the configuration.
+
+        Args:
+            configuration: Process manager configuration
+            logger: Logger instance for real-time output logging
+            on_process_exit: Optional callback function(uuid, exit_status, exception) invoked when process exits
+        """
+        return cls(logger=logger, on_process_exit=on_process_exit)
 
     def shutdown(self) -> None:
         """
@@ -129,10 +156,7 @@ class ProcessLifetimeManager(ABC):
     @abstractmethod
     def start_process(self, uuid: str, boot_request: BootRequest) -> None:
         """
-        Start a remote process using the boot request configuration.
-
-        Extracts all necessary parameters from the boot request and executes
-        the process on the remote host via SSH.
+        Start a process using the boot request configuration.
 
         Args:
             uuid: Unique identifier for this process
@@ -140,7 +164,7 @@ class ProcessLifetimeManager(ABC):
                         environment variables, and execution parameters
 
         Raises:
-            RuntimeError: If SSH connection or process execution fails
+            RuntimeError: If the process could not be started
         """
         pass
 
@@ -192,8 +216,8 @@ class ProcessLifetimeManager(ABC):
         self, uuid: str, timeout: float = DEFAULT_TIMEOUT_FOR_KILLING_PROCESS
     ) -> Optional[ExitStatus]:
         """
-        Kill a remote process and clean up associated resources upon successful termination.
-        Sends termination signals to the remote process and waits for it to die.
+        Kill a process and clean up associated resources upon successful termination.
+        Requests graceful termination of the process and waits for it to die.
         Safe to call multiple times - subsequent calls will have no effect if
         resources have already been cleaned up.
 
@@ -209,39 +233,13 @@ class ProcessLifetimeManager(ABC):
         pass
 
     @abstractmethod
-    def kill_process_without_metadata(
-        self,
-        uuid: str,
-        signal_name: str = "KILL",
-        as_manual_pm_kill: bool = True,
-        timeout: float = DEFAULT_TIMEOUT_FOR_KILLING_PROCESS,
-    ) -> Optional[ExitStatus]:
-        """
-        Terminate a process via the given signal without having access to metadata or remote PID
-        Generally this should only be used as a fallback or for testing purposes, kill_process
-        should be preferred.
-
-        Args:
-            uuid: Process UUID to terminate.
-            signal_name: Signal to send to the local SSH client process group
-                (e.g. "KILL" or "QUIT"). Defaults to "KILL".
-            as_manual_pm_kill: If True, classify as process-manager initiated kill.
-                               If False, classify as external kill i.e. outside of process manager control
-            timeout: Maximum time to wait for process termination in seconds.
-
-        Returns:
-            ExitStatus if termination state can be determined, None otherwise.
-        """
-        pass
-
-    @abstractmethod
     def crash_process(self, uuid: str, signal: str = "KILL") -> None:
         """
         Simulate a process crash by sending a signal without performing any cleanup.
 
-        Unlike kill_process, this method only sends the kill signal to the remote
-        process without waiting for termination or cleaning up associated resources
-        (metadata files, internal tracking structures, etc.). This is intended for
+        Unlike kill_process, this method only sends the signal to the process
+        without waiting for termination or cleaning up associated resources
+        (internal tracking structures, etc.). This is intended for
         testing failure scenarios where the process manager should observe an
         unexpected process death.
 
@@ -451,52 +449,25 @@ class ProcessLifetimeManager(ABC):
         pass
 
     @abstractmethod
-    def read_log_file(
-        self, hostname: str, user: str, log_file: str, num_lines: int = 100
-    ) -> List[str]:
+    def read_logs(self, uuid: str, num_lines: int = 100) -> List[str]:
         """
-        Read remote log file via SSH.
+        Read the last lines of a process's log.
 
-        Creates a temporary SSH connection to read the log file and returns
-        the last N lines.
+        Must keep working after the process has died or been killed, so the
+        process manager can still serve logs for dead processes.
 
         Args:
-            hostname: Target hostname
-            user: SSH username
-            log_file: Remote log file path
-            num_lines: Number of lines to read from end of file
+            uuid: Process UUID
+            num_lines: Number of lines to read from the end of the log
 
         Returns:
-            List of log lines
+            List of log lines. On failure, a list with a single line starting
+            with "Could not retrieve logs:".
         """
         pass
 
     @abstractmethod
-    def validate_host_connection(
-        self,
-        host: str,
-        auth_method: str,
-        user: str,
-    ) -> None:
-        """
-        Validate SSH connection to the specified host.
-
-        Attempts to establish an SSH connection to the host and execute a
-        simple command to verify connectivity. Used to validate access before
-        starting processes.
-
-        Args:
-            host: Target hostname
-            auth_method: Authentication method to use (implementation-specific)
-            user: SSH username
-
-        Raises:
-            RuntimeError: If SSH connection or command execution fails
-        """
-        pass
-
-    @abstractmethod
-    def get_remote_pid(self, uuid: str) -> "RemotePidResult":
+    def get_remote_pid(self, uuid: str) -> RemotePidResult:
         """
         Return the remote PID for the process, if available.
 
@@ -506,6 +477,7 @@ class ProcessLifetimeManager(ABC):
         Returns:
             RemotePidResult with ``pid`` set on success, or ``reason`` describing
             why the PID is unavailable (e.g. ``"no metadata"`` when the metadata
-            file has not yet been written by the remote shell wrapper).
+            file has not yet been written by the remote shell wrapper, or
+            ``RemotePidResult.NOT_APPLICABLE`` for backends without a host PID).
         """
         pass
