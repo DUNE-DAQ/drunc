@@ -47,6 +47,7 @@ from drunc.controller.utils import get_detector_name
 from drunc.exceptions import DruncException, DruncSetupException
 from drunc.fsm.configuration import FSMConfHandler
 from drunc.fsm.core import FSM, FSMDestinationResult, FSMDestinationType
+from drunc.grpc_settings import CONTROLLER_POD_IP_ENV
 from drunc.utils.configuration import ConfHandler
 from drunc.utils.flask_manager import FlaskManager
 from drunc.utils.utils import (
@@ -426,9 +427,11 @@ class RESTAPIChildNode(ChildNode):
 
         # On K8s the root controller runs off hostNetwork (NodePort service), so
         # its hostname is the pod name, which the daq_application pods (on
-        # hostNetwork) cannot resolve. The K8s PM injects POD_IP for that case:
+        # hostNetwork) cannot resolve. The K8s PM sets its pod IP for that case:
         # advertise it for the reply instead.
-        response_listener_host = os.environ.get("POD_IP") or socket.gethostname()
+        response_listener_host = (
+            os.environ.get(CONTROLLER_POD_IP_ENV) or socket.gethostname()
+        )
         self.response_listener = ResponseListener.get()
 
         self.app_host, app_port = uri.split(":")

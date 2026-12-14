@@ -31,7 +31,10 @@ from kubernetes import client, config, watch
 from kubernetes.client.rest import ApiException
 from kubernetes.config.config_exception import ConfigException
 
-from drunc.grpc_settings import CONTROLLER_ADVERTISE_ADDRESS_ENV
+from drunc.grpc_settings import (
+    CONTROLLER_ADVERTISE_ADDRESS_ENV,
+    CONTROLLER_POD_IP_ENV,
+)
 from drunc.k8s_exceptions import (
     DruncK8sException,
     DruncK8sNamespaceException,
@@ -1181,14 +1184,15 @@ class K8sProcessManager(ProcessManager):
         Builds the list of environment variables for the container.
 
         Sets USER and HOME based on the boot request or host configuration,
-        defaults DOTDRUNC if not provided, and adds POD_IP via the Kubernetes
-        Downward API for root-controller pods.
+        defaults DOTDRUNC if not provided, and adds the pod IP
+        (CONTROLLER_POD_IP_ENV) via the Kubernetes Downward API for
+        root-controller pods.
 
         Args:
             boot_request: The BootRequest containing the process description with
                 environment variables and user metadata.
             tree_labels: Dictionary of labels assigned to the pod (used to determine
-                if POD_IP should be injected).
+                if the pod IP should be injected).
 
         Returns:
             A list of V1EnvVar objects representing the container environment variables.
@@ -1246,17 +1250,17 @@ class K8sProcessManager(ProcessManager):
         # Build environment variable list
         container_env = [client.V1EnvVar(name=k, value=v) for k, v in env_vars.items()]
 
-        # Add POD_IP environment variable via Downward API for root-controller
+        # Add the pod IP via the Downward API for the root-controller
         if self._is_root_controller(tree_labels):
             pod_ip_env = client.V1EnvVar(
-                name="POD_IP",
+                name=CONTROLLER_POD_IP_ENV,
                 value_from=client.V1EnvVarSource(
                     field_ref=client.V1ObjectFieldSelector(field_path="status.podIP")
                 ),
             )
             container_env.append(pod_ip_env)
             self.log.debug(
-                "Added POD_IP environment variable via Downward API for root-controller"
+                f"Added {CONTROLLER_POD_IP_ENV} via Downward API for root-controller"
             )
 
             # The pod IP changes on every restart: advertise the NodePort
@@ -1299,7 +1303,7 @@ class K8sProcessManager(ProcessManager):
         application command, expose the connectivity service port for LCS pods,
         add preStop hooks to send SIGQUIT to daq_applications, redirect log
         output to file via tee, add signal traps for the local connectivity
-        service (gunicorn), replace hostnames with $POD_IP for root controllers,
+        service (gunicorn), replace hostnames with the pod IP for root controllers,
         and assemble the final V1Container with environment, security context,
         and volume mounts.
 
@@ -1331,15 +1335,18 @@ class K8sProcessManager(ProcessManager):
                 prefix = "exec "
 
             if self._is_root_controller(tree_labels):
-                # Replace hostname with $POD_IP environment variable in protocol://hostname:port addresses
-                # POD_IP will be injected via Kubernetes Downward API
+                # Replace hostname with the pod IP environment variable in
+                # protocol://hostname:port addresses; it is injected via the
+                # Kubernetes Downward API
                 # The other pods need to use the pod IP to connect to the root-controller
                 # This is because the root-controller uses NodePort and can not use host network
                 # The other pods use Headless and can use host network
                 modified_args = []
                 for arg in e_and_a.args:
                     modified_arg = re.sub(
-                        r"(grpc://)([^:]+)(:\d+)", r"\g<1>${POD_IP}\g<3>", arg
+                        r"(grpc://)([^:]+)(:\d+)",
+                        rf"\g<1>${{{CONTROLLER_POD_IP_ENV}}}\g<3>",
+                        arg,
                     )
                     modified_args.append(modified_arg)
                 command_parts.append(prefix + " ".join([e_and_a.exec] + modified_args))
