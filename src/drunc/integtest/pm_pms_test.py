@@ -54,7 +54,7 @@ dunerc_commands = f"""
     echo --server  pre_boot
     ps
     boot <config_data_file> local-1x1-config {daq_session_name}
-    wait 15
+    wait 20
     echo post_boot
     echo --server  post_boot
     ps
