@@ -3,7 +3,7 @@ Backend-independent exit status of a managed process.
 
 Each process lifetime manager backend subclasses ExitStatus with its own
 source enum (how the exit was observed or caused) and its own interpretation
-of the raw exit code. See ssh_exit_status.py for the SSH backends.
+of the raw exit code.
 """
 
 from abc import ABC, abstractmethod
