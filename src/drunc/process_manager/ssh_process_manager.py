@@ -23,9 +23,6 @@ from drunc.process_manager.configuration import (
     ProcessManagerTypes,
 )
 from drunc.process_manager.process_manager import ProcessManager
-from drunc.process_manager.ssh_process_manager_settings import (
-    SSHProcessManagerSettings,
-)
 from drunc.processes.exit_status import ExitStatus
 from drunc.processes.process_lifetime_manager import ProcessLifetimeManager
 from drunc.utils.utils import get_logger
@@ -45,24 +42,16 @@ class SSHProcessManager(ProcessManager):
         self.session = getpass.getuser()  # unfortunate
         self.log = get_logger("process_manager.ssh_process_manager")
 
-        self.disable_localhost_host_key_check = False
-        self.disable_host_key_check = False
-
-        settings = getattr(configuration, "settings", None)
-        if isinstance(settings, SSHProcessManagerSettings):
-            self.disable_localhost_host_key_check = (
-                settings.disable_localhost_host_key_check
-            )
-            self.disable_host_key_check = settings.disable_host_key_check
-
         # self.children_logs_depth = 1000
         # self.children_logs = {}
 
-        self.lifetime_manager: ProcessLifetimeManager = LifetimeManagerClass(
-            disable_host_key_check=self.disable_host_key_check,
-            disable_localhost_host_key_check=self.disable_localhost_host_key_check,
-            logger=self.log,
-            on_process_exit=self._on_ssh_process_exit,
+        # Backend-specific settings are read by the lifetime manager itself.
+        self.lifetime_manager: ProcessLifetimeManager = (
+            LifetimeManagerClass.from_configuration(
+                configuration,
+                logger=self.log,
+                on_process_exit=self._on_ssh_process_exit,
+            )
         )
 
         super().__init__(
@@ -299,20 +288,14 @@ class SSHProcessManager(ProcessManager):
         # Ensure exactly one process matches the query
         uid = self._ensure_one_process(matching_uuids)
 
-        # Extract log file location and connection details from boot request
-        logfile = self.boot_request[uid].process_description.process_logs_path
-        user = self.boot_request[uid].process_description.metadata.user
-        host = self.boot_request[uid].process_description.metadata.hostname
         process_name = self.boot_request[uid].process_description.metadata.name
 
         # Determine number of lines to retrieve (default: 100)
         nlines = log_request.how_far if log_request.how_far else 100
 
         try:
-            # Read log file from remote host via SSH
-            lines = self.lifetime_manager.read_log_file(
-                hostname=host, user=user, log_file=logfile, num_lines=nlines
-            )
+            # Read the process's logs through its lifetime manager
+            lines = self.lifetime_manager.read_logs(uid, num_lines=nlines)
 
             return LogLines(
                 name=process_name,
