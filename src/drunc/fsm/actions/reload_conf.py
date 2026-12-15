@@ -86,8 +86,6 @@ class ReloadConf(FSMAction):
         # check if the file exists
         if check_existence :
             file_path = self.get_full_db_path(new_file)
-            if not file_path.exists():
-                raise DruncSetupException(f"Configuration file {new_file} not found")
 
         # tries to open the file to see if the configuration is valid
         db = conffwk.Configuration('oksconflibs:' + file_path)
