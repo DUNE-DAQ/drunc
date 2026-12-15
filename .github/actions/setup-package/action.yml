@@ -66,6 +66,7 @@ runs:
         selected_repository="$REPOSITORY"
         selected_revision="$REVISION"
         clone_url="https://github.com/$selected_repository.git"
+        
         if [[ "$WORKFLOW_CHECKOUT" == "true" ]]; then
           selected_repository="$GITHUB_REPOSITORY"
           selected_revision="$GITHUB_SHA"
@@ -84,6 +85,8 @@ runs:
         workarea_path="$(realpath -e "$WORKAREA")"
         checkout_root="$workarea_path/.dependency-checkouts"
         checkout_path="$checkout_root/$repository_name-$$"
+        
+        # clone the repository
         mkdir -p "$checkout_root"
         git clone --quiet --no-checkout "$clone_url" "$checkout_path"
         git -C "$checkout_path" checkout --detach "$selected_revision"
@@ -94,6 +97,7 @@ runs:
           exit 1
         fi
 
+        # check if its a python package or not, determines install location
         if [[ -f "$checkout_path/pyproject.toml" || -f "$checkout_path/setup.py" ]]; then
           package_kind="python"
           destination="pythoncode/$repository_name"
@@ -103,9 +107,9 @@ runs:
           destination="sourcecode/$repository_name"
           python_install="false"
         fi
-
         package_path="$workarea_path/$destination"
         package_parent="$(dirname "$package_path")"
+        
         mkdir -p "$package_parent"
         package_parent="$(realpath -e "$package_parent")"
         case "$package_parent/" in
@@ -133,6 +137,8 @@ runs:
 
         mv "$checkout_path" "$package_path"
         rm -rf "$checkout_root"
+        
+        # Install package and python if necessary
         source "$WORKAREA/env.sh"
         if [[ "$python_install" == "true" ]]; then
           python -m pip install -e "${package_path}[dev]"
