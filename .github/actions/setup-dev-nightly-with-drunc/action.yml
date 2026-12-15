@@ -1,33 +1,57 @@
 name: Setup dev nightly
 description: Create and initialize a dev nightly DBT area and install drunc
 
+inputs:
+  dependency_manifest:
+    description: Path to the dependency manifest resolved by the workflow
+    required: true
+
 runs:
   using: composite
   steps:
     - name: Set up dev nightly
+      id: nightly
+      uses: ./.github/actions/setup-dev-nightly
+
+    - name: Copy resolved dependency manifest
       shell: bash
+      env:
+        WORKAREA: ${{ steps.nightly.outputs.workarea }}
+        DEPENDENCY_MANIFEST: ${{ inputs.dependency_manifest }}
       run: |
-        mkdir nightly
-        cd nightly
+        set -eo pipefail
+        if [[ ! -f "$DEPENDENCY_MANIFEST" ]]; then
+          echo "Dependency manifest does not exist: $DEPENDENCY_MANIFEST" >&2
+          exit 1
+        fi
+        cp -- "$DEPENDENCY_MANIFEST" "$WORKAREA/dependency-manifest.json"
 
-        source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-        setup_dbt latest
-        dbt-create -n last_fddaq
+    - name: Set up external dependency overrides
+      shell: bash
+      env:
+        WORKAREA: ${{ steps.nightly.outputs.workarea }}
+      run: |
+        set -eo pipefail
+        source "$WORKAREA/env.sh"
+        python "$GITHUB_WORKSPACE/.github/scripts/setup_external_dependencies.py" \
+          --workarea "$WORKAREA" \
+          --manifest "$WORKAREA/dependency-manifest.json"
 
-        cd NFD_DEV*
-        source env.sh
+    - name: Set up drunc
+      uses: ./.github/actions/setup-package
+      with:
+        workarea: ${{ steps.nightly.outputs.workarea }}
+        repository: DUNE-DAQ/drunc
+        revision: ${{ github.sha }}
+        workflow_checkout: "true"
 
-
-        cd sourcecode
-        git clone "https://github.com/${REPO_OWNER}/druncschema.git" -b "$HEAD_REF" || git clone https://github.com/DUNE-DAQ/druncschema.git
-        cd druncschema
-        pip install .[test]
-
-        cd ../../pythoncode
-        git clone "https://github.com/${REPO_OWNER}/drunc.git" -b "$HEAD_REF" || git clone https://github.com/DUNE-DAQ/drunc.git
-        cd drunc
-        pip install .[test]
-
-        cd ../..
+    - name: Build workarea
+      shell: bash
+      env:
+        WORKAREA: ${{ steps.nightly.outputs.workarea }}
+      run: |
+        set -eo pipefail
+        source "$WORKAREA/env.sh"
+        cd "$WORKAREA"
         dbt-build --skip-python-install
         dbt-workarea-env
