@@ -3,8 +3,8 @@ Abstract base class for process lifetime management.
 
 Defines the backend-independent interface for managing process lifecycles,
 including process startup, monitoring, termination, and output capture.
-Backend-specific behaviour (e.g. SSH host key handling) belongs in
-intermediate subclasses such as SSHProcessLifetimeManager.
+Backend-specific behaviour (e.g. SSH host key handling) belongs in the
+concrete lifetime managers.
 """
 
 import logging

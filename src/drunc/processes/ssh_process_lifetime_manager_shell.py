@@ -9,11 +9,14 @@ import os
 import signal
 import tempfile
 import threading
-from typing import Callable, Dict, List, Optional
+from dataclasses import dataclass
+from typing import Callable, Dict, List, Optional, Self
 
 import sh
 from druncschema.process_manager_pb2 import BootRequest
 
+from drunc.process_manager.configuration import ProcessManagerConfHandler
+from drunc.process_manager.ssh_process_manager_settings import ssh_host_key_options
 from drunc.process_manager.utils import on_parent_exit
 from drunc.processes.connection_utils import wait_for
 from drunc.processes.exit_status import ExitStatus
@@ -23,7 +26,6 @@ from drunc.processes.process_lifetime_manager import (
 )
 from drunc.processes.process_metadata import ProcessMetadata
 from drunc.processes.ssh_exit_status import SSHExitStatus, SSHExitStatusSource
-from drunc.processes.ssh_process_lifetime_manager import SSHProcessLifetimeManager
 from drunc.processes.ssh_shell_process import RunningSSHProcess
 from drunc.utils.utils import get_logger
 
@@ -291,7 +293,14 @@ class SSHClientWatcherThread(threading.Thread):
         )
 
 
-class SSHProcessLifetimeManagerShell(SSHProcessLifetimeManager):
+@dataclass(frozen=True)
+class _LogLocation:
+    hostname: str
+    user: str
+    log_file: str
+
+
+class SSHProcessLifetimeManagerShell(ProcessLifetimeManager):
     """
     Manages process lifecycle using sh library for SSH connections.
     Uses the sh library's SSH command wrapper to start
@@ -317,11 +326,14 @@ class SSHProcessLifetimeManagerShell(SSHProcessLifetimeManager):
             on_process_exit: Optional callback function(uuid, exit_status, exception) invoked when process exits
         """
         super().__init__(
-            disable_host_key_check=disable_host_key_check,
-            disable_localhost_host_key_check=disable_localhost_host_key_check,
             logger=logger or get_logger("ssh_process_lifetime_manager_shell"),
             on_process_exit=on_process_exit,
         )
+        self.disable_host_key_check = disable_host_key_check
+        self.disable_localhost_host_key_check = disable_localhost_host_key_check
+        # Where each process's log file is, for read_logs(). Not cleared when a
+        # process is cleaned up, so logs of dead processes can still be read.
+        self._log_locations: Dict[str, _LogLocation] = {}
 
         # Create SSH command wrapper
         self.ssh = sh.Command("/usr/bin/ssh")
@@ -338,6 +350,49 @@ class SSHProcessLifetimeManagerShell(SSHProcessLifetimeManager):
 
         # metadata for each process
         self.metadata: Dict[str, Optional[ProcessMetadata]] = {}
+
+    @classmethod
+    def from_configuration(
+        cls,
+        configuration: ProcessManagerConfHandler,
+        logger: Optional[logging.Logger] = None,
+        on_process_exit: Optional[
+            Callable[[str, Optional[ExitStatus], Optional[Exception]], None]
+        ] = None,
+    ) -> Self:
+        """Build the manager, reading the SSH host key options from the configuration."""
+        return cls(
+            **ssh_host_key_options(configuration),
+            logger=logger,
+            on_process_exit=on_process_exit,
+        )
+
+    def _record_log_location(
+        self, uuid: str, hostname: str, user: str, log_file: str
+    ) -> None:
+        """Remember where the log file of a process is, for read_logs()."""
+        self._log_locations[uuid] = _LogLocation(hostname, user, log_file)
+
+    def read_logs(self, uuid: str, num_lines: int = 100) -> List[str]:
+        """
+        Read the last lines of a process's log file over SSH.
+
+        Args:
+            uuid: Process UUID
+            num_lines: Number of lines to read from the end of the log file
+
+        Returns:
+            List of log lines
+        """
+        location = self._log_locations.get(uuid)
+        if location is None:
+            return [f"Could not retrieve logs: no log file recorded for process {uuid}"]
+        return self.read_log_file(
+            hostname=location.hostname,
+            user=location.user,
+            log_file=location.log_file,
+            num_lines=num_lines,
+        )
 
     @staticmethod
     def get_metadata_file_path(uuid: str) -> str:

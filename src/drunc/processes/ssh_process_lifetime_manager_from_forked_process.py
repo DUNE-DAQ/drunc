@@ -19,6 +19,7 @@ from typing import (
     Dict,
     List,
     Optional,
+    Self,
     Tuple,
     TypedDict,
     TypeVar,
@@ -28,12 +29,13 @@ from typing import (
 
 from druncschema.process_manager_pb2 import BootRequest
 
+from drunc.process_manager.configuration import ProcessManagerConfHandler
+from drunc.process_manager.ssh_process_manager_settings import ssh_host_key_options
 from drunc.processes.exit_status import ExitStatus
 from drunc.processes.process_lifetime_manager import (
     ProcessLifetimeManager,
     RemotePidResult,
 )
-from drunc.processes.ssh_process_lifetime_manager import SSHProcessLifetimeManager
 from drunc.processes.ssh_process_lifetime_manager_shell import (
     SSHProcessLifetimeManagerShell,
 )
@@ -222,7 +224,7 @@ class _PendingSlot(TypedDict, total=False):
     error: Optional[Tuple[str, str]]
 
 
-class SSHProcessLifetimeManagerShellOnForkedProcess(SSHProcessLifetimeManager):
+class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
     """
     A ProcessLifetimeManager that delegates process management to an
     SSHProcessLifetimeManagerShell instance running in a dedicated child process.
@@ -265,8 +267,6 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(SSHProcessLifetimeManager):
                 serialised message forwarded by the child process.
         """
         super().__init__(
-            disable_host_key_check=disable_host_key_check,
-            disable_localhost_host_key_check=disable_localhost_host_key_check,
             logger=(
                 logger
                 if logger is not None
@@ -276,6 +276,8 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(SSHProcessLifetimeManager):
             ),
             on_process_exit=on_process_exit,
         )
+        self.disable_host_key_check = disable_host_key_check
+        self.disable_localhost_host_key_check = disable_localhost_host_key_check
 
         # Queues for IPC between parent and child.
         self._request_queue: multiprocessing.Queue[Optional[Request]] = (
@@ -345,6 +347,22 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(SSHProcessLifetimeManager):
             daemon=True,
         )
         self._callback_dispatcher.start()
+
+    @classmethod
+    def from_configuration(
+        cls,
+        configuration: ProcessManagerConfHandler,
+        logger: Optional[logging.Logger] = None,
+        on_process_exit: Optional[
+            Callable[[str, Optional[ExitStatus], Optional[Exception]], None]
+        ] = None,
+    ) -> Self:
+        """Build the manager, reading the SSH host key options from the configuration."""
+        return cls(
+            **ssh_host_key_options(configuration),
+            logger=logger,
+            on_process_exit=on_process_exit,
+        )
 
     def _call(self, method_name: str, *args: object, **kwargs: object) -> object:
         """
