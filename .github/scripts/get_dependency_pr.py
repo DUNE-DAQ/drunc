@@ -14,7 +14,12 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import quote, urlsplit
 
-from lib_github_api import GitHubApi, GitHubApiError, GitHubApiTransportError, RoutingError
+from lib_github_api import (
+    GitHubApi,
+    GitHubApiError,
+    GitHubApiTransportError,
+    RoutingError,
+)
 
 START_MARKER = "<!-- dependency-prs:start:v1 -->"
 END_MARKER = "<!-- dependency-prs:end:v1 -->"
@@ -30,6 +35,8 @@ class DependencyError(Exception):
 
 @dataclass(frozen=True)
 class DependencyReference:
+    """A dependency repository selected by branch or pull request."""
+
     owner: str
     repository: str
     number: int | None = None
@@ -37,10 +44,12 @@ class DependencyReference:
 
     @property
     def full_name(self) -> str:
+        """Return the normalized owner/repository identifier."""
         return f"{self.owner}/{self.repository}"
 
 
 def repository_identity(value: object, context: str) -> str:
+    """Validate and return an owner/repository identity."""
     if not isinstance(value, str) or value.count("/") != 1:
         raise DependencyError(f"{context} must be owner/repository")
     owner, repository = value.split("/", 1)
@@ -52,6 +61,7 @@ def repository_identity(value: object, context: str) -> str:
 
 
 def parse_url(value: str) -> DependencyReference:
+    """Parse an HTTPS GitHub pull-request URL."""
     try:
         parsed = urlsplit(value)
         port = parsed.port
@@ -76,6 +86,7 @@ def parse_url(value: str) -> DependencyReference:
 
 
 def parse_reference(value: str) -> DependencyReference:
+    """Parse shorthand, branch, URL, or Markdown-link dependency syntax."""
     link = re.fullmatch(r"\[([^\[\]]+)\]\(([^\s()]+)\)", value)
     if link:
         value = link[2]
@@ -84,7 +95,9 @@ def parse_reference(value: str) -> DependencyReference:
     if value.casefold().startswith("https://"):
         return parse_url(value)
 
-    pull = re.fullmatch(rf"({REPOSITORY_PART})/({REPOSITORY_PART})#([1-9][0-9]*)", value)
+    pull = re.fullmatch(
+        rf"({REPOSITORY_PART})/({REPOSITORY_PART})#([1-9][0-9]*)", value
+    )
     if pull:
         return DependencyReference(pull[1], pull[2], number=int(pull[3]))
 
@@ -107,15 +120,20 @@ def parse_reference(value: str) -> DependencyReference:
 
 
 def parse_description(body: str | None) -> list[DependencyReference]:
+    """Extract and validate dependency references from the marked PR section."""
     lines = (body or "").splitlines()
     starts = [index for index, line in enumerate(lines) if line.strip() == START_MARKER]
     ends = [index for index, line in enumerate(lines) if line.strip() == END_MARKER]
     if not starts and not ends:
         return []
     if len(starts) != 1 or len(ends) != 1:
-        raise DependencyError("Dependency section must contain exactly one start and end marker")
+        raise DependencyError(
+            "Dependency section must contain exactly one start and end marker"
+        )
     if starts[0] >= ends[0]:
-        raise DependencyError("Dependency section start marker must precede its end marker")
+        raise DependencyError(
+            "Dependency section start marker must precede its end marker"
+        )
 
     references: list[DependencyReference] = []
     seen: set[str] = set()
@@ -125,21 +143,33 @@ def parse_description(body: str | None) -> list[DependencyReference]:
             continue
         indentation = len(raw_line) - len(raw_line.lstrip(" \t"))
         if indentation >= 2 or raw_line.startswith("\t"):
-            raise DependencyError(f"Invalid dependency line {raw_line!r}: nested bullets are not allowed")
+            raise DependencyError(
+                f"Invalid dependency line {raw_line!r}: nested bullets are not allowed"
+            )
         bullet = re.fullmatch(r"[-*+]\s+(.+)", line)
         if not bullet:
-            raise DependencyError(f"Invalid dependency line {raw_line!r}: use one reference per bullet")
+            raise DependencyError(
+                f"Invalid dependency line {raw_line!r}: use one reference per bullet"
+            )
         try:
             reference = parse_reference(bullet[1])
         except ValueError as error:
-            raise DependencyError(f"Invalid dependency line {raw_line!r}: {error}") from error
+            raise DependencyError(
+                f"Invalid dependency line {raw_line!r}: {error}"
+            ) from error
         key = reference.full_name.casefold()
         if key == MAIN_REPOSITORY.casefold():
-            raise DependencyError(f"Invalid dependency line {raw_line!r}: {MAIN_REPOSITORY} uses the workflow-selected revision")
+            raise DependencyError(
+                f"Invalid dependency line {raw_line!r}: {MAIN_REPOSITORY} uses the workflow-selected revision"
+            )
         if reference.owner.casefold() != "dune-daq":
-            raise DependencyError(f"Invalid dependency line {raw_line!r}: dependency targets must be in DUNE-DAQ")
+            raise DependencyError(
+                f"Invalid dependency line {raw_line!r}: dependency targets must be in DUNE-DAQ"
+            )
         if key in seen:
-            raise DependencyError(f"Invalid dependency line {raw_line!r}: only one dependency per repository is allowed")
+            raise DependencyError(
+                f"Invalid dependency line {raw_line!r}: only one dependency per repository is allowed"
+            )
         seen.add(key)
         references.append(reference)
     return references
@@ -154,11 +184,14 @@ def get_json(
     attempts: int = 3,
     sleeper: Callable[[float], None] = time.sleep,
 ) -> dict:
+    """Fetch one GitHub API object with bounded transient retries."""
     for attempt in range(attempts):
         try:
             response = api.request_repository(owner, repository, "GET", endpoint)
             if not isinstance(response, dict):
-                raise DependencyError(f"GitHub returned invalid metadata for {owner}/{repository}/{endpoint}")
+                raise DependencyError(
+                    f"GitHub returned invalid metadata for {owner}/{repository}/{endpoint}"
+                )
             return response
         except GitHubApiError as error:
             retryable = error.status in TRANSIENT_STATUSES
@@ -167,28 +200,46 @@ def get_json(
             retryable = True
             detail = str(error)
         except RoutingError as error:
-            raise DependencyError(f"Could not resolve {owner}/{repository}/{endpoint}: {error}") from error
+            raise DependencyError(
+                f"Could not resolve {owner}/{repository}/{endpoint}: {error}"
+            ) from error
         if not retryable or attempt + 1 == attempts:
-            raise DependencyError(f"Could not resolve {owner}/{repository}/{endpoint} after {attempt + 1} attempts: {detail}")
+            raise DependencyError(
+                f"Could not resolve {owner}/{repository}/{endpoint} after {attempt + 1} attempts: {detail}"
+            )
         sleeper(0.25 * (attempt + 1))
     raise DependencyError(f"Could not resolve {owner}/{repository}/{endpoint}")
 
 
 def resolve_pull(api: GitHubApi, reference: DependencyReference) -> dict:
-    pull = get_json(api, reference.owner, reference.repository, f"pulls/{reference.number}")
+    """Resolve an open pull request to its source repository, branch, and SHA."""
+    pull = get_json(
+        api, reference.owner, reference.repository, f"pulls/{reference.number}"
+    )
     if pull.get("number") != reference.number or pull.get("state") != "open":
-        raise DependencyError(f"Dependency PR {reference.full_name}#{reference.number} is not an open matching PR")
+        raise DependencyError(
+            f"Dependency PR {reference.full_name}#{reference.number} is not an open matching PR"
+        )
     base = pull.get("base", {}).get("repo", {})
     if base.get("full_name", "").casefold() != reference.full_name.casefold():
-        raise DependencyError(f"Dependency PR {reference.full_name}#{reference.number} targets a different repository")
+        raise DependencyError(
+            f"Dependency PR {reference.full_name}#{reference.number} targets a different repository"
+        )
     head = pull.get("head")
     head_repo = head.get("repo") if isinstance(head, dict) else None
     source = head_repo.get("full_name") if isinstance(head_repo, dict) else None
     branch = head.get("ref") if isinstance(head, dict) else None
     sha = head.get("sha") if isinstance(head, dict) else None
     source = repository_identity(source, "Head repository")
-    if not isinstance(branch, str) or not branch or not isinstance(sha, str) or not SHA_PATTERN.fullmatch(sha):
-        raise DependencyError(f"Dependency PR {reference.full_name}#{reference.number} has incomplete head metadata")
+    if (
+        not isinstance(branch, str)
+        or not branch
+        or not isinstance(sha, str)
+        or not SHA_PATTERN.fullmatch(sha)
+    ):
+        raise DependencyError(
+            f"Dependency PR {reference.full_name}#{reference.number} has incomplete head metadata"
+        )
     return {
         "selection": "pull_request",
         "pull_number": reference.number,
@@ -200,13 +251,21 @@ def resolve_pull(api: GitHubApi, reference: DependencyReference) -> dict:
 
 
 def resolve_branch(api: GitHubApi, reference: DependencyReference) -> dict:
+    """Resolve a repository branch to its current commit SHA."""
     if reference.branch is None:
         raise DependencyError("Branch reference is missing its branch name")
-    branch = get_json(api, reference.owner, reference.repository, f"branches/{quote(reference.branch, safe='')}")
+    branch = get_json(
+        api,
+        reference.owner,
+        reference.repository,
+        f"branches/{quote(reference.branch, safe='')}",
+    )
     commit = branch.get("commit", {})
     sha = commit.get("sha") if isinstance(commit, dict) else None
     if not isinstance(sha, str) or not SHA_PATTERN.fullmatch(sha):
-        raise DependencyError(f"Branch {reference.full_name}@{reference.branch} returned an invalid SHA")
+        raise DependencyError(
+            f"Branch {reference.full_name}@{reference.branch} returned an invalid SHA"
+        )
     return {
         "selection": "branch",
         "source_repository": reference.full_name,
@@ -217,7 +276,12 @@ def resolve_branch(api: GitHubApi, reference: DependencyReference) -> dict:
 
 
 def resolve_reference(api: GitHubApi, reference: DependencyReference) -> dict:
-    return resolve_pull(api, reference) if reference.number is not None else resolve_branch(api, reference)
+    """Resolve a branch or pull-request reference using its declared form."""
+    return (
+        resolve_pull(api, reference)
+        if reference.number is not None
+        else resolve_branch(api, reference)
+    )
 
 
 def get_manifest(
@@ -231,13 +295,16 @@ def get_manifest(
     run_attempt: str = "",
     sleeper: Callable[[float], None] = time.sleep,
 ) -> dict:
+    """Build the immutable manifest for the current workflow attempt."""
     if not SHA_PATTERN.fullmatch(main_sha):
         raise DependencyError("Workflow-selected main revision must be a SHA")
     references: list[DependencyReference] = []
     section = "not_applicable"
     if main_pull_number is not None:
         if api is None:
-            raise DependencyError("GitHub API client is required for pull request resolution")
+            raise DependencyError(
+                "GitHub API client is required for pull request resolution"
+            )
         main_pull = get_json(
             api,
             "DUNE-DAQ",
@@ -251,14 +318,22 @@ def get_manifest(
         body = body or ""
         references = parse_description(body)
         markers = {line.strip() for line in body.splitlines()}
-        section = "declared" if references else "empty" if markers & {START_MARKER, END_MARKER} else "markers_absent"
+        section = (
+            "declared"
+            if references
+            else "empty"
+            if markers & {START_MARKER, END_MARKER}
+            else "markers_absent"
+        )
     if references and api is None:
         raise DependencyError("GitHub API client is required for dependency resolution")
     dependencies = [
         {"target_repository": reference.full_name, **resolve_reference(api, reference)}
         for reference in references
     ]
-    resolved_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    resolved_at = (
+        datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    )
     manifest = {
         "schema_version": 1,
         "resolved_at": resolved_at,
@@ -267,7 +342,11 @@ def get_manifest(
         "main": {
             "repository": MAIN_REPOSITORY,
             "selection": "workflow_selected",
-            "revision_kind": "pull_request_merge" if event_name == "pull_request" else "push" if event_name == "push" else "workflow_selected",
+            "revision_kind": "pull_request_merge"
+            if event_name == "pull_request"
+            else "push"
+            if event_name == "push"
+            else "workflow_selected",
             "sha": main_sha.lower(),
         },
         "nightly": {"identifier": nightly_identifier or None},
@@ -275,11 +354,15 @@ def get_manifest(
         "dependencies": dependencies,
     }
     if main_pull_number is not None:
-        manifest["main_pull_request"] = {"repository": MAIN_REPOSITORY, "number": main_pull_number}
+        manifest["main_pull_request"] = {
+            "repository": MAIN_REPOSITORY,
+            "number": main_pull_number,
+        }
     return manifest
 
 
 def pull_number_from_environment() -> int | None:
+    """Read the current pull-request number from Actions event metadata."""
     value = os.environ.get("PR_NUMBER")
     if value:
         number = int(value)
@@ -292,10 +375,15 @@ def pull_number_from_environment() -> int | None:
     event = json.loads(Path(event_path).read_text(encoding="utf-8"))
     pull = event.get("pull_request") if isinstance(event, dict) else None
     number = pull.get("number") if isinstance(pull, dict) else None
-    return number if isinstance(number, int) and not isinstance(number, bool) and number > 0 else None
+    return (
+        number
+        if isinstance(number, int) and not isinstance(number, bool) and number > 0
+        else None
+    )
 
 
 def main() -> int:
+    """Resolve the current selection and write its JSON manifest."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     arguments = parser.parse_args()
@@ -311,8 +399,16 @@ def main() -> int:
             run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT", ""),
         )
         arguments.output.parent.mkdir(parents=True, exist_ok=True)
-        arguments.output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    except (OSError, ValueError, json.JSONDecodeError, RoutingError, DependencyError) as error:
+        arguments.output.write_text(
+            json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+        )
+    except (
+        OSError,
+        ValueError,
+        json.JSONDecodeError,
+        RoutingError,
+        DependencyError,
+    ) as error:
         print(f"Dependency resolution failed: {error}", file=sys.stderr)
         return 1
     return 0

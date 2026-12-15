@@ -40,7 +40,7 @@ class GitHubApiError(RoutingError):
 
 
 class GitHubApiTransportError(RoutingError):
-    """A transient network failure while contacting the GitHub API."""
+    """A transient network failure that callers may retry safely."""
 
 
 class GitHubApi:
@@ -90,7 +90,12 @@ class GitHubApi:
         path: str,
         body: dict | None = None,
     ) -> dict | list:
-        """Send one request to a repository on the fixed GitHub API host."""
+        """Send one request to an explicitly named repository on GitHub's API host.
+
+        Repository identities and endpoint paths are validated before they are
+        interpolated into the fixed API URL, so caller-provided dependency
+        metadata cannot select another host or escape the repository path.
+        """
         if (
             not owner
             or not repository
