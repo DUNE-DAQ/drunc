@@ -19,7 +19,8 @@ from druncschema.process_manager_pb2 import (
 )
 
 from drunc.processes.connection_utils import wait_for
-from drunc.processes.exit_status import ExitStatus, ExitStatusSource
+from drunc.processes.exit_status import ExitStatus
+from drunc.processes.ssh_exit_status import SSHExitStatusSource
 
 
 def create_boot_request(process_name, tree_id, log_file, test_file_path):
@@ -68,7 +69,7 @@ def create_boot_request(process_name, tree_id, log_file, test_file_path):
 class ExitMessageScenario:
     name: str
     kill_mode: str
-    expected_source: ExitStatusSource
+    expected_source: SSHExitStatusSource
     expected_message_fragment: str
     expected_reported_exit_code: Optional[int] = None
 
@@ -93,42 +94,42 @@ def boot_processes_and_verify_exit_state_messages(
         ExitMessageScenario(
             name="case_client_sigquit",
             kill_mode="client_sigquit",
-            expected_source=ExitStatusSource.CLIENT_MONITORING,
+            expected_source=SSHExitStatusSource.CLIENT_MONITORING,
             expected_message_fragment="was terminated unexpectedly with SIGQUIT on the SSH client (SIGHUP on the server)",
             expected_reported_exit_code=None,
         ),
         ExitMessageScenario(
             name="case_client_sigkill",
             kill_mode="client_sigkill",
-            expected_source=ExitStatusSource.CLIENT_MONITORING,
+            expected_source=SSHExitStatusSource.CLIENT_MONITORING,
             expected_message_fragment="was terminated unexpectedly by a SIGKILL to the SSH client (SIGHUP on the server)",
             expected_reported_exit_code=None,
         ),
         ExitMessageScenario(
             name="case_remote_sigquit",
             kill_mode="remote_sigquit",
-            expected_source=ExitStatusSource.REMOTE_MONITORING,
+            expected_source=SSHExitStatusSource.REMOTE_MONITORING,
             expected_message_fragment="was terminated unexpectedly through the remote pid",
             expected_reported_exit_code=0,
         ),
         ExitMessageScenario(
             name="case_remote_sigkill",
             kill_mode="remote_sigkill",
-            expected_source=ExitStatusSource.REMOTE_MONITORING,
+            expected_source=SSHExitStatusSource.REMOTE_MONITORING,
             expected_message_fragment="was terminated unexpectedly through the remote pid by a SIGKILL (error code 128 + 9)",
             expected_reported_exit_code=None,
         ),
         ExitMessageScenario(
             name="case_manual_remote_pid",
             kill_mode="manual_remote_pid",
-            expected_source=ExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID,
+            expected_source=SSHExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID,
             expected_message_fragment="was terminated by the process manager through the remote pid",
             expected_reported_exit_code=0,
         ),
         ExitMessageScenario(
             name="case_manual_ssh_client",
             kill_mode="manual_ssh_client",
-            expected_source=ExitStatusSource.MANUAL_KILL_THROUGH_SSH_CLIENT,
+            expected_source=SSHExitStatusSource.MANUAL_KILL_THROUGH_SSH_CLIENT,
             expected_message_fragment="was terminated with a SIGKILL by the process manager through the SSH client",
             expected_reported_exit_code=None,
         ),
