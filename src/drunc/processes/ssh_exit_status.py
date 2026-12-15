@@ -3,7 +3,7 @@ Exit status interpretation for the SSH process lifetime managers.
 """
 
 from enum import Enum
-from typing import Optional
+from typing import Optional, assert_never
 
 from drunc.processes.exit_status import ExitStatus
 
@@ -30,73 +30,71 @@ class SSHExitStatus(ExitStatus):
         return self._source
 
     def _interpret_exit_code(self) -> tuple[Optional[int], str]:
-        if self._source is SSHExitStatusSource.CLIENT_MONITORING:
-            return self._interpret_client_monitoring()
-
-        if self._source is SSHExitStatusSource.REMOTE_MONITORING:
-            return self._interpret_remote_monitoring()
-
-        if self._source is SSHExitStatusSource.MANUAL_KILL_THROUGH_SSH_CLIENT:
-            return self._interpret_manual_kill_through_ssh_client()
-
-        if self._source is SSHExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID:
-            return self._interpret_manual_kill_through_remote_pid()
-
-        return None, "Unrecognised exit status"
+        match self._source:
+            case SSHExitStatusSource.CLIENT_MONITORING:
+                return self._interpret_client_monitoring()
+            case SSHExitStatusSource.REMOTE_MONITORING:
+                return self._interpret_remote_monitoring()
+            case SSHExitStatusSource.MANUAL_KILL_THROUGH_SSH_CLIENT:
+                return self._interpret_manual_kill_through_ssh_client()
+            case SSHExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID:
+                return self._interpret_manual_kill_through_remote_pid()
+            case _:
+                assert_never(self._source)
 
     def _interpret_client_monitoring(self) -> tuple[Optional[int], str]:
-        if self._raw_exit_code == 255:
-            return (
-                None,
-                "was terminated unexpectedly with SIGQUIT on the SSH client (SIGHUP on the server)",
-            )
-
-        if self._raw_exit_code == -9:
-            return (
-                None,
-                "was terminated unexpectedly by a SIGKILL to the SSH client (SIGHUP on the server)",
-            )
-
-        return (
-            self._raw_exit_code,
-            f"was terminated unexpectedly with unusual SSH client exit code of {self._raw_exit_code}",
-        )
+        match self._raw_exit_code:
+            case 255:
+                return (
+                    None,
+                    "was terminated unexpectedly with SIGQUIT on the SSH client (SIGHUP on the server)",
+                )
+            case -9:
+                return (
+                    None,
+                    "was terminated unexpectedly by a SIGKILL to the SSH client (SIGHUP on the server)",
+                )
+            case _:
+                return (
+                    self._raw_exit_code,
+                    f"was terminated unexpectedly with unusual SSH client exit code of {self._raw_exit_code}",
+                )
 
     def _interpret_remote_monitoring(self) -> tuple[Optional[int], str]:
-        if self._raw_exit_code == -9:
-            return (
-                None,
-                "was terminated unexpectedly through the remote pid by a SIGKILL (error code -9)",
-            )
-
-        if self._raw_exit_code == 137:
-            return (
-                None,
-                "was terminated unexpectedly through the remote pid by a SIGKILL (error code 128 + 9)",
-            )
-
-        return (
-            self._raw_exit_code,
-            "was terminated unexpectedly through the remote pid",
-        )
+        match self._raw_exit_code:
+            case -9:
+                return (
+                    None,
+                    "was terminated unexpectedly through the remote pid by a SIGKILL (error code -9)",
+                )
+            case 137:
+                return (
+                    None,
+                    "was terminated unexpectedly through the remote pid by a SIGKILL (error code 128 + 9)",
+                )
+            case _:
+                return (
+                    self._raw_exit_code,
+                    "was terminated unexpectedly through the remote pid",
+                )
 
     def _interpret_manual_kill_through_ssh_client(self) -> tuple[Optional[int], str]:
-        if self._raw_exit_code == 255 or self._raw_exit_code == 0:
-            return (
-                None,
-                "was terminated by the process manager through the SSH client",
-            )
-
-        if self._raw_exit_code == -9:
-            return (
-                None,
-                "was terminated with a SIGKILL by the process manager through the SSH client",
-            )
-
-        return (
-            self._raw_exit_code,
-            f"was terminated by the process manager through the SSH client with an unusual exit code of: {self._raw_exit_code}",
-        )
+        match self._raw_exit_code:
+            case 255 | 0:
+                return (
+                    None,
+                    "was terminated by the process manager through the SSH client",
+                )
+            case -9:
+                return (
+                    None,
+                    "was terminated with a SIGKILL by the process manager through the SSH client",
+                )
+            case _:
+                return (
+                    self._raw_exit_code,
+                    f"was terminated by the process manager through the SSH client with an unusual exit code of: {self._raw_exit_code}",
+                )
 
     def _interpret_manual_kill_through_remote_pid(self) -> tuple[Optional[int], str]:
         return (
