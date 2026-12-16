@@ -8,11 +8,11 @@
  viewBox="0.00 0.00 999.00 209.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(36 173)">
 <title>packages</title>
-<polygon fill="white" stroke="none" points="-36,36 -36,-173 963.12,-173 963.12,36 -36,36"/>
+<polygon fill="white" stroke="none" points="-36,36 -36,-173 962.62,-173 962.62,36 -36,36"/>
 <!-- drunc.utils -->
 <g id="node1" class="node">
 <title>drunc.utils</title>
-<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/utils/__init__.py" xlink:title="drunc.utils" target="_blank">
+<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/__init__.py" xlink:title="drunc.utils" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="67,-36 0,-36 0,0 67,0 67,-36"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils</text>
 </a>
@@ -21,22 +21,22 @@
 <!-- drunc.utils.utils -->
 <g id="node8" class="node">
 <title>drunc.utils.utils</title>
-<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/utils/utils.py" xlink:title="drunc.utils.utils" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="307,-137 216,-137 216,-101 307,-101 307,-137"/>
-<text xml:space="preserve" text-anchor="start" x="224" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.utils</text>
+<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/utils.py" xlink:title="drunc.utils.utils" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="391,-137 300,-137 300,-101 391,-101 391,-137"/>
+<text xml:space="preserve" text-anchor="start" x="308" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.utils</text>
 </a>
 </g>
 </g>
 <!-- drunc.utils&#45;&gt;drunc.utils.utils -->
 <g id="edge1" class="edge">
 <title>drunc.utils&#45;&gt;drunc.utils.utils</title>
-<path fill="none" stroke="#555555" d="M67.14,-33.61C105.13,-50.1 167.36,-77.12 211.14,-96.13"/>
-<polygon fill="none" stroke="#555555" points="209.62,-99.29 220.19,-100.06 212.41,-92.87 209.62,-99.29"/>
+<path fill="none" stroke="#555555" d="M67.48,-29.78C120.71,-46.67 224.32,-79.55 288.92,-100.05"/>
+<polygon fill="none" stroke="#555555" points="287.69,-103.33 298.28,-103.02 289.81,-96.66 287.69,-103.33"/>
 </g>
 <!-- drunc.utils.configuration -->
 <g id="node2" class="node">
 <title>drunc.utils.configuration</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/utils/configuration.py" xlink:title="drunc.utils.configuration" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/configuration.py" xlink:title="drunc.utils.configuration" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="243.38,-36 109.62,-36 109.62,0 243.38,0 243.38,-36"/>
 <text xml:space="preserve" text-anchor="start" x="117.62" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.configuration</text>
 </a>
@@ -45,71 +45,77 @@
 <!-- drunc.utils.configuration&#45;&gt;drunc.utils.utils -->
 <g id="edge2" class="edge">
 <title>drunc.utils.configuration&#45;&gt;drunc.utils.utils</title>
-<path fill="none" stroke="#555555" d="M191.31,-36.24C204.51,-51.62 224.03,-74.36 239.14,-91.96"/>
-<polygon fill="none" stroke="#555555" points="236.42,-94.17 245.59,-99.47 241.73,-89.61 236.42,-94.17"/>
+<path fill="none" stroke="#555555" d="M206.32,-36.47C233.99,-52.68 275.37,-76.92 305.82,-94.75"/>
+<polygon fill="none" stroke="#555555" points="303.99,-97.74 314.38,-99.77 307.52,-91.7 303.99,-97.74"/>
 </g>
 <!-- drunc.utils.flask_manager -->
 <g id="node3" class="node">
 <title>drunc.utils.flask_manager</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/utils/flask_manager.py" xlink:title="drunc.utils.flask_manager" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="591.5,-36 449.5,-36 449.5,0 591.5,0 591.5,-36"/>
-<text xml:space="preserve" text-anchor="start" x="457.5" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.flask_manager</text>
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/flask_manager.py" xlink:title="drunc.utils.flask_manager" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="751.5,-36 609.5,-36 609.5,0 751.5,0 751.5,-36"/>
+<text xml:space="preserve" text-anchor="start" x="617.5" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.flask_manager</text>
 </a>
 </g>
 </g>
 <!-- drunc.utils.flask_typing -->
 <g id="node4" class="node">
 <title>drunc.utils.flask_typing</title>
-<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/utils/__init__.py" xlink:title="drunc.utils.flask_typing" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="585.12,-137 455.88,-137 455.88,-101 585.12,-101 585.12,-137"/>
-<text xml:space="preserve" text-anchor="start" x="463.88" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.flask_typing</text>
+<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/__init__.py" xlink:title="drunc.utils.flask_typing" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="745.12,-137 615.88,-137 615.88,-101 745.12,-101 745.12,-137"/>
+<text xml:space="preserve" text-anchor="start" x="623.88" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.flask_typing</text>
 </a>
 </g>
 </g>
 <!-- drunc.utils.flask_manager&#45;&gt;drunc.utils.flask_typing -->
-<g id="edge5" class="edge">
+<g id="edge6" class="edge">
 <title>drunc.utils.flask_manager&#45;&gt;drunc.utils.flask_typing</title>
-<path fill="none" stroke="#555555" d="M520.5,-36.24C520.5,-50.92 520.5,-72.29 520.5,-89.5"/>
-<polygon fill="none" stroke="#555555" points="517,-89.11 520.5,-99.11 524,-89.11 517,-89.11"/>
+<path fill="none" stroke="#555555" d="M680.5,-36.24C680.5,-50.92 680.5,-72.29 680.5,-89.5"/>
+<polygon fill="none" stroke="#555555" points="677,-89.11 680.5,-99.11 684,-89.11 677,-89.11"/>
 </g>
 <!-- drunc.utils.flask_manager&#45;&gt;drunc.utils.utils -->
 <g id="edge3" class="edge">
 <title>drunc.utils.flask_manager&#45;&gt;drunc.utils.utils</title>
-<path fill="none" stroke="#555555" d="M474.79,-36.47C431.01,-53.21 364.82,-78.51 317.8,-96.48"/>
-<polygon fill="none" stroke="#555555" points="316.69,-93.16 308.6,-100 319.19,-99.7 316.69,-93.16"/>
+<path fill="none" stroke="#555555" d="M621.38,-36.47C559.58,-54.74 463.28,-83.19 402.34,-101.2"/>
+<polygon fill="none" stroke="#555555" points="401.44,-97.82 392.84,-104.01 403.42,-104.53 401.44,-97.82"/>
 </g>
 <!-- drunc.utils.grpc_classes -->
 <g id="node5" class="node">
 <title>drunc.utils.grpc_classes</title>
-<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/utils/grpc_classes.py" xlink:title="drunc.utils.grpc_classes" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="766.62,-36 634.38,-36 634.38,0 766.62,0 766.62,-36"/>
-<text xml:space="preserve" text-anchor="start" x="642.38" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.grpc_classes</text>
+<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_classes.py" xlink:title="drunc.utils.grpc_classes" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="926.62,-36 794.38,-36 794.38,0 926.62,0 926.62,-36"/>
+<text xml:space="preserve" text-anchor="start" x="802.38" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.grpc_classes</text>
 </a>
 </g>
 </g>
 <!-- drunc.utils.grpc_utils -->
 <g id="node6" class="node">
 <title>drunc.utils.grpc_utils</title>
-<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/utils/grpc_utils.py" xlink:title="drunc.utils.grpc_utils" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="927.12,-36 809.88,-36 809.88,0 927.12,0 927.12,-36"/>
-<text xml:space="preserve" text-anchor="start" x="817.88" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.grpc_utils</text>
+<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_utils.py" xlink:title="drunc.utils.grpc_utils" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="404.12,-36 286.88,-36 286.88,0 404.12,0 404.12,-36"/>
+<text xml:space="preserve" text-anchor="start" x="294.88" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.grpc_utils</text>
 </a>
 </g>
+</g>
+<!-- drunc.utils.grpc_utils&#45;&gt;drunc.utils.utils -->
+<g id="edge4" class="edge">
+<title>drunc.utils.grpc_utils&#45;&gt;drunc.utils.utils</title>
+<path fill="none" stroke="#555555" d="M345.5,-36.24C345.5,-50.92 345.5,-72.29 345.5,-89.5"/>
+<polygon fill="none" stroke="#555555" points="342,-89.11 345.5,-99.11 349,-89.11 342,-89.11"/>
 </g>
 <!-- drunc.utils.shell_utils -->
 <g id="node7" class="node">
 <title>drunc.utils.shell_utils</title>
-<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/utils/shell_utils.py" xlink:title="drunc.utils.shell_utils" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="406.25,-36 286.75,-36 286.75,0 406.25,0 406.25,-36"/>
-<text xml:space="preserve" text-anchor="start" x="294.75" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.shell_utils</text>
+<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/shell_utils.py" xlink:title="drunc.utils.shell_utils" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="566.25,-36 446.75,-36 446.75,0 566.25,0 566.25,-36"/>
+<text xml:space="preserve" text-anchor="start" x="454.75" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.utils.shell_utils</text>
 </a>
 </g>
 </g>
 <!-- drunc.utils.shell_utils&#45;&gt;drunc.utils.utils -->
-<g id="edge4" class="edge">
+<g id="edge5" class="edge">
 <title>drunc.utils.shell_utils&#45;&gt;drunc.utils.utils</title>
-<path fill="none" stroke="#555555" d="M331.69,-36.24C318.49,-51.62 298.97,-74.36 283.86,-91.96"/>
-<polygon fill="none" stroke="#555555" points="281.27,-89.61 277.41,-99.47 286.58,-94.17 281.27,-89.61"/>
+<path fill="none" stroke="#555555" d="M478.09,-36.47C451.84,-52.61 412.65,-76.71 383.68,-94.52"/>
+<polygon fill="none" stroke="#555555" points="381.87,-91.52 375.19,-99.74 385.54,-97.49 381.87,-91.52"/>
 </g>
 </g>
 </svg>

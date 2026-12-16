@@ -12,7 +12,7 @@
 <!-- drunc.run_control -->
 <g id="node1" class="node">
 <title>drunc.run_control</title>
-<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/run_control/__init__.py" xlink:title="drunc.run_control" target="_blank">
+<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/run_control/__init__.py" xlink:title="drunc.run_control" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="100.75,-36 0,-36 0,0 100.75,0 100.75,-36"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control</text>
 </a>
@@ -21,7 +21,7 @@
 <!-- drunc.run_control.interface -->
 <g id="node2" class="node">
 <title>drunc.run_control.interface</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/run_control/interface/__init__.py" xlink:title="drunc.run_control.interface" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/run_control/interface/__init__.py" xlink:title="drunc.run_control.interface" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="291,-36 143.75,-36 143.75,0 291,0 291,-36"/>
 <text xml:space="preserve" text-anchor="start" x="151.75" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.interface</text>
 </a>
@@ -30,46 +30,46 @@
 <!-- drunc.run_control.interface.commands -->
 <g id="node3" class="node">
 <title>drunc.run_control.interface.commands</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/run_control/interface/commands.py" xlink:title="drunc.run_control.interface.commands" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="522.5,-137 318.25,-137 318.25,-101 522.5,-101 522.5,-137"/>
-<text xml:space="preserve" text-anchor="start" x="326.25" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.interface.commands</text>
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/run_control/interface/commands.py" xlink:title="drunc.run_control.interface.commands" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="355.5,-137 151.25,-137 151.25,-101 355.5,-101 355.5,-137"/>
+<text xml:space="preserve" text-anchor="start" x="159.25" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.interface.commands</text>
 </a>
 </g>
 </g>
 <!-- drunc.run_control.interface.context -->
 <g id="node4" class="node">
 <title>drunc.run_control.interface.context</title>
-<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/run_control/interface/context.py" xlink:title="drunc.run_control.interface.context" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="513.88,-238 326.88,-238 326.88,-202 513.88,-202 513.88,-238"/>
-<text xml:space="preserve" text-anchor="start" x="334.88" y="-216.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.interface.context</text>
+<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/run_control/interface/context.py" xlink:title="drunc.run_control.interface.context" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="441.88,-238 254.88,-238 254.88,-202 441.88,-202 441.88,-238"/>
+<text xml:space="preserve" text-anchor="start" x="262.88" y="-216.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.interface.context</text>
 </a>
 </g>
 </g>
 <!-- drunc.run_control.interface.commands&#45;&gt;drunc.run_control.interface.context -->
 <g id="edge1" class="edge">
 <title>drunc.run_control.interface.commands&#45;&gt;drunc.run_control.interface.context</title>
-<path fill="none" stroke="#555555" d="M420.38,-137.24C420.38,-151.92 420.38,-173.29 420.38,-190.5"/>
-<polygon fill="none" stroke="#555555" points="416.88,-190.11 420.38,-200.11 423.88,-190.11 416.88,-190.11"/>
+<path fill="none" stroke="#555555" d="M269.92,-137.24C284.82,-152.76 306.9,-175.78 323.85,-193.44"/>
+<polygon fill="none" stroke="#555555" points="321.2,-195.74 330.65,-200.53 326.25,-190.89 321.2,-195.74"/>
 </g>
 <!-- drunc.run_control.run_control_driver -->
 <g id="node8" class="node">
 <title>drunc.run_control.run_control_driver</title>
-<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/run_control/run_control_driver.py" xlink:title="drunc.run_control.run_control_driver" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="516.5,-339 324.25,-339 324.25,-303 516.5,-303 516.5,-339"/>
-<text xml:space="preserve" text-anchor="start" x="332.25" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.run_control_driver</text>
+<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/run_control/run_control_driver.py" xlink:title="drunc.run_control.run_control_driver" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="523.5,-339 331.25,-339 331.25,-303 523.5,-303 523.5,-339"/>
+<text xml:space="preserve" text-anchor="start" x="339.25" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.run_control_driver</text>
 </a>
 </g>
 </g>
 <!-- drunc.run_control.interface.context&#45;&gt;drunc.run_control.run_control_driver -->
 <g id="edge2" class="edge">
 <title>drunc.run_control.interface.context&#45;&gt;drunc.run_control.run_control_driver</title>
-<path fill="none" stroke="#555555" d="M420.38,-238.24C420.38,-252.92 420.38,-274.29 420.38,-291.5"/>
-<polygon fill="none" stroke="#555555" points="416.88,-291.11 420.38,-301.11 423.88,-291.11 416.88,-291.11"/>
+<path fill="none" stroke="#555555" d="M362.14,-238.24C374.41,-253.62 392.55,-276.36 406.59,-293.96"/>
+<polygon fill="none" stroke="#555555" points="403.59,-295.8 412.56,-301.44 409.06,-291.44 403.59,-295.8"/>
 </g>
 <!-- drunc.run_control.interface.run_control -->
 <g id="node5" class="node">
 <title>drunc.run_control.interface.run_control</title>
-<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/run_control/interface/run_control.py" xlink:title="drunc.run_control.interface.run_control" target="_blank">
+<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/run_control/interface/run_control.py" xlink:title="drunc.run_control.interface.run_control" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="754.88,-36 549.88,-36 549.88,0 754.88,0 754.88,-36"/>
 <text xml:space="preserve" text-anchor="start" x="557.88" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.interface.run_control</text>
 </a>
@@ -78,7 +78,7 @@
 <!-- drunc.run_control.run_control -->
 <g id="node7" class="node">
 <title>drunc.run_control.run_control</title>
-<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/run_control/run_control.py" xlink:title="drunc.run_control.run_control" target="_blank">
+<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/run_control/run_control.py" xlink:title="drunc.run_control.run_control" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="731.62,-137 573.12,-137 573.12,-101 731.62,-101 731.62,-137"/>
 <text xml:space="preserve" text-anchor="start" x="581.12" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.run_control</text>
 </a>
@@ -93,7 +93,7 @@
 <!-- drunc.run_control.interface.shell -->
 <g id="node6" class="node">
 <title>drunc.run_control.interface.shell</title>
-<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/run_control/interface/shell.py" xlink:title="drunc.run_control.interface.shell" target="_blank">
+<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/run_control/interface/shell.py" xlink:title="drunc.run_control.interface.shell" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="507.12,-36 333.62,-36 333.62,0 507.12,0 507.12,-36"/>
 <text xml:space="preserve" text-anchor="start" x="341.62" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.run_control.interface.shell</text>
 </a>
@@ -102,8 +102,20 @@
 <!-- drunc.run_control.interface.shell&#45;&gt;drunc.run_control.interface.commands -->
 <g id="edge4" class="edge">
 <title>drunc.run_control.interface.shell&#45;&gt;drunc.run_control.interface.commands</title>
-<path fill="none" stroke="#555555" d="M420.38,-36.24C420.38,-50.92 420.38,-72.29 420.38,-89.5"/>
-<polygon fill="none" stroke="#555555" points="416.88,-89.11 420.38,-99.11 423.88,-89.11 416.88,-89.11"/>
+<path fill="none" stroke="#555555" d="M390.9,-36.47C363.56,-52.68 322.68,-76.92 292.59,-94.75"/>
+<polygon fill="none" stroke="#555555" points="290.95,-91.66 284.13,-99.77 294.52,-97.68 290.95,-91.66"/>
+</g>
+<!-- drunc.run_control.interface.shell&#45;&gt;drunc.run_control.interface.context -->
+<g id="edge5" class="edge">
+<title>drunc.run_control.interface.shell&#45;&gt;drunc.run_control.interface.context</title>
+<path fill="none" stroke="#555555" d="M414.11,-36.4C401.63,-71.06 373.58,-148.99 358.47,-190.97"/>
+<polygon fill="none" stroke="#555555" points="355.18,-189.77 355.09,-200.36 361.77,-192.14 355.18,-189.77"/>
+</g>
+<!-- drunc.run_control.interface.shell&#45;&gt;drunc.run_control.run_control_driver -->
+<g id="edge6" class="edge">
+<title>drunc.run_control.interface.shell&#45;&gt;drunc.run_control.run_control_driver</title>
+<path fill="none" stroke="#555555" d="M428.55,-36.35C444.96,-73.43 479.09,-163.11 463.38,-238 459.35,-257.16 450.58,-277.32 442.7,-292.85"/>
+<polygon fill="none" stroke="#555555" points="439.73,-290.98 438.16,-301.45 445.92,-294.24 439.73,-290.98"/>
 </g>
 </g>
 </svg>

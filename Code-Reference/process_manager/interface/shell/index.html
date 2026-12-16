@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -4313,14 +4313,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../processes/process_metadata/" class="md-nav__link">
+      <a href="../../../processes/process_lifetime_manager/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    process_metadata
+    process_lifetime_manager
   
 
     
@@ -4341,14 +4341,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../processes/ssh_process_lifetime_manager/" class="md-nav__link">
+      <a href="../../../processes/process_metadata/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ssh_process_lifetime_manager
+    process_metadata
   
 
     
@@ -6028,6 +6028,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../developer-documentation/Operation/ASCII-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASCII logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -8570,8 +8598,7 @@ address.</p>
 <span class="normal"><a href="#drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-139">139</a></span>
 <span class="normal"><a href="#drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-140">140</a></span>
 <span class="normal"><a href="#drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-141">141</a></span>
-<span class="normal"><a href="#drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-142">142</a></span>
-<span class="normal"><a href="#drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-143">143</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-31"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-31" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-31"></a><span class="nd">@click_shell</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span>
+<span class="normal"><a href="#drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-142">142</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-31"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-31" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-31"></a><span class="nd">@click_shell</span><span class="o">.</span><span class="n">shell</span><span class="p">(</span>
 </span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-32"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-32" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-32"></a>    <span class="n">prompt</span><span class="o">=</span><span class="s2">"drunc-process-manager &gt; "</span><span class="p">,</span>
 </span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-33"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-33" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-33"></a>    <span class="n">chain</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-34"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-34" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-34"></a>    <span class="n">context_settings</span><span class="o">=</span><span class="n">CONTEXT_SETTINGS</span><span class="p">,</span>
@@ -8653,37 +8680,36 @@ address.</p>
 </span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-110"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-110" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-110"></a>        <span class="n">ctx</span><span class="o">.</span><span class="n">obj</span><span class="o">.</span><span class="n">get_driver</span><span class="p">(</span><span class="s2">"process_manager"</span><span class="p">)</span><span class="o">.</span><span class="n">send_log</span><span class="p">(</span>
 </span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-111"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-111" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-111"></a>            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">getpass</span><span class="o">.</span><span class="n">getuser</span><span class="p">()</span><span class="si">}</span><span class="s2"> disconnecting from </span><span class="si">{</span><span class="n">ctx</span><span class="o">.</span><span class="n">obj</span><span class="o">.</span><span class="n">shell_id</span><span class="si">}</span><span class="s2">"</span>
 </span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-112"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-112" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-112"></a>        <span class="p">)</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-113"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-113" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-113"></a>        <span class="n">ctx</span><span class="o">.</span><span class="n">obj</span><span class="o">.</span><span class="n">terminate</span><span class="p">()</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-114"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-114" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-114"></a>        <span class="n">process_manager_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-115"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-115" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-115"></a>            <span class="sa">f</span><span class="s2">"[green]</span><span class="si">{</span><span class="n">getpass</span><span class="o">.</span><span class="n">getuser</span><span class="p">()</span><span class="si">}</span><span class="s2">[/green] disconnected from the process manager through a [green]drunc-process-manager-shell[/green]"</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-116"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-116" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-116"></a>        <span class="p">)</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-117"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-117" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-117"></a>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-118"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-118" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-118"></a>    <span class="n">ctx</span><span class="o">.</span><span class="n">call_on_close</span><span class="p">(</span><span class="n">cleanup</span><span class="p">)</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-119"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-119" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-119"></a>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-120"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-120" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-120"></a>    <span class="c1"># Register all the click commands to the shell</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-121"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-121" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-121"></a>    <span class="c1">## List of commands to be exposed in the shell</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-122"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-122" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-122"></a>    <span class="n">exposed_process_manager_commands</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-123"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-123" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-123"></a>        <span class="n">boot</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-124"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-124" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-124"></a>        <span class="n">wait</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-125"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-125" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-125"></a>        <span class="n">terminate</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-126"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-126" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-126"></a>        <span class="n">kill</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-127"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-127" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-127"></a>        <span class="n">flush</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-128"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-128" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-128"></a>        <span class="n">logs</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-129"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-129" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-129"></a>        <span class="n">echo</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-130"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-130" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-130"></a>        <span class="n">restart</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-131"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-131" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-131"></a>        <span class="n">echo</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-132"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-132" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-132"></a>        <span class="n">ps</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-133"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-133" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-133"></a>        <span class="n">dummy_boot</span><span class="p">,</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-134"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-134" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-134"></a>    <span class="p">]</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-135"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-135" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-135"></a>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-136"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-136" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-136"></a>    <span class="c1">## Cast the command group to click.core.Group to avoid type errors</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-137"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-137" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-137"></a>    <span class="n">command_group</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">click</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Group</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">command</span><span class="p">)</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-138"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-138" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-138"></a>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-139"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-139" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-139"></a>    <span class="c1">## Add each command to the shell's command group with a formatted name</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-140"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-140" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-140"></a>    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">exposed_process_manager_commands</span><span class="p">:</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-141"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-141" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-141"></a>        <span class="n">command_group</span><span class="o">.</span><span class="n">add_command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">format_name_for_cli</span><span class="p">(</span><span class="n">cmd</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">))</span>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-142"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-142" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-142"></a>
-</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-143"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-143" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-143"></a>    <span class="n">process_manager_shell_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Ready"</span><span class="p">)</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-113"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-113" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-113"></a>        <span class="n">process_manager_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-114"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-114" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-114"></a>            <span class="sa">f</span><span class="s2">"[green]</span><span class="si">{</span><span class="n">getpass</span><span class="o">.</span><span class="n">getuser</span><span class="p">()</span><span class="si">}</span><span class="s2">[/green] disconnected from the process manager through a [green]drunc-process-manager-shell[/green]"</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-115"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-115" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-115"></a>        <span class="p">)</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-116"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-116" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-116"></a>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-117"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-117" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-117"></a>    <span class="n">ctx</span><span class="o">.</span><span class="n">call_on_close</span><span class="p">(</span><span class="n">cleanup</span><span class="p">)</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-118"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-118" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-118"></a>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-119"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-119" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-119"></a>    <span class="c1"># Register all the click commands to the shell</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-120"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-120" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-120"></a>    <span class="c1">## List of commands to be exposed in the shell</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-121"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-121" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-121"></a>    <span class="n">exposed_process_manager_commands</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-122"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-122" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-122"></a>        <span class="n">boot</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-123"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-123" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-123"></a>        <span class="n">wait</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-124"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-124" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-124"></a>        <span class="n">terminate</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-125"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-125" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-125"></a>        <span class="n">kill</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-126"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-126" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-126"></a>        <span class="n">flush</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-127"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-127" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-127"></a>        <span class="n">logs</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-128"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-128" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-128"></a>        <span class="n">echo</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-129"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-129" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-129"></a>        <span class="n">restart</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-130"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-130" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-130"></a>        <span class="n">echo</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-131"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-131" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-131"></a>        <span class="n">ps</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-132"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-132" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-132"></a>        <span class="n">dummy_boot</span><span class="p">,</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-133"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-133" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-133"></a>    <span class="p">]</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-134"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-134" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-134"></a>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-135"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-135" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-135"></a>    <span class="c1">## Cast the command group to click.core.Group to avoid type errors</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-136"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-136" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-136"></a>    <span class="n">command_group</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">click</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Group</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">command</span><span class="p">)</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-137"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-137" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-137"></a>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-138"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-138" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-138"></a>    <span class="c1">## Add each command to the shell's command group with a formatted name</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-139"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-139" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-139"></a>    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">exposed_process_manager_commands</span><span class="p">:</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-140"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-140" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-140"></a>        <span class="n">command_group</span><span class="o">.</span><span class="n">add_command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">format_name_for_cli</span><span class="p">(</span><span class="n">cmd</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">))</span>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-141"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-141" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-141"></a>
+</span><span id="drunc.process_manager.interface.shell.process_manager_shell--source--__span-0-142"><a id="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-142" name="drunc.process_manager.interface.shell.process_manager_shell--source--__codelineno-0-142"></a>    <span class="n">process_manager_shell_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Ready"</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -8749,7 +8775,7 @@ address.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/svg-viewer.js"></script>
       

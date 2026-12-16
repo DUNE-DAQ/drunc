@@ -12,7 +12,7 @@
 <!-- drunc.fsm._protocols.ActionMethod -->
 <g id="node1" class="node">
 <title>drunc.fsm._protocols.ActionMethod</title>
-<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L106" xlink:title="{ActionMethod|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L106" xlink:title="{ActionMethod|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="115.88,-100.12 115.88,-141.62 199.38,-141.62 199.38,-100.12 115.88,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="123.88" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">ActionMethod</text>
 <polyline fill="none" stroke="#8b7355" points="115.88,-120.88 199.38,-120.88"/>
@@ -24,7 +24,7 @@
 <!-- drunc.fsm._protocols.ActionMethodProtocol -->
 <g id="node2" class="node">
 <title>drunc.fsm._protocols.ActionMethodProtocol</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L75" xlink:title="{ActionMethodProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L75" xlink:title="{ActionMethodProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="0,-642.5 0,-684 123.25,-684 123.25,-642.5 0,-642.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-670.5" font-family="Helvetica,sans-Serif" font-size="10.00">ActionMethodProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="0,-663.25 123.25,-663.25"/>
@@ -36,7 +36,7 @@
 <!-- drunc.fsm.core.Callback -->
 <g id="node4" class="node">
 <title>drunc.fsm.core.Callback</title>
-<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/core.py#L22" xlink:title="{Callback|mandatory : bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;method&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/core.py#L22" xlink:title="{Callback|mandatory : bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;method&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="53,-881 53,-956 152.25,-956 152.25,-881 53,-881"/>
 <text xml:space="preserve" text-anchor="start" x="81.62" y="-942.5" font-family="Helvetica,sans-Serif" font-size="10.00">Callback</text>
 <polyline fill="none" stroke="#8b7355" points="53,-935.25 152.25,-935.25"/>
@@ -57,7 +57,7 @@
 <!-- drunc.fsm._protocols.ActorProtocol -->
 <g id="node3" class="node">
 <title>drunc.fsm._protocols.ActorProtocol</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L21" xlink:title="{ActorProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_user_name(): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L21" xlink:title="{ActorProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_user_name(): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1227,-361.75 1227,-403.25 1344.25,-403.25 1344.25,-361.75 1227,-361.75"/>
 <text xml:space="preserve" text-anchor="start" x="1253" y="-389.75" font-family="Helvetica,sans-Serif" font-size="10.00">ActorProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="1227,-382.5 1344.25,-382.5"/>
@@ -69,7 +69,7 @@
 <!-- drunc.fsm.exceptions.CannotGetRunNumber -->
 <g id="node5" class="node">
 <title>drunc.fsm.exceptions.CannotGetRunNumber</title>
-<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L116" xlink:title="{CannotGetRunNumber|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L116" xlink:title="{CannotGetRunNumber|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1494.88,-89.75 1494.88,-152 1620.38,-152 1620.38,-89.75 1494.88,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="1502.88" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">CannotGetRunNumber</text>
 <polyline fill="none" stroke="#8b7355" points="1494.88,-131.25 1620.38,-131.25"/>
@@ -82,7 +82,7 @@
 <!-- drunc.fsm.exceptions.FSMException -->
 <g id="node30" class="node">
 <title>drunc.fsm.exceptions.FSMException</title>
-<g id="a_node30"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L4" xlink:title="{FSMException|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node30"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L4" xlink:title="{FSMException|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="3605.5,-361.75 3605.5,-403.25 3689.75,-403.25 3689.75,-361.75 3605.5,-361.75"/>
 <text xml:space="preserve" text-anchor="start" x="3613.5" y="-389.75" font-family="Helvetica,sans-Serif" font-size="10.00">FSMException</text>
 <polyline fill="none" stroke="#8b7355" points="3605.5,-382.5 3689.75,-382.5"/>
@@ -100,7 +100,7 @@
 <!-- drunc.fsm.exceptions.CannotGetSoftwareVersion -->
 <g id="node6" class="node">
 <title>drunc.fsm.exceptions.CannotGetSoftwareVersion</title>
-<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L154" xlink:title="{CannotGetSoftwareVersion|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L154" xlink:title="{CannotGetSoftwareVersion|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1663.38,-89.75 1663.38,-152 1809.88,-152 1809.88,-89.75 1663.38,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="1671.38" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">CannotGetSoftwareVersion</text>
 <polyline fill="none" stroke="#8b7355" points="1663.38,-131.25 1809.88,-131.25"/>
@@ -119,7 +119,7 @@
 <!-- drunc.fsm.exceptions.CannotInsertRunNumber -->
 <g id="node7" class="node">
 <title>drunc.fsm.exceptions.CannotInsertRunNumber</title>
-<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L128" xlink:title="{CannotInsertRunNumber|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L128" xlink:title="{CannotInsertRunNumber|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1852.62,-89.75 1852.62,-152 1988.62,-152 1988.62,-89.75 1852.62,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="1860.62" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">CannotInsertRunNumber</text>
 <polyline fill="none" stroke="#8b7355" points="1852.62,-131.25 1988.62,-131.25"/>
@@ -138,7 +138,7 @@
 <!-- drunc.fsm.exceptions.CannotSendElisaMessage -->
 <g id="node8" class="node">
 <title>drunc.fsm.exceptions.CannotSendElisaMessage</title>
-<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L160" xlink:title="{CannotSendElisaMessage|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L160" xlink:title="{CannotSendElisaMessage|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2032,-89.75 2032,-152 2173.25,-152 2173.25,-89.75 2032,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="2040" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">CannotSendElisaMessage</text>
 <polyline fill="none" stroke="#8b7355" points="2032,-131.25 2173.25,-131.25"/>
@@ -157,7 +157,7 @@
 <!-- drunc.fsm.exceptions.CannotUpdateStopTime -->
 <g id="node9" class="node">
 <title>drunc.fsm.exceptions.CannotUpdateStopTime</title>
-<g id="a_node9"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L134" xlink:title="{CannotUpdateStopTime|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node9"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L134" xlink:title="{CannotUpdateStopTime|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2216.5,-89.75 2216.5,-152 2348.75,-152 2348.75,-89.75 2216.5,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="2224.5" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">CannotUpdateStopTime</text>
 <polyline fill="none" stroke="#8b7355" points="2216.5,-131.25 2348.75,-131.25"/>
@@ -176,7 +176,7 @@
 <!-- drunc.fsm._protocols.ConfigProtocol -->
 <g id="node10" class="node">
 <title>drunc.fsm._protocols.ConfigProtocol</title>
-<g id="a_node10"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L93" xlink:title="{ConfigProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_initial_state(): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_post_transitions_sequences(): Dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_pre_transitions_sequences(): Dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_sequences(): List[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_states(): List[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_transitions(): List[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node10"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L93" xlink:title="{ConfigProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_initial_state(): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_post_transitions_sequences(): Dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_pre_transitions_sequences(): Dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_sequences(): List[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_states(): List[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_transitions(): List[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="775.5,-329.88 775.5,-435.12 1183.75,-435.12 1183.75,-329.88 775.5,-329.88"/>
 <text xml:space="preserve" text-anchor="start" x="944.38" y="-421.62" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="775.5,-414.38 1183.75,-414.38"/>
@@ -193,7 +193,7 @@
 <!-- drunc.fsm.core.FSM -->
 <g id="node23" class="node">
 <title>drunc.fsm.core.FSM</title>
-<g id="a_node23"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/core.py#L275" xlink:title="{FSM|configuration&lt;br ALIGN=&quot;LEFT&quot;/&gt;initial_state&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_transition_sequences&lt;br ALIGN=&quot;LEFT&quot;/&gt;pre_transition_sequences&lt;br ALIGN=&quot;LEFT&quot;/&gt;sequences&lt;br ALIGN=&quot;LEFT&quot;/&gt;states&lt;br ALIGN=&quot;LEFT&quot;/&gt;transitions : list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|can_execute_transition(source_state: str, transition: Transition): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;finalise_transition(transition: Transition, transition_data: str, transition_args: Dict[str, object], ctx: ContextProtocol): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_all_sequences(): list[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_all_states(): list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_all_transitions(): list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_destination_state(source_state: str, transition: Transition): FSMDestinationResult&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_executable_sequences(source_state: str): list[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_executable_transitions(source_state: str): list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_transition(transition_name: str): Transition&lt;br ALIGN=&quot;LEFT&quot;/&gt;is_destination_of_this_transition(state: str, transition: Transition): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;prepare_transition(transition: Transition, transition_data: str, transition_args: Dict[str, object], ctx: ContextProtocol): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node23"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/core.py#L275" xlink:title="{FSM|configuration&lt;br ALIGN=&quot;LEFT&quot;/&gt;initial_state&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_transition_sequences&lt;br ALIGN=&quot;LEFT&quot;/&gt;pre_transition_sequences&lt;br ALIGN=&quot;LEFT&quot;/&gt;sequences&lt;br ALIGN=&quot;LEFT&quot;/&gt;states&lt;br ALIGN=&quot;LEFT&quot;/&gt;transitions : list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|can_execute_transition(source_state: str, transition: Transition): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;finalise_transition(transition: Transition, transition_data: str, transition_args: Dict[str, object], ctx: ContextProtocol): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_all_sequences(): list[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_all_states(): list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_all_transitions(): list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_destination_state(source_state: str, transition: Transition): FSMDestinationResult&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_executable_sequences(source_state: str): list[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_executable_transitions(source_state: str): list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_transition(transition_name: str): Transition&lt;br ALIGN=&quot;LEFT&quot;/&gt;is_destination_of_this_transition(state: str, transition: Transition): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;prepare_transition(transition: Transition, transition_data: str, transition_args: Dict[str, object], ctx: ContextProtocol): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="682.12,-523.75 682.12,-802.75 1277.12,-802.75 1277.12,-523.75 682.12,-523.75"/>
 <text xml:space="preserve" text-anchor="start" x="969.5" y="-789.25" font-family="Helvetica,sans-Serif" font-size="10.00">FSM</text>
 <polyline fill="none" stroke="#8b7355" points="682.12,-782 1277.12,-782"/>
@@ -230,7 +230,7 @@
 <!-- drunc.fsm._protocols.ConfigurationProtocol -->
 <g id="node11" class="node">
 <title>drunc.fsm._protocols.ConfigurationProtocol</title>
-<g id="a_node11"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L46" xlink:title="{ConfigurationProtocol|db&lt;br ALIGN=&quot;LEFT&quot;/&gt;id : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;initial_data : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;oks_key&lt;br ALIGN=&quot;LEFT&quot;/&gt;parameters : Iterable[ParameterProtocol]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node11"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L46" xlink:title="{ConfigurationProtocol|db&lt;br ALIGN=&quot;LEFT&quot;/&gt;id : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;initial_data : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;oks_key&lt;br ALIGN=&quot;LEFT&quot;/&gt;parameters : Iterable[ParameterProtocol]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1387.5,-319.5 1387.5,-445.5 1603.75,-445.5 1603.75,-319.5 1387.5,-319.5"/>
 <text xml:space="preserve" text-anchor="start" x="1443.12" y="-432" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigurationProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="1387.5,-424.75 1603.75,-424.75"/>
@@ -248,7 +248,7 @@
 <!-- drunc.fsm._protocols.DBProtocol -->
 <g id="node14" class="node">
 <title>drunc.fsm._protocols.DBProtocol</title>
-<g id="a_node14"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L33" xlink:title="{DBProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_dal(class_name: str, uid: str): DALProtocol&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node14"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L33" xlink:title="{DBProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_dal(class_name: str, uid: str): DALProtocol&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1375.12,-642.5 1375.12,-684 1616.12,-684 1616.12,-642.5 1375.12,-642.5"/>
 <text xml:space="preserve" text-anchor="start" x="1468.62" y="-670.5" font-family="Helvetica,sans-Serif" font-size="10.00">DBProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="1375.12,-663.25 1616.12,-663.25"/>
@@ -267,7 +267,7 @@
 <!-- drunc.fsm._protocols.OksKeyProtocol -->
 <g id="node45" class="node">
 <title>drunc.fsm._protocols.OksKeyProtocol</title>
-<g id="a_node45"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L37" xlink:title="{OksKeyProtocol|session : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node45"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L37" xlink:title="{OksKeyProtocol|session : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1670.38,-632.12 1670.38,-694.38 1762.88,-694.38 1762.88,-632.12 1670.38,-632.12"/>
 <text xml:space="preserve" text-anchor="start" x="1678.38" y="-680.88" font-family="Helvetica,sans-Serif" font-size="10.00">OksKeyProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="1670.38,-673.62 1762.88,-673.62"/>
@@ -287,7 +287,7 @@
 <!-- drunc.fsm._protocols.ContextProtocol -->
 <g id="node12" class="node">
 <title>drunc.fsm._protocols.ContextProtocol</title>
-<g id="a_node12"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L55" xlink:title="{ContextProtocol|actor&lt;br ALIGN=&quot;LEFT&quot;/&gt;configuration&lt;br ALIGN=&quot;LEFT&quot;/&gt;runinfo : Dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node12"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L55" xlink:title="{ContextProtocol|actor&lt;br ALIGN=&quot;LEFT&quot;/&gt;configuration&lt;br ALIGN=&quot;LEFT&quot;/&gt;runinfo : Dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1284,-77 1284,-164.75 1419.25,-164.75 1419.25,-77 1284,-77"/>
 <text xml:space="preserve" text-anchor="start" x="1312.62" y="-151.25" font-family="Helvetica,sans-Serif" font-size="10.00">ContextProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="1284,-144 1419.25,-144"/>
@@ -316,7 +316,7 @@
 <!-- drunc.fsm._protocols.DALProtocol -->
 <g id="node13" class="node">
 <title>drunc.fsm._protocols.DALProtocol</title>
-<g id="a_node13"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L29" xlink:title="{DALProtocol|detector_configuration&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node13"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L29" xlink:title="{DALProtocol|detector_configuration&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="5771.88,-89.75 5771.88,-152 5897.38,-152 5897.38,-89.75 5771.88,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="5805" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">DALProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="5771.88,-131.25 5897.38,-131.25"/>
@@ -329,7 +329,7 @@
 <!-- drunc.fsm._protocols.DetConfigProtocol -->
 <g id="node17" class="node">
 <title>drunc.fsm._protocols.DetConfigProtocol</title>
-<g id="a_node17"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L25" xlink:title="{DetConfigProtocol|id : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node17"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L25" xlink:title="{DetConfigProtocol|id : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="5782.75,-351.38 5782.75,-413.62 5886.5,-413.62 5886.5,-351.38 5782.75,-351.38"/>
 <text xml:space="preserve" text-anchor="start" x="5790.75" y="-400.12" font-family="Helvetica,sans-Serif" font-size="10.00">DetConfigProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="5782.75,-392.88 5886.5,-392.88"/>
@@ -349,7 +349,7 @@
 <!-- drunc.fsm.actions.db_run_registry.DBRunRegistry -->
 <g id="node15" class="node">
 <title>drunc.fsm.actions.db_run_registry.DBRunRegistry</title>
-<g id="a_node15"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/db_run_registry.py#L23" xlink:title="{DBRunRegistry|API_PSWD&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_SOCKET&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_USER&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;run_number&lt;br ALIGN=&quot;LEFT&quot;/&gt;timeout : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;|post_drain_dataflow(_input_data: dict[str, object], _context: ContextProtocol): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;pre_start(_input_data: dict[str, object], _context: ContextProtocol): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node15"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/db_run_registry.py#L23" xlink:title="{DBRunRegistry|API_PSWD&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_SOCKET&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_USER&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;run_number&lt;br ALIGN=&quot;LEFT&quot;/&gt;timeout : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;|post_drain_dataflow(_input_data: dict[str, object], _context: ContextProtocol): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;pre_start(_input_data: dict[str, object], _context: ContextProtocol): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="5940.38,-51.5 5940.38,-190.25 6362.88,-190.25 6362.88,-51.5 5940.38,-51.5"/>
 <text xml:space="preserve" text-anchor="start" x="6114.88" y="-176.75" font-family="Helvetica,sans-Serif" font-size="10.00">DBRunRegistry</text>
 <polyline fill="none" stroke="#8b7355" points="5940.38,-169.5 6362.88,-169.5"/>
@@ -368,7 +368,7 @@
 <!-- drunc.fsm.core.FSMAction -->
 <g id="node24" class="node">
 <title>drunc.fsm.core.FSMAction</title>
-<g id="a_node24"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/core.py#L15" xlink:title="{FSMAction|name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node24"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/core.py#L15" xlink:title="{FSMAction|name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="8906.12,-351.38 8906.12,-413.62 8973.12,-413.62 8973.12,-351.38 8906.12,-351.38"/>
 <text xml:space="preserve" text-anchor="start" x="8914.12" y="-400.12" font-family="Helvetica,sans-Serif" font-size="10.00">FSMAction</text>
 <polyline fill="none" stroke="#8b7355" points="8906.12,-392.88 8973.12,-392.88"/>
@@ -387,7 +387,7 @@
 <!-- drunc.fsm.exceptions.DBRunRegistryConfigurationError -->
 <g id="node16" class="node">
 <title>drunc.fsm.exceptions.DBRunRegistryConfigurationError</title>
-<g id="a_node16"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L122" xlink:title="{DBRunRegistryConfigurationError|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node16"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L122" xlink:title="{DBRunRegistryConfigurationError|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2391.62,-89.75 2391.62,-152 2569.62,-152 2569.62,-89.75 2391.62,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="2399.62" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">DBRunRegistryConfigurationError</text>
 <polyline fill="none" stroke="#8b7355" points="2391.62,-131.25 2569.62,-131.25"/>
@@ -406,7 +406,7 @@
 <!-- drunc.fsm.exceptions.DotDruncJsonIncorrectFormat -->
 <g id="node18" class="node">
 <title>drunc.fsm.exceptions.DotDruncJsonIncorrectFormat</title>
-<g id="a_node18"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L170" xlink:title="{DotDruncJsonIncorrectFormat|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node18"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L170" xlink:title="{DotDruncJsonIncorrectFormat|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2613,-100.12 2613,-141.62 2772.25,-141.62 2772.25,-100.12 2613,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="2621" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">DotDruncJsonIncorrectFormat</text>
 <polyline fill="none" stroke="#8b7355" points="2613,-120.88 2772.25,-120.88"/>
@@ -424,7 +424,7 @@
 <!-- drunc.fsm.exceptions.DotDruncJsonNotFound -->
 <g id="node19" class="node">
 <title>drunc.fsm.exceptions.DotDruncJsonNotFound</title>
-<g id="a_node19"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L166" xlink:title="{DotDruncJsonNotFound|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node19"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L166" xlink:title="{DotDruncJsonNotFound|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2815.38,-100.12 2815.38,-141.62 2943.88,-141.62 2943.88,-100.12 2815.38,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="2823.38" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">DotDruncJsonNotFound</text>
 <polyline fill="none" stroke="#8b7355" points="2815.38,-120.88 2943.88,-120.88"/>
@@ -442,7 +442,7 @@
 <!-- drunc.fsm.exceptions.DoubleArgument -->
 <g id="node20" class="node">
 <title>drunc.fsm.exceptions.DoubleArgument</title>
-<g id="a_node20"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L62" xlink:title="{DoubleArgument|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node20"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L62" xlink:title="{DoubleArgument|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2987.38,-89.75 2987.38,-152 3085.88,-152 3085.88,-89.75 2987.38,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="2995.38" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">DoubleArgument</text>
 <polyline fill="none" stroke="#8b7355" points="2987.38,-131.25 3085.88,-131.25"/>
@@ -461,7 +461,7 @@
 <!-- drunc.fsm.exceptions.DuplicateTransition -->
 <g id="node21" class="node">
 <title>drunc.fsm.exceptions.DuplicateTransition</title>
-<g id="a_node21"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L14" xlink:title="{DuplicateTransition|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node21"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L14" xlink:title="{DuplicateTransition|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="3128.75,-89.75 3128.75,-152 3238.5,-152 3238.5,-89.75 3128.75,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="3136.75" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">DuplicateTransition</text>
 <polyline fill="none" stroke="#8b7355" points="3128.75,-131.25 3238.5,-131.25"/>
@@ -480,7 +480,7 @@
 <!-- drunc.fsm.actions.usvc_elisa_logbook.ElisaLogbook -->
 <g id="node22" class="node">
 <title>drunc.fsm.actions.usvc_elisa_logbook.ElisaLogbook</title>
-<g id="a_node22"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/usvc_elisa_logbook.py#L18" xlink:title="{ElisaLogbook|API_PASS&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_SOCKET&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_USER&lt;br ALIGN=&quot;LEFT&quot;/&gt;det_id&lt;br ALIGN=&quot;LEFT&quot;/&gt;elisa_hardware : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;no_publish_hardware : list&lt;br ALIGN=&quot;LEFT&quot;/&gt;run_num&lt;br ALIGN=&quot;LEFT&quot;/&gt;run_type&lt;br ALIGN=&quot;LEFT&quot;/&gt;thread_id : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;timeout : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;|post_drain_dataflow(_input_data: dict[str, object], _context: ContextProtocol, elisa_post: Optional[str]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_start(_input_data: dict[str, object], _context: ContextProtocol, elisa_post: Optional[str]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node22"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/usvc_elisa_logbook.py#L18" xlink:title="{ElisaLogbook|API_PASS&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_SOCKET&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_USER&lt;br ALIGN=&quot;LEFT&quot;/&gt;det_id&lt;br ALIGN=&quot;LEFT&quot;/&gt;elisa_hardware : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;no_publish_hardware : list&lt;br ALIGN=&quot;LEFT&quot;/&gt;run_num&lt;br ALIGN=&quot;LEFT&quot;/&gt;run_type&lt;br ALIGN=&quot;LEFT&quot;/&gt;thread_id : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;timeout : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;|post_drain_dataflow(_input_data: dict[str, object], _context: ContextProtocol, elisa_post: Optional[str]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_start(_input_data: dict[str, object], _context: ContextProtocol, elisa_post: Optional[str]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="6405.5,-19.62 6405.5,-222.12 6999.75,-222.12 6999.75,-19.62 6405.5,-19.62"/>
 <text xml:space="preserve" text-anchor="start" x="6670.38" y="-208.62" font-family="Helvetica,sans-Serif" font-size="10.00">ElisaLogbook</text>
 <polyline fill="none" stroke="#8b7355" points="6405.5,-201.38 6999.75,-201.38"/>
@@ -510,7 +510,7 @@
 <!-- drunc.fsm.action_factory.FSMActionFactory -->
 <g id="node25" class="node">
 <title>drunc.fsm.action_factory.FSMActionFactory</title>
-<g id="a_node25"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/action_factory.py#L25" xlink:title="{FSMActionFactory|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get(): FSMActionFactory&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_action(action_name: str, action_configuration: ConfigurationProtocol): FSMActionProtocol&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node25"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/action_factory.py#L25" xlink:title="{FSMActionFactory|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get(): FSMActionFactory&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_action(action_name: str, action_configuration: ConfigurationProtocol): FSMActionProtocol&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="12439.12,-93.75 12439.12,-148 12908.12,-148 12908.12,-93.75 12439.12,-93.75"/>
 <text xml:space="preserve" text-anchor="start" x="12630.5" y="-134.5" font-family="Helvetica,sans-Serif" font-size="10.00">FSMActionFactory</text>
 <polyline fill="none" stroke="#8b7355" points="12439.12,-127.25 12908.12,-127.25"/>
@@ -523,7 +523,7 @@
 <!-- drunc.fsm._protocols.FSMActionProtocol -->
 <g id="node26" class="node">
 <title>drunc.fsm._protocols.FSMActionProtocol</title>
-<g id="a_node26"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L83" xlink:title="{FSMActionProtocol|name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node26"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L83" xlink:title="{FSMActionProtocol|name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="65.25,-351.38 65.25,-413.62 172,-413.62 172,-351.38 65.25,-351.38"/>
 <text xml:space="preserve" text-anchor="start" x="73.25" y="-400.12" font-family="Helvetica,sans-Serif" font-size="10.00">FSMActionProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="65.25,-392.88 172,-392.88"/>
@@ -536,7 +536,7 @@
 <!-- drunc.fsm.configuration.FSMConfHandler -->
 <g id="node27" class="node">
 <title>drunc.fsm.configuration.FSMConfHandler</title>
-<g id="a_node27"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/configuration.py#L16" xlink:title="{FSMConfHandler|actions : dict[str, FSMActionProtocol]&lt;br ALIGN=&quot;LEFT&quot;/&gt;data&lt;br ALIGN=&quot;LEFT&quot;/&gt;initial_state : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_transitions : dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;pre_transitions : dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;sequences : list[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;states : list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;transitions : list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_actions(): dict[str, FSMActionProtocol]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_initial_state(): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_post_transitions_sequences(): dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_pre_transitions_sequences(): dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_sequences(): list[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_states(): list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_transitions(): list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node27"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/configuration.py#L16" xlink:title="{FSMConfHandler|actions : dict[str, FSMActionProtocol]&lt;br ALIGN=&quot;LEFT&quot;/&gt;data&lt;br ALIGN=&quot;LEFT&quot;/&gt;initial_state : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_transitions : dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;pre_transitions : dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;sequences : list[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;states : list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;transitions : list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_actions(): dict[str, FSMActionProtocol]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_initial_state(): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_post_transitions_sequences(): dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_pre_transitions_sequences(): dict[Transition, PreOrPostTransitionSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_sequences(): list[FSMSequence]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_states(): list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_transitions(): list[Transition]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="242.25,-0.5 242.25,-241.25 649,-241.25 649,-0.5 242.25,-0.5"/>
 <text xml:space="preserve" text-anchor="start" x="405.12" y="-227.75" font-family="Helvetica,sans-Serif" font-size="10.00">FSMConfHandler</text>
 <polyline fill="none" stroke="#8b7355" points="242.25,-220.5 649,-220.5"/>
@@ -570,7 +570,7 @@
 <!-- drunc.fsm.core.PreOrPostTransitionSequence -->
 <g id="node47" class="node">
 <title>drunc.fsm.core.PreOrPostTransitionSequence</title>
-<g id="a_node47"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/core.py#L45" xlink:title="{PreOrPostTransitionSequence|log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;prefix : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;sequence : list[Callback]&lt;br ALIGN=&quot;LEFT&quot;/&gt;transition&lt;br ALIGN=&quot;LEFT&quot;/&gt;|add_callback(action: FSMActionProtocol, mandatory: bool): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;execute(transition_data: str \| None, transition_args: Dict[str, object], ctx: ContextProtocol): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_arguments(): list[Argument]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node47"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/core.py#L45" xlink:title="{PreOrPostTransitionSequence|log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;prefix : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;sequence : list[Callback]&lt;br ALIGN=&quot;LEFT&quot;/&gt;transition&lt;br ALIGN=&quot;LEFT&quot;/&gt;|add_callback(action: FSMActionProtocol, mandatory: bool): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;execute(transition_data: str \| None, transition_args: Dict[str, object], ctx: ContextProtocol): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_arguments(): list[Argument]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="166.25,-600.25 166.25,-726.25 639,-726.25 639,-600.25 166.25,-600.25"/>
 <text xml:space="preserve" text-anchor="start" x="331.38" y="-712.75" font-family="Helvetica,sans-Serif" font-size="10.00">PreOrPostTransitionSequence</text>
 <polyline fill="none" stroke="#8b7355" points="166.25,-705.5 639,-705.5"/>
@@ -602,7 +602,7 @@
 <!-- drunc.fsm.transition.Transition -->
 <g id="node55" class="node">
 <title>drunc.fsm.transition.Transition</title>
-<g id="a_node55"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/transition.py#L8" xlink:title="{Transition|arguments : Optional[List[Argument]]&lt;br ALIGN=&quot;LEFT&quot;/&gt;destination : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;help : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;source : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node55"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/transition.py#L8" xlink:title="{Transition|arguments : Optional[List[Argument]]&lt;br ALIGN=&quot;LEFT&quot;/&gt;destination : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;help : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;source : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="525.12,-325.88 525.12,-439.12 724.12,-439.12 724.12,-325.88 525.12,-325.88"/>
 <text xml:space="preserve" text-anchor="start" x="601" y="-425.62" font-family="Helvetica,sans-Serif" font-size="10.00">Transition</text>
 <polyline fill="none" stroke="#8b7355" points="525.12,-418.38 724.12,-418.38"/>
@@ -640,7 +640,7 @@
 <!-- drunc.fsm.core.FSMDestinationResult -->
 <g id="node28" class="node">
 <title>drunc.fsm.core.FSMDestinationResult</title>
-<g id="a_node28"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/core.py#L270" xlink:title="{FSMDestinationResult|destination_state : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;destination_type&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node28"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/core.py#L270" xlink:title="{FSMDestinationResult|destination_state : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;destination_type&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="12951.12,-83.38 12951.12,-158.38 13108.12,-158.38 13108.12,-83.38 12951.12,-83.38"/>
 <text xml:space="preserve" text-anchor="start" x="12976" y="-144.88" font-family="Helvetica,sans-Serif" font-size="10.00">FSMDestinationResult</text>
 <polyline fill="none" stroke="#8b7355" points="12951.12,-137.62 13108.12,-137.62"/>
@@ -654,7 +654,7 @@
 <!-- drunc.fsm.core.FSMDestinationType -->
 <g id="node29" class="node">
 <title>drunc.fsm.core.FSMDestinationType</title>
-<g id="a_node29"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/core.py#L260" xlink:title="{FSMDestinationType|name&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node29"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/core.py#L260" xlink:title="{FSMDestinationType|name&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="12972.12,-351.38 12972.12,-413.62 13087.12,-413.62 13087.12,-351.38 12972.12,-351.38"/>
 <text xml:space="preserve" text-anchor="start" x="12980.12" y="-400.12" font-family="Helvetica,sans-Serif" font-size="10.00">FSMDestinationType</text>
 <polyline fill="none" stroke="#8b7355" points="12972.12,-392.88 13087.12,-392.88"/>
@@ -674,7 +674,7 @@
 <!-- drunc.fsm._protocols.FSMxTransitionProtocol -->
 <g id="node31" class="node">
 <title>drunc.fsm._protocols.FSMxTransitionProtocol</title>
-<g id="a_node31"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L87" xlink:title="{FSMxTransitionProtocol|mandatory : list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;order : list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;transition : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node31"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L87" xlink:title="{FSMxTransitionProtocol|mandatory : list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;order : list[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;transition : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="13151,-77 13151,-164.75 13280.25,-164.75 13280.25,-77 13151,-77"/>
 <text xml:space="preserve" text-anchor="start" x="13159" y="-151.25" font-family="Helvetica,sans-Serif" font-size="10.00">FSMxTransitionProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="13151,-144 13280.25,-144"/>
@@ -689,7 +689,7 @@
 <!-- drunc.fsm.actions.file_logbook.FileLogbook -->
 <g id="node32" class="node">
 <title>drunc.fsm.actions.file_logbook.FileLogbook</title>
-<g id="a_node32"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/file_logbook.py#L8" xlink:title="{FileLogbook|conf_dict&lt;br ALIGN=&quot;LEFT&quot;/&gt;file&lt;br ALIGN=&quot;LEFT&quot;/&gt;|post_drain_dataflow(_input_data: dict[str, object], _context: ContextProtocol, file_logbook_post: str): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_start(_input_data: dict[str, object], _context: ContextProtocol, file_logbook_post: Optional[str]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node32"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/file_logbook.py#L8" xlink:title="{FileLogbook|conf_dict&lt;br ALIGN=&quot;LEFT&quot;/&gt;file&lt;br ALIGN=&quot;LEFT&quot;/&gt;|post_drain_dataflow(_input_data: dict[str, object], _context: ContextProtocol, file_logbook_post: str): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_start(_input_data: dict[str, object], _context: ContextProtocol, file_logbook_post: Optional[str]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="7042.88,-77 7042.88,-164.75 7624.38,-164.75 7624.38,-77 7042.88,-77"/>
 <text xml:space="preserve" text-anchor="start" x="7304.38" y="-151.25" font-family="Helvetica,sans-Serif" font-size="10.00">FileLogbook</text>
 <polyline fill="none" stroke="#8b7355" points="7042.88,-144 7624.38,-144"/>
@@ -710,7 +710,7 @@
 <!-- drunc.fsm.actions.file_run_registry.FileRunRegistry -->
 <g id="node33" class="node">
 <title>drunc.fsm.actions.file_run_registry.FileRunRegistry</title>
-<g id="a_node33"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/file_run_registry.py#L10" xlink:title="{FileRunRegistry|configuration : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_start(_input_data: Dict[str, object], _context: ContextProtocol): Dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node33"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/file_run_registry.py#L10" xlink:title="{FileRunRegistry|configuration : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_start(_input_data: Dict[str, object], _context: ContextProtocol): Dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="7667.88,-89.75 7667.88,-152 8087.38,-152 8087.38,-89.75 7667.88,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="7839.38" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">FileRunRegistry</text>
 <polyline fill="none" stroke="#8b7355" points="7667.88,-131.25 8087.38,-131.25"/>
@@ -729,7 +729,7 @@
 <!-- drunc.fsm._protocols.InitConfigurationProtocol -->
 <g id="node34" class="node">
 <title>drunc.fsm._protocols.InitConfigurationProtocol</title>
-<g id="a_node34"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L17" xlink:title="{InitConfigurationProtocol|parameters : Iterable[ParameterProtocol]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node34"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L17" xlink:title="{InitConfigurationProtocol|parameters : Iterable[ParameterProtocol]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="13323.5,-89.75 13323.5,-152 13539.75,-152 13539.75,-89.75 13323.5,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="13371.25" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">InitConfigurationProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="13323.5,-131.25 13539.75,-131.25"/>
@@ -742,7 +742,7 @@
 <!-- drunc.fsm.exceptions.InvalidAction -->
 <g id="node35" class="node">
 <title>drunc.fsm.exceptions.InvalidAction</title>
-<g id="a_node35"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L86" xlink:title="{InvalidAction|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node35"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L86" xlink:title="{InvalidAction|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="3281.75,-89.75 3281.75,-152 3361.5,-152 3361.5,-89.75 3281.75,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="3289.75" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">InvalidAction</text>
 <polyline fill="none" stroke="#8b7355" points="3281.75,-131.25 3361.5,-131.25"/>
@@ -761,7 +761,7 @@
 <!-- drunc.fsm.exceptions.InvalidActionMethod -->
 <g id="node36" class="node">
 <title>drunc.fsm.exceptions.InvalidActionMethod</title>
-<g id="a_node36"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L96" xlink:title="{InvalidActionMethod|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node36"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L96" xlink:title="{InvalidActionMethod|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="3404.38,-89.75 3404.38,-152 3520.88,-152 3520.88,-89.75 3404.38,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="3412.38" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">InvalidActionMethod</text>
 <polyline fill="none" stroke="#8b7355" points="3404.38,-131.25 3520.88,-131.25"/>
@@ -780,7 +780,7 @@
 <!-- drunc.fsm.exceptions.InvalidDataReturnByFSMAction -->
 <g id="node37" class="node">
 <title>drunc.fsm.exceptions.InvalidDataReturnByFSMAction</title>
-<g id="a_node37"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L140" xlink:title="{InvalidDataReturnByFSMAction|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node37"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L140" xlink:title="{InvalidDataReturnByFSMAction|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="3563.5,-89.75 3563.5,-152 3731.75,-152 3731.75,-89.75 3563.5,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="3571.5" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">InvalidDataReturnByFSMAction</text>
 <polyline fill="none" stroke="#8b7355" points="3563.5,-131.25 3731.75,-131.25"/>
@@ -799,7 +799,7 @@
 <!-- drunc.fsm.exceptions.InvalidRunType -->
 <g id="node38" class="node">
 <title>drunc.fsm.exceptions.InvalidRunType</title>
-<g id="a_node38"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L174" xlink:title="{InvalidRunType|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node38"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L174" xlink:title="{InvalidRunType|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="3774.5,-100.12 3774.5,-141.62 3864.75,-141.62 3864.75,-100.12 3774.5,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="3782.5" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">InvalidRunType</text>
 <polyline fill="none" stroke="#8b7355" points="3774.5,-120.88 3864.75,-120.88"/>
@@ -817,7 +817,7 @@
 <!-- drunc.fsm.exceptions.InvalidTransition -->
 <g id="node39" class="node">
 <title>drunc.fsm.exceptions.InvalidTransition</title>
-<g id="a_node39"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L22" xlink:title="{InvalidTransition|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node39"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L22" xlink:title="{InvalidTransition|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="3907.5,-89.75 3907.5,-152 4003.75,-152 4003.75,-89.75 3907.5,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="3915.5" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">InvalidTransition</text>
 <polyline fill="none" stroke="#8b7355" points="3907.5,-131.25 4003.75,-131.25"/>
@@ -836,7 +836,7 @@
 <!-- drunc.fsm.actions.timing.master_send_fl_command.MasterSendFLCommand -->
 <g id="node40" class="node">
 <title>drunc.fsm.actions.timing.master_send_fl_command.MasterSendFLCommand</title>
-<g id="a_node40"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/timing/master_send_fl_command.py#L5" xlink:title="{MasterSendFLCommand|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_master_send_fl_command(_input_data: dict[str, object], _context: ContextProtocol, fl_cmd_id: int, channel: int, number_of_commands_to_send: int): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node40"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/timing/master_send_fl_command.py#L5" xlink:title="{MasterSendFLCommand|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_master_send_fl_command(_input_data: dict[str, object], _context: ContextProtocol, fl_cmd_id: int, channel: int, number_of_commands_to_send: int): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="8130.38,-100.12 8130.38,-141.62 8966.88,-141.62 8966.88,-100.12 8130.38,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="8489" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">MasterSendFLCommand</text>
 <polyline fill="none" stroke="#8b7355" points="8130.38,-120.88 8966.88,-120.88"/>
@@ -854,7 +854,7 @@
 <!-- drunc.fsm.exceptions.MethodSignatureMissingAnnotation -->
 <g id="node41" class="node">
 <title>drunc.fsm.exceptions.MethodSignatureMissingAnnotation</title>
-<g id="a_node41"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L104" xlink:title="{MethodSignatureMissingAnnotation|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node41"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L104" xlink:title="{MethodSignatureMissingAnnotation|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4046.62,-89.75 4046.62,-152 4236.62,-152 4236.62,-89.75 4046.62,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="4054.62" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">MethodSignatureMissingAnnotation</text>
 <polyline fill="none" stroke="#8b7355" points="4046.62,-131.25 4236.62,-131.25"/>
@@ -873,7 +873,7 @@
 <!-- drunc.fsm.exceptions.MissingArgument -->
 <g id="node42" class="node">
 <title>drunc.fsm.exceptions.MissingArgument</title>
-<g id="a_node42"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L46" xlink:title="{MissingArgument|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node42"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L46" xlink:title="{MissingArgument|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4279.88,-89.75 4279.88,-152 4381.38,-152 4381.38,-89.75 4279.88,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="4287.88" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">MissingArgument</text>
 <polyline fill="none" stroke="#8b7355" points="4279.88,-131.25 4381.38,-131.25"/>
@@ -892,7 +892,7 @@
 <!-- drunc.fsm.exceptions.MissingArgumentValue -->
 <g id="node43" class="node">
 <title>drunc.fsm.exceptions.MissingArgumentValue</title>
-<g id="a_node43"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L54" xlink:title="{MissingArgumentValue|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node43"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L54" xlink:title="{MissingArgumentValue|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4424.38,-89.75 4424.38,-152 4552.88,-152 4552.88,-89.75 4424.38,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="4432.38" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">MissingArgumentValue</text>
 <polyline fill="none" stroke="#8b7355" points="4424.38,-131.25 4552.88,-131.25"/>
@@ -911,7 +911,7 @@
 <!-- drunc.fsm.exceptions.NoTransitionOfName -->
 <g id="node44" class="node">
 <title>drunc.fsm.exceptions.NoTransitionOfName</title>
-<g id="a_node44"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L8" xlink:title="{NoTransitionOfName|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node44"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L8" xlink:title="{NoTransitionOfName|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4596,-89.75 4596,-152 4713.25,-152 4713.25,-89.75 4596,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="4604" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">NoTransitionOfName</text>
 <polyline fill="none" stroke="#8b7355" points="4596,-131.25 4713.25,-131.25"/>
@@ -930,7 +930,7 @@
 <!-- drunc.fsm._protocols.ParameterProtocol -->
 <g id="node46" class="node">
 <title>drunc.fsm._protocols.ParameterProtocol</title>
-<g id="a_node46"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L12" xlink:title="{ParameterProtocol|name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;value : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node46"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L12" xlink:title="{ParameterProtocol|name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;value : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="13582.62,-83.38 13582.62,-158.38 13688.62,-158.38 13688.62,-83.38 13582.62,-83.38"/>
 <text xml:space="preserve" text-anchor="start" x="13590.62" y="-144.88" font-family="Helvetica,sans-Serif" font-size="10.00">ParameterProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="13582.62,-137.62 13688.62,-137.62"/>
@@ -951,7 +951,7 @@
 <!-- drunc.fsm._protocols.RuntimeConfigurationProtocol -->
 <g id="node48" class="node">
 <title>drunc.fsm._protocols.RuntimeConfigurationProtocol</title>
-<g id="a_node48"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L41" xlink:title="{RuntimeConfigurationProtocol|initial_data : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;oks_key&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node48"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L41" xlink:title="{RuntimeConfigurationProtocol|initial_data : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;oks_key&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1646.5,-345 1646.5,-420 1808.75,-420 1808.75,-345 1646.5,-345"/>
 <text xml:space="preserve" text-anchor="start" x="1654.5" y="-406.5" font-family="Helvetica,sans-Serif" font-size="10.00">RuntimeConfigurationProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="1646.5,-399.25 1808.75,-399.25"/>
@@ -972,7 +972,7 @@
 <!-- drunc.fsm._protocols.SSHCommandProtocol -->
 <g id="node49" class="node">
 <title>drunc.fsm._protocols.SSHCommandProtocol</title>
-<g id="a_node49"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L66" xlink:title="{SSHCommandProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node49"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L66" xlink:title="{SSHCommandProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="13731.88,-100.12 13731.88,-141.62 13857.38,-141.62 13857.38,-100.12 13731.88,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="13739.88" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">SSHCommandProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="13731.88,-120.88 13857.38,-120.88"/>
@@ -984,7 +984,7 @@
 <!-- drunc.fsm._protocols.SessionDalProtocol -->
 <g id="node50" class="node">
 <title>drunc.fsm._protocols.SessionDalProtocol</title>
-<g id="a_node50"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L61" xlink:title="{SessionDalProtocol|rte_script : Optional[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;segment : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node50"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L61" xlink:title="{SessionDalProtocol|rte_script : Optional[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;segment : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="13900.5,-83.38 13900.5,-158.38 14032.75,-158.38 14032.75,-83.38 13900.5,-83.38"/>
 <text xml:space="preserve" text-anchor="start" x="13919.75" y="-144.88" font-family="Helvetica,sans-Serif" font-size="10.00">SessionDalProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="13900.5,-137.62 14032.75,-137.62"/>
@@ -998,7 +998,7 @@
 <!-- drunc.fsm._protocols.ShErrorProtocol -->
 <g id="node51" class="node">
 <title>drunc.fsm._protocols.ShErrorProtocol</title>
-<g id="a_node51"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/_protocols.py#L70" xlink:title="{ShErrorProtocol|stderr : bytes&lt;br ALIGN=&quot;LEFT&quot;/&gt;stdout : bytes&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node51"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/_protocols.py#L70" xlink:title="{ShErrorProtocol|stderr : bytes&lt;br ALIGN=&quot;LEFT&quot;/&gt;stdout : bytes&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="14076.12,-83.38 14076.12,-158.38 14167.12,-158.38 14167.12,-83.38 14076.12,-83.38"/>
 <text xml:space="preserve" text-anchor="start" x="14084.12" y="-144.88" font-family="Helvetica,sans-Serif" font-size="10.00">ShErrorProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="14076.12,-137.62 14167.12,-137.62"/>
@@ -1012,7 +1012,7 @@
 <!-- drunc.fsm.actions.some_test_action.SomeTestAction -->
 <g id="node52" class="node">
 <title>drunc.fsm.actions.some_test_action.SomeTestAction</title>
-<g id="a_node52"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/some_test_action.py#L12" xlink:title="{SomeTestAction|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_conf(_input_data: dict[str, object], _context: ContextProtocol, some_int: int, some_str: str, some_float: float): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node52"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/some_test_action.py#L12" xlink:title="{SomeTestAction|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_conf(_input_data: dict[str, object], _context: ContextProtocol, some_int: int, some_str: str, some_float: float): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="9009.5,-100.12 9009.5,-141.62 9651.75,-141.62 9651.75,-100.12 9009.5,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="9291.62" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">SomeTestAction</text>
 <polyline fill="none" stroke="#8b7355" points="9009.5,-120.88 9651.75,-120.88"/>
@@ -1030,7 +1030,7 @@
 <!-- drunc.fsm.actions.thread_pinning.ThreadPinning -->
 <g id="node53" class="node">
 <title>drunc.fsm.actions.thread_pinning.ThreadPinning</title>
-<g id="a_node53"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/thread_pinning.py#L16" xlink:title="{ThreadPinning|conf_dict&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pin_thread(thread_pinning_file: str, configuration: str, session: str): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_conf(_input_data: dict[str, object], _context: ContextProtocol): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_start(_input_data: dict[str, object], _context: ContextProtocol): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;pre_conf(_input_data: dict[str, object], _context: ContextProtocol): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node53"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/thread_pinning.py#L16" xlink:title="{ThreadPinning|conf_dict&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pin_thread(thread_pinning_file: str, configuration: str, session: str): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_conf(_input_data: dict[str, object], _context: ContextProtocol): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;post_start(_input_data: dict[str, object], _context: ContextProtocol): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;pre_conf(_input_data: dict[str, object], _context: ContextProtocol): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="9694.75,-64.25 9694.75,-177.5 10116.5,-177.5 10116.5,-64.25 9694.75,-64.25"/>
 <text xml:space="preserve" text-anchor="start" x="9870.75" y="-164" font-family="Helvetica,sans-Serif" font-size="10.00">ThreadPinning</text>
 <polyline fill="none" stroke="#8b7355" points="9694.75,-156.75 10116.5,-156.75"/>
@@ -1053,7 +1053,7 @@
 <!-- drunc.fsm.exceptions.ThreadPinningFailed -->
 <g id="node54" class="node">
 <title>drunc.fsm.exceptions.ThreadPinningFailed</title>
-<g id="a_node54"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L148" xlink:title="{ThreadPinningFailed|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node54"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L148" xlink:title="{ThreadPinningFailed|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4756.5,-89.75 4756.5,-152 4870.75,-152 4870.75,-89.75 4756.5,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="4764.5" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">ThreadPinningFailed</text>
 <polyline fill="none" stroke="#8b7355" points="4756.5,-131.25 4870.75,-131.25"/>
@@ -1086,7 +1086,7 @@
 <!-- drunc.fsm.exceptions.TransitionDataOfIncorrectFormat -->
 <g id="node56" class="node">
 <title>drunc.fsm.exceptions.TransitionDataOfIncorrectFormat</title>
-<g id="a_node56"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L110" xlink:title="{TransitionDataOfIncorrectFormat|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node56"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L110" xlink:title="{TransitionDataOfIncorrectFormat|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4914.12,-89.75 4914.12,-152 5089.12,-152 5089.12,-89.75 4914.12,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="4922.12" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">TransitionDataOfIncorrectFormat</text>
 <polyline fill="none" stroke="#8b7355" points="4914.12,-131.25 5089.12,-131.25"/>
@@ -1105,7 +1105,7 @@
 <!-- drunc.fsm.actions.trigger_rate_specifier.TriggerRateSpecifier -->
 <g id="node57" class="node">
 <title>drunc.fsm.actions.trigger_rate_specifier.TriggerRateSpecifier</title>
-<g id="a_node57"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/trigger_rate_specifier.py#L5" xlink:title="{TriggerRateSpecifier|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_change_rate(_input_data: dict[str, object], _context: ContextProtocol, trigger_rate: float): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node57"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/trigger_rate_specifier.py#L5" xlink:title="{TriggerRateSpecifier|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_change_rate(_input_data: dict[str, object], _context: ContextProtocol, trigger_rate: float): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="10159.25,-100.12 10159.25,-141.62 10704,-141.62 10704,-100.12 10159.25,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="10382.88" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">TriggerRateSpecifier</text>
 <polyline fill="none" stroke="#8b7355" points="10159.25,-120.88 10704,-120.88"/>
@@ -1123,7 +1123,7 @@
 <!-- drunc.fsm.exceptions.UnhandledArgumentType -->
 <g id="node58" class="node">
 <title>drunc.fsm.exceptions.UnhandledArgumentType</title>
-<g id="a_node58"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L70" xlink:title="{UnhandledArgumentType|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node58"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L70" xlink:title="{UnhandledArgumentType|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="5132.12,-89.75 5132.12,-152 5271.12,-152 5271.12,-89.75 5132.12,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="5140.12" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">UnhandledArgumentType</text>
 <polyline fill="none" stroke="#8b7355" points="5132.12,-131.25 5271.12,-131.25"/>
@@ -1142,7 +1142,7 @@
 <!-- drunc.fsm.exceptions.UnknownAction -->
 <g id="node59" class="node">
 <title>drunc.fsm.exceptions.UnknownAction</title>
-<g id="a_node59"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L38" xlink:title="{UnknownAction|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node59"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L38" xlink:title="{UnknownAction|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="5314.38,-89.75 5314.38,-152 5406.88,-152 5406.88,-89.75 5314.38,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="5322.38" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">UnknownAction</text>
 <polyline fill="none" stroke="#8b7355" points="5314.38,-131.25 5406.88,-131.25"/>
@@ -1161,7 +1161,7 @@
 <!-- drunc.fsm.exceptions.UnknownArgument -->
 <g id="node60" class="node">
 <title>drunc.fsm.exceptions.UnknownArgument</title>
-<g id="a_node60"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L76" xlink:title="{UnknownArgument|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node60"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L76" xlink:title="{UnknownArgument|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="5449.75,-89.75 5449.75,-152 5559.5,-152 5559.5,-89.75 5449.75,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="5457.75" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">UnknownArgument</text>
 <polyline fill="none" stroke="#8b7355" points="5449.75,-131.25 5559.5,-131.25"/>
@@ -1180,7 +1180,7 @@
 <!-- drunc.fsm.exceptions.UnregisteredTransition -->
 <g id="node61" class="node">
 <title>drunc.fsm.exceptions.UnregisteredTransition</title>
-<g id="a_node61"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/exceptions.py#L30" xlink:title="{UnregisteredTransition|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node61"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L30" xlink:title="{UnregisteredTransition|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="5602.5,-89.75 5602.5,-152 5728.75,-152 5728.75,-89.75 5602.5,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="5610.5" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">UnregisteredTransition</text>
 <polyline fill="none" stroke="#8b7355" points="5602.5,-131.25 5728.75,-131.25"/>
@@ -1199,7 +1199,7 @@
 <!-- drunc.fsm.actions.user_provided_run_number.UserProvidedRunNumber -->
 <g id="node62" class="node">
 <title>drunc.fsm.actions.user_provided_run_number.UserProvidedRunNumber</title>
-<g id="a_node62"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/user_provided_run_number.py#L8" xlink:title="{UserProvidedRunNumber|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_start(_input_data: dict[str, object], _context: object, run_number: int, run_type: Optional[str], disable_data_storage: bool, trigger_rate: Optional[float]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node62"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/user_provided_run_number.py#L8" xlink:title="{UserProvidedRunNumber|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_start(_input_data: dict[str, object], _context: object, run_number: int, run_type: Optional[str], disable_data_storage: bool, trigger_rate: Optional[float]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="10747.25,-100.12 10747.25,-141.62 11592,-141.62 11592,-100.12 10747.25,-100.12"/>
 <text xml:space="preserve" text-anchor="start" x="11108.12" y="-128.12" font-family="Helvetica,sans-Serif" font-size="10.00">UserProvidedRunNumber</text>
 <polyline fill="none" stroke="#8b7355" points="10747.25,-120.88 11592,-120.88"/>
@@ -1217,7 +1217,7 @@
 <!-- drunc.fsm.actions.usvc_provided_run_number.UsvcProvidedRunNumber -->
 <g id="node63" class="node">
 <title>drunc.fsm.actions.usvc_provided_run_number.UsvcProvidedRunNumber</title>
-<g id="a_node63"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/usvc_provided_run_number.py#L13" xlink:title="{UsvcProvidedRunNumber|API_PSWD&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_SOCKET&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_USER&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;run&lt;br ALIGN=&quot;LEFT&quot;/&gt;timeout : float&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_start(_input_data: dict[str, object], _context: ContextProtocol, run_type: str, disable_data_storage: bool, trigger_rate: Optional[float]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node63"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/usvc_provided_run_number.py#L13" xlink:title="{UsvcProvidedRunNumber|API_PSWD&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_SOCKET&lt;br ALIGN=&quot;LEFT&quot;/&gt;API_USER&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;run&lt;br ALIGN=&quot;LEFT&quot;/&gt;timeout : float&lt;br ALIGN=&quot;LEFT&quot;/&gt;|pre_start(_input_data: dict[str, object], _context: ContextProtocol, run_type: str, disable_data_storage: bool, trigger_rate: Optional[float]): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="11635.25,-57.88 11635.25,-183.88 12396,-183.88 12396,-57.88 11635.25,-57.88"/>
 <text xml:space="preserve" text-anchor="start" x="11953.38" y="-170.38" font-family="Helvetica,sans-Serif" font-size="10.00">UsvcProvidedRunNumber</text>
 <polyline fill="none" stroke="#8b7355" points="11635.25,-163.12 12396,-163.12"/>
@@ -1241,7 +1241,7 @@
 <!-- drunc.fsm.actions.some_test_action.an_enum -->
 <g id="node64" class="node">
 <title>drunc.fsm.actions.some_test_action.an_enum</title>
-<g id="a_node64"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/fsm/actions/some_test_action.py#L7" xlink:title="{an_enum|name&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node64"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/actions/some_test_action.py#L7" xlink:title="{an_enum|name&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="14210.12,-89.75 14210.12,-152 14271.12,-152 14271.12,-89.75 14210.12,-89.75"/>
 <text xml:space="preserve" text-anchor="start" x="14218.12" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">an_enum</text>
 <polyline fill="none" stroke="#8b7355" points="14210.12,-131.25 14271.12,-131.25"/>

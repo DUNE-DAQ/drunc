@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -4216,14 +4216,14 @@
   
   
     <li class="md-nav__item">
-      <a href="Code-Reference/processes/process_metadata/" class="md-nav__link">
+      <a href="Code-Reference/processes/process_lifetime_manager/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    process_metadata
+    process_lifetime_manager
   
 
     
@@ -4244,14 +4244,14 @@
   
   
     <li class="md-nav__item">
-      <a href="Code-Reference/processes/ssh_process_lifetime_manager/" class="md-nav__link">
+      <a href="Code-Reference/processes/process_metadata/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ssh_process_lifetime_manager
+    process_metadata
   
 
     
@@ -5931,6 +5931,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-documentation/Operation/ASCII-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASCII logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -8161,8 +8189,17 @@
 * <a href="https://dune-daq-sw.readthedocs.io/en/latest/packages/drunc/Controller-interface">Controller endpoint description</a>
 * <a href="graph/">Graph</a> (interactive UML class/package diagrams)</p>
 <p>There is more developer information in the <a href="https://github.com/DUNE-DAQ/drunc/wiki">drunc wiki</a>.</p>
+<h2 id="pull-request-workflow">Pull request workflow</h2>
+<ol>
+<li>New or reopened PRs are automatically converted to draft. Complete the developer checklist before marking the PR <strong>Ready for review</strong>.</li>
+<li>Changed files determine the PR labels. When the PR is ready, the workflow requests all matching reviewers except the author and posts a review tracker with a reviewer checklist.</li>
+<li>Reviewers tick the checklist in the bot's tracker comment. Once complete, post <code>/checklist-complete</code> in a new PR comment to rerun the checklist check. Existing review requests and checklist ticks are preserved on routing reruns.
+   The workflow acknowledges the command with an eyes reaction, then adds thumbs up if the retry script exits successfully (including skipped retries), or thumbs down if it fails. These reactions report the retry script's outcome, not the rerun checklist's result.</li>
+<li>An approval triggers a one-time comment with the final steps to follow before merging.</li>
+</ol>
 <h1 id="release-notes">Release notes</h1>
 <p>... are <a href="https://dune-daq-sw.readthedocs.io/en/latest/packages/drunc/Release-notes">here</a></p>
+<!--nav-->
 
 
 
@@ -8215,7 +8252,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": [], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="javascripts/svg-viewer.js"></script>
       

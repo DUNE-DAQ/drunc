@@ -12,7 +12,7 @@
 <!-- drunc.authoriser -->
 <g id="node1" class="node">
 <title>drunc.authoriser</title>
-<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/authoriser/__init__.py" xlink:title="drunc.authoriser" target="_blank">
+<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/authoriser/__init__.py" xlink:title="drunc.authoriser" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="95.5,-36 0,-36 0,0 95.5,0 95.5,-36"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.authoriser</text>
 </a>
@@ -21,7 +21,7 @@
 <!-- drunc.authoriser.configuration -->
 <g id="node2" class="node">
 <title>drunc.authoriser.configuration</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/authoriser/configuration.py" xlink:title="drunc.authoriser.configuration" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/authoriser/configuration.py" xlink:title="drunc.authoriser.configuration" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="314.5,-137 153,-137 153,-101 314.5,-101 314.5,-137"/>
 <text xml:space="preserve" text-anchor="start" x="161" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.authoriser.configuration</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- drunc.authoriser.decorators -->
 <g id="node3" class="node">
 <title>drunc.authoriser.decorators</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/authoriser/decorators.py" xlink:title="drunc.authoriser.decorators" target="_blank">
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/authoriser/decorators.py" xlink:title="drunc.authoriser.decorators" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="521.5,-36 372,-36 372,0 521.5,0 521.5,-36"/>
 <text xml:space="preserve" text-anchor="start" x="380" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.authoriser.decorators</text>
 </a>
@@ -39,7 +39,7 @@
 <!-- drunc.authoriser.dummy_authoriser -->
 <g id="node4" class="node">
 <title>drunc.authoriser.dummy_authoriser</title>
-<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/authoriser/dummy_authoriser.py" xlink:title="drunc.authoriser.dummy_authoriser" target="_blank">
+<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/authoriser/dummy_authoriser.py" xlink:title="drunc.authoriser.dummy_authoriser" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="328.75,-36 138.75,-36 138.75,0 328.75,0 328.75,-36"/>
 <text xml:space="preserve" text-anchor="start" x="146.75" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.authoriser.dummy_authoriser</text>
 </a>
@@ -54,7 +54,7 @@
 <!-- drunc.authoriser.exceptions -->
 <g id="node5" class="node">
 <title>drunc.authoriser.exceptions</title>
-<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/authoriser/exceptions.py" xlink:title="drunc.authoriser.exceptions" target="_blank">
+<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/authoriser/exceptions.py" xlink:title="drunc.authoriser.exceptions" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="715.25,-36 564.25,-36 564.25,0 715.25,0 715.25,-36"/>
 <text xml:space="preserve" text-anchor="start" x="572.25" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.authoriser.exceptions</text>
 </a>

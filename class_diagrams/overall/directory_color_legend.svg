@@ -36,12 +36,12 @@
 <polygon fill="#f7c6a3" stroke="none" points="0,-250 0,-281.25 158.75,-281.25 158.75,-250 0,-250"/>
 <polygon fill="none" stroke="black" points="0,-250 0,-281.25 158.75,-281.25 158.75,-250 0,-250"/>
 <text xml:space="preserve" text-anchor="start" x="18.25" y="-260.95" font-family="Times,serif" font-size="14.00">session_manager</text>
-<polygon fill="#d0d0d0" stroke="none" points="0,-218.75 0,-250 158.75,-250 158.75,-218.75 0,-218.75"/>
+<polygon fill="#d7c6ff" stroke="none" points="0,-218.75 0,-250 158.75,-250 158.75,-218.75 0,-218.75"/>
 <polygon fill="none" stroke="black" points="0,-218.75 0,-250 158.75,-250 158.75,-218.75 0,-218.75"/>
-<text xml:space="preserve" text-anchor="start" x="14.12" y="-229.7" font-family="Times,serif" font-size="14.00">grpc_testing_tools</text>
-<polygon fill="#d7c6ff" stroke="none" points="0,-187.5 0,-218.75 158.75,-218.75 158.75,-187.5 0,-187.5"/>
+<text xml:space="preserve" text-anchor="start" x="41.12" y="-229.7" font-family="Times,serif" font-size="14.00">exceptions</text>
+<polygon fill="#d0d0d0" stroke="none" points="0,-187.5 0,-218.75 158.75,-218.75 158.75,-187.5 0,-187.5"/>
 <polygon fill="none" stroke="black" points="0,-187.5 0,-218.75 158.75,-218.75 158.75,-187.5 0,-187.5"/>
-<text xml:space="preserve" text-anchor="start" x="41.12" y="-198.45" font-family="Times,serif" font-size="14.00">exceptions</text>
+<text xml:space="preserve" text-anchor="start" x="14.12" y="-198.45" font-family="Times,serif" font-size="14.00">grpc_testing_tools</text>
 <polygon fill="#c7e9b0" stroke="none" points="0,-156.25 0,-187.5 158.75,-187.5 158.75,-156.25 0,-156.25"/>
 <polygon fill="none" stroke="black" points="0,-156.25 0,-187.5 158.75,-187.5 158.75,-156.25 0,-156.25"/>
 <text xml:space="preserve" text-anchor="start" x="25.38" y="-167.2" font-family="Times,serif" font-size="14.00">k8s_exceptions</text>

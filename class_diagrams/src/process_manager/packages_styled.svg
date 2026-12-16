@@ -12,7 +12,7 @@
 <!-- drunc.process_manager -->
 <g id="node1" class="node">
 <title>drunc.process_manager</title>
-<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/__init__.py" xlink:title="drunc.process_manager" target="_blank">
+<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/__init__.py" xlink:title="drunc.process_manager" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="232,-36 99.75,-36 99.75,0 232,0 232,-36"/>
 <text xml:space="preserve" text-anchor="start" x="107.75" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager</text>
 </a>
@@ -21,7 +21,7 @@
 <!-- drunc.process_manager.configuration -->
 <g id="node2" class="node">
 <title>drunc.process_manager.configuration</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/configuration.py" xlink:title="drunc.process_manager.configuration" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/configuration.py" xlink:title="drunc.process_manager.configuration" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1260,-541 1061.75,-541 1061.75,-505 1260,-505 1260,-541"/>
 <text xml:space="preserve" text-anchor="start" x="1069.75" y="-519.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.configuration</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- drunc.process_manager.exceptions -->
 <g id="node3" class="node">
 <title>drunc.process_manager.exceptions</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/exceptions.py" xlink:title="drunc.process_manager.exceptions" target="_blank">
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/exceptions.py" xlink:title="drunc.process_manager.exceptions" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1277.75,-743 1090,-743 1090,-707 1277.75,-707 1277.75,-743"/>
 <text xml:space="preserve" text-anchor="start" x="1098" y="-721.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.exceptions</text>
 </a>
@@ -45,7 +45,7 @@
 <!-- drunc.process_manager.process_manager_json_conf -->
 <g id="node15" class="node">
 <title>drunc.process_manager.process_manager_json_conf</title>
-<g id="a_node15"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/process_manager_json_conf.py" xlink:title="drunc.process_manager.process_manager_json_conf" target="_blank">
+<g id="a_node15"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/process_manager_json_conf.py" xlink:title="drunc.process_manager.process_manager_json_conf" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1490.12,-642 1217.62,-642 1217.62,-606 1490.12,-606 1490.12,-642"/>
 <text xml:space="preserve" text-anchor="start" x="1225.62" y="-620.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.process_manager_json_conf</text>
 </a>
@@ -60,7 +60,7 @@
 <!-- drunc.process_manager.interface -->
 <g id="node4" class="node">
 <title>drunc.process_manager.interface</title>
-<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/interface/__init__.py" xlink:title="drunc.process_manager.interface" target="_blank">
+<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/interface/__init__.py" xlink:title="drunc.process_manager.interface" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="699.88,-36 521.88,-36 521.88,0 699.88,0 699.88,-36"/>
 <text xml:space="preserve" text-anchor="start" x="529.88" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.interface</text>
 </a>
@@ -69,7 +69,7 @@
 <!-- drunc.process_manager.interface.cli_argument -->
 <g id="node5" class="node">
 <title>drunc.process_manager.interface.cli_argument</title>
-<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/interface/cli_argument.py" xlink:title="drunc.process_manager.interface.cli_argument" target="_blank">
+<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/interface/cli_argument.py" xlink:title="drunc.process_manager.interface.cli_argument" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="592.25,-238 347.5,-238 347.5,-202 592.25,-202 592.25,-238"/>
 <text xml:space="preserve" text-anchor="start" x="355.5" y="-216.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.interface.cli_argument</text>
 </a>
@@ -78,7 +78,7 @@
 <!-- drunc.process_manager.utils -->
 <g id="node20" class="node">
 <title>drunc.process_manager.utils</title>
-<g id="a_node20"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/utils.py" xlink:title="drunc.process_manager.utils" target="_blank">
+<g id="a_node20"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/utils.py" xlink:title="drunc.process_manager.utils" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="778.62,-440 623.12,-440 623.12,-404 778.62,-404 778.62,-440"/>
 <text xml:space="preserve" text-anchor="start" x="631.12" y="-418.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.utils</text>
 </a>
@@ -93,7 +93,7 @@
 <!-- drunc.process_manager.interface.commands -->
 <g id="node6" class="node">
 <title>drunc.process_manager.interface.commands</title>
-<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/interface/commands.py" xlink:title="drunc.process_manager.interface.commands" target="_blank">
+<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/interface/commands.py" xlink:title="drunc.process_manager.interface.commands" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="494.38,-137 259.38,-137 259.38,-101 494.38,-101 494.38,-137"/>
 <text xml:space="preserve" text-anchor="start" x="267.38" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.interface.commands</text>
 </a>
@@ -108,7 +108,7 @@
 <!-- drunc.process_manager.interface.context -->
 <g id="node7" class="node">
 <title>drunc.process_manager.interface.context</title>
-<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/interface/context.py" xlink:title="drunc.process_manager.interface.context" target="_blank">
+<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/interface/context.py" xlink:title="drunc.process_manager.interface.context" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="217.75,-238 0,-238 0,-202 217.75,-202 217.75,-238"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-216.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.interface.context</text>
 </a>
@@ -123,7 +123,7 @@
 <!-- drunc.process_manager.process_manager_driver -->
 <g id="node14" class="node">
 <title>drunc.process_manager.process_manager_driver</title>
-<g id="a_node14"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/process_manager_driver.py" xlink:title="drunc.process_manager.process_manager_driver" target="_blank">
+<g id="a_node14"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/process_manager_driver.py" xlink:title="drunc.process_manager.process_manager_driver" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="434.12,-339 179.62,-339 179.62,-303 434.12,-303 434.12,-339"/>
 <text xml:space="preserve" text-anchor="start" x="187.62" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.process_manager_driver</text>
 </a>
@@ -150,7 +150,7 @@
 <!-- drunc.process_manager.interface.process_manager -->
 <g id="node8" class="node">
 <title>drunc.process_manager.interface.process_manager</title>
-<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/interface/process_manager.py" xlink:title="drunc.process_manager.interface.process_manager" target="_blank">
+<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/interface/process_manager.py" xlink:title="drunc.process_manager.interface.process_manager" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1051.5,-137 784.25,-137 784.25,-101 1051.5,-101 1051.5,-137"/>
 <text xml:space="preserve" text-anchor="start" x="792.25" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.interface.process_manager</text>
 </a>
@@ -165,7 +165,7 @@
 <!-- drunc.process_manager.process_manager -->
 <g id="node13" class="node">
 <title>drunc.process_manager.process_manager</title>
-<g id="a_node13"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/process_manager.py" xlink:title="drunc.process_manager.process_manager" target="_blank">
+<g id="a_node13"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/process_manager.py" xlink:title="drunc.process_manager.process_manager" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1491.25,-238 1270.5,-238 1270.5,-202 1491.25,-202 1491.25,-238"/>
 <text xml:space="preserve" text-anchor="start" x="1278.5" y="-216.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.process_manager</text>
 </a>
@@ -186,7 +186,7 @@
 <!-- drunc.process_manager.interface.shell -->
 <g id="node9" class="node">
 <title>drunc.process_manager.interface.shell</title>
-<g id="a_node9"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/interface/shell.py" xlink:title="drunc.process_manager.interface.shell" target="_blank">
+<g id="a_node9"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/interface/shell.py" xlink:title="drunc.process_manager.interface.shell" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="479,-36 274.75,-36 274.75,0 479,0 479,-36"/>
 <text xml:space="preserve" text-anchor="start" x="282.75" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.interface.shell</text>
 </a>
@@ -201,7 +201,7 @@
 <!-- drunc.process_manager.k8s_process_manager -->
 <g id="node10" class="node">
 <title>drunc.process_manager.k8s_process_manager</title>
-<g id="a_node10"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/k8s_process_manager.py" xlink:title="drunc.process_manager.k8s_process_manager" target="_blank">
+<g id="a_node10"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/k8s_process_manager.py" xlink:title="drunc.process_manager.k8s_process_manager" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1502.5,-137 1259.25,-137 1259.25,-101 1502.5,-101 1502.5,-137"/>
 <text xml:space="preserve" text-anchor="start" x="1267.25" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.k8s_process_manager</text>
 </a>
@@ -216,7 +216,7 @@
 <!-- drunc.process_manager.k8s_process_manager_settings -->
 <g id="node11" class="node">
 <title>drunc.process_manager.k8s_process_manager_settings</title>
-<g id="a_node11"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/k8s_process_manager_settings.py" xlink:title="drunc.process_manager.k8s_process_manager_settings" target="_blank">
+<g id="a_node11"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/k8s_process_manager_settings.py" xlink:title="drunc.process_manager.k8s_process_manager_settings" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2041.62,-743 1754.12,-743 1754.12,-707 2041.62,-707 2041.62,-743"/>
 <text xml:space="preserve" text-anchor="start" x="1762.12" y="-721.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.k8s_process_manager_settings</text>
 </a>
@@ -243,7 +243,7 @@
 <!-- drunc.process_manager.oks_parser -->
 <g id="node12" class="node">
 <title>drunc.process_manager.oks_parser</title>
-<g id="a_node12"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/oks_parser.py" xlink:title="drunc.process_manager.oks_parser" target="_blank">
+<g id="a_node12"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/oks_parser.py" xlink:title="drunc.process_manager.oks_parser" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="504.75,-440 317,-440 317,-404 504.75,-404 504.75,-440"/>
 <text xml:space="preserve" text-anchor="start" x="325" y="-418.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.oks_parser</text>
 </a>
@@ -270,7 +270,7 @@
 <!-- drunc.process_manager.ssh_process_manager_paramiko_client -->
 <g id="node17" class="node">
 <title>drunc.process_manager.ssh_process_manager_paramiko_client</title>
-<g id="a_node17"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/ssh_process_manager_paramiko_client.py" xlink:title="drunc.process_manager.ssh_process_manager_paramiko_client" target="_blank">
+<g id="a_node17"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/ssh_process_manager_paramiko_client.py" xlink:title="drunc.process_manager.ssh_process_manager_paramiko_client" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1709.75,-339 1384,-339 1384,-303 1709.75,-303 1709.75,-339"/>
 <text xml:space="preserve" text-anchor="start" x="1392" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.ssh_process_manager_paramiko_client</text>
 </a>
@@ -285,7 +285,7 @@
 <!-- drunc.process_manager.ssh_process_manager_shell -->
 <g id="node19" class="node">
 <title>drunc.process_manager.ssh_process_manager_shell</title>
-<g id="a_node19"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/ssh_process_manager_shell.py" xlink:title="drunc.process_manager.ssh_process_manager_shell" target="_blank">
+<g id="a_node19"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/ssh_process_manager_shell.py" xlink:title="drunc.process_manager.ssh_process_manager_shell" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1341.38,-339 1070.38,-339 1070.38,-303 1341.38,-303 1341.38,-339"/>
 <text xml:space="preserve" text-anchor="start" x="1078.38" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.ssh_process_manager_shell</text>
 </a>
@@ -324,7 +324,7 @@
 <!-- drunc.process_manager.ssh_process_manager_settings -->
 <g id="node18" class="node">
 <title>drunc.process_manager.ssh_process_manager_settings</title>
-<g id="a_node18"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/ssh_process_manager_settings.py" xlink:title="drunc.process_manager.ssh_process_manager_settings" target="_blank">
+<g id="a_node18"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/ssh_process_manager_settings.py" xlink:title="drunc.process_manager.ssh_process_manager_settings" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1668.25,-743 1381.5,-743 1381.5,-707 1668.25,-707 1668.25,-743"/>
 <text xml:space="preserve" text-anchor="start" x="1389.5" y="-721.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.ssh_process_manager_settings</text>
 </a>
@@ -339,7 +339,7 @@
 <!-- drunc.process_manager.ssh_process_manager -->
 <g id="node16" class="node">
 <title>drunc.process_manager.ssh_process_manager</title>
-<g id="a_node16"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/process_manager/ssh_process_manager.py" xlink:title="drunc.process_manager.ssh_process_manager" target="_blank">
+<g id="a_node16"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/process_manager/ssh_process_manager.py" xlink:title="drunc.process_manager.ssh_process_manager" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1668.12,-440 1425.62,-440 1425.62,-404 1668.12,-404 1668.12,-440"/>
 <text xml:space="preserve" text-anchor="start" x="1433.62" y="-418.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.process_manager.ssh_process_manager</text>
 </a>

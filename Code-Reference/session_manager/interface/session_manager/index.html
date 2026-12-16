@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -4210,14 +4210,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../processes/process_metadata/" class="md-nav__link">
+      <a href="../../../processes/process_lifetime_manager/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    process_metadata
+    process_lifetime_manager
   
 
     
@@ -4238,14 +4238,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../processes/ssh_process_lifetime_manager/" class="md-nav__link">
+      <a href="../../../processes/process_metadata/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ssh_process_lifetime_manager
+    process_metadata
   
 
     
@@ -6039,6 +6039,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../developer-documentation/Operation/ASCII-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASCII logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -8461,7 +8489,7 @@
 
 
 <h4 id="drunc.session_manager.interface.session_manager.session_manager_cli" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">session_manager_cli</span><span class="p">(</span><span class="n">log_level</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">session_manager_cli</span><span class="p">(</span><span class="n">log_level</span><span class="p">,</span> <span class="n">sm_port</span><span class="p">)</span></code>
 
 </h4>
 
@@ -8506,38 +8534,40 @@ and interact with drunc sessions.</p>
 <span class="normal"><a href="#drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-68">68</a></span>
 <span class="normal"><a href="#drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-69">69</a></span>
 <span class="normal"><a href="#drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-70">70</a></span>
-<span class="normal"><a href="#drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-71">71</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-40"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-40" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-40"></a><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">()</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-41"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-41" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-41"></a><span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-42"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-42" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-42"></a>    <span class="s2">"-l"</span><span class="p">,</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-43"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-43" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-43"></a>    <span class="s2">"--log-level"</span><span class="p">,</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-44"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-44" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-44"></a>    <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Choice</span><span class="p">(</span><span class="n">logging_log_levels</span><span class="p">,</span> <span class="n">case_sensitive</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-45"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-45" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-45"></a>    <span class="n">default</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-46"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-46" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-46"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Set the log level (default is 'INFO')."</span><span class="p">,</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-47"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-47" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-47"></a><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-48"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-48" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-48"></a><span class="k">def</span><span class="w"> </span><span class="nf">session_manager_cli</span><span class="p">(</span><span class="n">log_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-49"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-49" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-49"></a><span class="w">    </span><span class="sd">"""CLI interface for the Drunc session manager.</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-50"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-50" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-50"></a>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-51"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-51" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-51"></a><span class="sd">    This command starts the session manager service, which allows clients to manage</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-52"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-52" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-52"></a><span class="sd">    and interact with drunc sessions.</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-53"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-53" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-53"></a><span class="sd">    """</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-54"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-54" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-54"></a>    <span class="n">get_root_logger</span><span class="p">(</span><span class="n">log_level</span><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-55"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-55" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-55"></a>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-56"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-56" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-56"></a>    <span class="n">app_name</span> <span class="o">=</span> <span class="s2">"session_manager"</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-57"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-57" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-57"></a>    <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">app_name</span><span class="p">,</span> <span class="n">rich_handler</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-58"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-58" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-58"></a>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-59"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-59" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-59"></a>    <span class="c1"># Load the configuration for the session manager.</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-60"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-60" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-60"></a>    <span class="n">config</span> <span class="o">=</span> <span class="n">SessionManagerConfHandler</span><span class="o">.</span><span class="n">from_pyobject</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-61"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-61" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-61"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using '</span><span class="si">{</span><span class="n">config</span><span class="si">}</span><span class="s2">' as the SessionManager configuration."</span><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-62"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-62" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-62"></a>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-63"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-63" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-63"></a>    <span class="c1"># Load the session manager.</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-64"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-64" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-64"></a>    <span class="n">session_manager</span> <span class="o">=</span> <span class="n">SessionManager</span><span class="p">(</span><span class="s2">"session_manager"</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-65"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-65" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-65"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Creating session manager."</span><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-66"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-66" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-66"></a>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-67"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-67" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-67"></a>    <span class="k">try</span><span class="p">:</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-68"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-68" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-68"></a>        <span class="n">serve</span><span class="p">(</span><span class="n">session_manager</span><span class="p">,</span> <span class="s2">"0.0.0.0:50000"</span><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-69"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-69" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-69"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-70"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-70" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-70"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Error whilst serving the session manager."</span><span class="p">)</span>
-</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-71"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-71" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-71"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+<span class="normal"><a href="#drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-72">72</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-40"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-40" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-40"></a><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">()</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-41"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-41" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-41"></a><span class="nd">@click</span><span class="o">.</span><span class="n">argument</span><span class="p">(</span><span class="s2">"sm-port"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-42"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-42" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-42"></a><span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-43"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-43" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-43"></a>    <span class="s2">"-l"</span><span class="p">,</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-44"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-44" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-44"></a>    <span class="s2">"--log-level"</span><span class="p">,</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-45"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-45" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-45"></a>    <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Choice</span><span class="p">(</span><span class="n">logging_log_levels</span><span class="p">,</span> <span class="n">case_sensitive</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-46"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-46" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-46"></a>    <span class="n">default</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-47"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-47" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-47"></a>    <span class="n">help</span><span class="o">=</span><span class="s2">"Set the log level (default is 'INFO')."</span><span class="p">,</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-48"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-48" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-48"></a><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-49"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-49" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-49"></a><span class="k">def</span><span class="w"> </span><span class="nf">session_manager_cli</span><span class="p">(</span><span class="n">log_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sm_port</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-50"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-50" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-50"></a><span class="w">    </span><span class="sd">"""CLI interface for the Drunc session manager.</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-51"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-51" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-51"></a>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-52"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-52" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-52"></a><span class="sd">    This command starts the session manager service, which allows clients to manage</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-53"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-53" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-53"></a><span class="sd">    and interact with drunc sessions.</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-54"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-54" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-54"></a><span class="sd">    """</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-55"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-55" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-55"></a>    <span class="n">get_root_logger</span><span class="p">(</span><span class="n">log_level</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-56"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-56" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-56"></a>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-57"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-57" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-57"></a>    <span class="n">app_name</span> <span class="o">=</span> <span class="s2">"session_manager"</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-58"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-58" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-58"></a>    <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">app_name</span><span class="p">,</span> <span class="n">rich_handler</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-59"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-59" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-59"></a>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-60"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-60" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-60"></a>    <span class="c1"># Load the configuration for the session manager.</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-61"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-61" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-61"></a>    <span class="n">config</span> <span class="o">=</span> <span class="n">SessionManagerConfHandler</span><span class="o">.</span><span class="n">from_pyobject</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-62"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-62" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-62"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using '</span><span class="si">{</span><span class="n">config</span><span class="si">}</span><span class="s2">' as the SessionManager configuration."</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-63"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-63" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-63"></a>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-64"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-64" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-64"></a>    <span class="c1"># Load the session manager.</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-65"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-65" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-65"></a>    <span class="n">session_manager</span> <span class="o">=</span> <span class="n">SessionManager</span><span class="p">(</span><span class="s2">"session_manager"</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-66"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-66" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-66"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Creating session manager."</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-67"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-67" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-67"></a>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-68"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-68" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-68"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-69"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-69" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-69"></a>        <span class="n">serve</span><span class="p">(</span><span class="n">session_manager</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"0.0.0.0:</span><span class="si">{</span><span class="n">sm_port</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-70"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-70" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-70"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-71"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-71" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-71"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Error whilst serving the session manager."</span><span class="p">)</span>
+</span><span id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__span-0-72"><a id="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-72" name="drunc.session_manager.interface.session_manager.session_manager_cli--source--__codelineno-0-72"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -8603,7 +8633,7 @@ and interact with drunc sessions.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/svg-viewer.js"></script>
       

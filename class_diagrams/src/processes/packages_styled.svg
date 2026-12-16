@@ -12,7 +12,7 @@
 <!-- drunc.processes -->
 <g id="node1" class="node">
 <title>drunc.processes</title>
-<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/__init__.py" xlink:title="drunc.processes" target="_blank">
+<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/__init__.py" xlink:title="drunc.processes" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="94.75,-36 0,-36 0,0 94.75,0 94.75,-36"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes</text>
 </a>
@@ -21,7 +21,7 @@
 <!-- drunc.processes.connection_utils -->
 <g id="node2" class="node">
 <title>drunc.processes.connection_utils</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/connection_utils.py" xlink:title="drunc.processes.connection_utils" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/connection_utils.py" xlink:title="drunc.processes.connection_utils" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="609,-339 431.75,-339 431.75,-303 609,-303 609,-339"/>
 <text xml:space="preserve" text-anchor="start" x="439.75" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.connection_utils</text>
 </a>
@@ -30,46 +30,46 @@
 <!-- drunc.processes.exit_status -->
 <g id="node3" class="node">
 <title>drunc.processes.exit_status</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/exit_status.py" xlink:title="drunc.processes.exit_status" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="302.25,-339 150.5,-339 150.5,-303 302.25,-303 302.25,-339"/>
-<text xml:space="preserve" text-anchor="start" x="158.5" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.exit_status</text>
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/exit_status.py" xlink:title="drunc.processes.exit_status" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="313.25,-339 161.5,-339 161.5,-303 313.25,-303 313.25,-339"/>
+<text xml:space="preserve" text-anchor="start" x="169.5" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.exit_status</text>
 </a>
 </g>
 </g>
-<!-- drunc.processes.process_metadata -->
+<!-- drunc.processes.process_lifetime_manager -->
 <g id="node4" class="node">
+<title>drunc.processes.process_lifetime_manager</title>
+<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/process_lifetime_manager.py" xlink:title="drunc.processes.process_lifetime_manager" target="_blank">
+<polygon fill="#fff4b8" stroke="#8b7355" points="455.12,-238 227.62,-238 227.62,-202 455.12,-202 455.12,-238"/>
+<text xml:space="preserve" text-anchor="start" x="235.62" y="-216.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.process_lifetime_manager</text>
+</a>
+</g>
+</g>
+<!-- drunc.processes.process_lifetime_manager&#45;&gt;drunc.processes.connection_utils -->
+<g id="edge1" class="edge">
+<title>drunc.processes.process_lifetime_manager&#45;&gt;drunc.processes.connection_utils</title>
+<path fill="none" stroke="#555555" d="M372.96,-238.47C402.4,-254.75 446.48,-279.13 478.76,-296.99"/>
+<polygon fill="none" stroke="#555555" points="477.03,-300.03 487.48,-301.8 480.42,-293.9 477.03,-300.03"/>
+</g>
+<!-- drunc.processes.process_lifetime_manager&#45;&gt;drunc.processes.exit_status -->
+<g id="edge2" class="edge">
+<title>drunc.processes.process_lifetime_manager&#45;&gt;drunc.processes.exit_status</title>
+<path fill="none" stroke="#555555" d="M323.26,-238.24C306.81,-253.91 282.34,-277.2 263.72,-294.92"/>
+<polygon fill="none" stroke="#555555" points="261.56,-292.15 256.73,-301.58 266.38,-297.22 261.56,-292.15"/>
+</g>
+<!-- drunc.processes.process_metadata -->
+<g id="node5" class="node">
 <title>drunc.processes.process_metadata</title>
-<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/process_metadata.py" xlink:title="drunc.processes.process_metadata" target="_blank">
+<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/process_metadata.py" xlink:title="drunc.processes.process_metadata" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="930.25,-339 742.5,-339 742.5,-303 930.25,-303 930.25,-339"/>
 <text xml:space="preserve" text-anchor="start" x="750.5" y="-317.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.process_metadata</text>
 </a>
 </g>
 </g>
-<!-- drunc.processes.ssh_process_lifetime_manager -->
-<g id="node5" class="node">
-<title>drunc.processes.ssh_process_lifetime_manager</title>
-<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/ssh_process_lifetime_manager.py" xlink:title="drunc.processes.ssh_process_lifetime_manager" target="_blank">
-<polygon fill="#fff4b8" stroke="#8b7355" points="455,-238 205.75,-238 205.75,-202 455,-202 455,-238"/>
-<text xml:space="preserve" text-anchor="start" x="213.75" y="-216.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.ssh_process_lifetime_manager</text>
-</a>
-</g>
-</g>
-<!-- drunc.processes.ssh_process_lifetime_manager&#45;&gt;drunc.processes.connection_utils -->
-<g id="edge1" class="edge">
-<title>drunc.processes.ssh_process_lifetime_manager&#45;&gt;drunc.processes.connection_utils</title>
-<path fill="none" stroke="#555555" d="M363.91,-238.47C395.28,-254.82 442.34,-279.34 476.65,-297.22"/>
-<polygon fill="none" stroke="#555555" points="475.03,-300.32 485.52,-301.84 478.27,-294.11 475.03,-300.32"/>
-</g>
-<!-- drunc.processes.ssh_process_lifetime_manager&#45;&gt;drunc.processes.exit_status -->
-<g id="edge2" class="edge">
-<title>drunc.processes.ssh_process_lifetime_manager&#45;&gt;drunc.processes.exit_status</title>
-<path fill="none" stroke="#555555" d="M312.26,-238.24C295.81,-253.91 271.34,-277.2 252.72,-294.92"/>
-<polygon fill="none" stroke="#555555" points="250.56,-292.15 245.73,-301.58 255.38,-297.22 250.56,-292.15"/>
-</g>
 <!-- drunc.processes.ssh_process_lifetime_manager_from_forked_process -->
 <g id="node6" class="node">
 <title>drunc.processes.ssh_process_lifetime_manager_from_forked_process</title>
-<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/ssh_process_lifetime_manager_from_forked_process.py" xlink:title="drunc.processes.ssh_process_lifetime_manager_from_forked_process" target="_blank">
+<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/ssh_process_lifetime_manager_from_forked_process.py" xlink:title="drunc.processes.ssh_process_lifetime_manager_from_forked_process" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="494.62,-36 138.12,-36 138.12,0 494.62,0 494.62,-36"/>
 <text xml:space="preserve" text-anchor="start" x="146.12" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.ssh_process_lifetime_manager_from_forked_process</text>
 </a>
@@ -78,19 +78,19 @@
 <!-- drunc.processes.ssh_process_lifetime_manager_from_forked_process&#45;&gt;drunc.processes.exit_status -->
 <g id="edge3" class="edge">
 <title>drunc.processes.ssh_process_lifetime_manager_from_forked_process&#45;&gt;drunc.processes.exit_status</title>
-<path fill="none" stroke="#555555" d="M294.49,-36.39C259.25,-65.97 191.28,-129.9 165.38,-202 153.41,-235.29 177.69,-271.06 199.07,-294.38"/>
-<polygon fill="none" stroke="#555555" points="196.54,-296.79 205.99,-301.58 201.59,-291.94 196.54,-296.79"/>
+<path fill="none" stroke="#555555" d="M298.44,-36.1C268.32,-66.23 208.64,-132.2 186.38,-202 175.96,-234.66 196.4,-270.61 214.43,-294.14"/>
+<polygon fill="none" stroke="#555555" points="211.46,-296.04 220.45,-301.64 216.91,-291.65 211.46,-296.04"/>
 </g>
-<!-- drunc.processes.ssh_process_lifetime_manager_from_forked_process&#45;&gt;drunc.processes.ssh_process_lifetime_manager -->
+<!-- drunc.processes.ssh_process_lifetime_manager_from_forked_process&#45;&gt;drunc.processes.process_lifetime_manager -->
 <g id="edge4" class="edge">
-<title>drunc.processes.ssh_process_lifetime_manager_from_forked_process&#45;&gt;drunc.processes.ssh_process_lifetime_manager</title>
-<path fill="none" stroke="#555555" d="M317.59,-36.4C320.01,-70.91 325.43,-148.33 328.37,-190.43"/>
-<polygon fill="none" stroke="#555555" points="324.87,-190.54 329.06,-200.27 331.86,-190.05 324.87,-190.54"/>
+<title>drunc.processes.ssh_process_lifetime_manager_from_forked_process&#45;&gt;drunc.processes.process_lifetime_manager</title>
+<path fill="none" stroke="#555555" d="M318.55,-36.4C322.86,-70.91 332.54,-148.33 337.8,-190.43"/>
+<polygon fill="none" stroke="#555555" points="334.32,-190.79 339.04,-200.28 341.27,-189.93 334.32,-190.79"/>
 </g>
 <!-- drunc.processes.ssh_process_lifetime_manager_shell -->
 <g id="node8" class="node">
 <title>drunc.processes.ssh_process_lifetime_manager_shell</title>
-<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/ssh_process_lifetime_manager_shell.py" xlink:title="drunc.processes.ssh_process_lifetime_manager_shell" target="_blank">
+<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/ssh_process_lifetime_manager_shell.py" xlink:title="drunc.processes.ssh_process_lifetime_manager_shell" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="659.25,-137 381.5,-137 381.5,-101 659.25,-101 659.25,-137"/>
 <text xml:space="preserve" text-anchor="start" x="389.5" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.ssh_process_lifetime_manager_shell</text>
 </a>
@@ -105,7 +105,7 @@
 <!-- drunc.processes.ssh_process_lifetime_manager_paramiko -->
 <g id="node7" class="node">
 <title>drunc.processes.ssh_process_lifetime_manager_paramiko</title>
-<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/ssh_process_lifetime_manager_paramiko.py" xlink:title="drunc.processes.ssh_process_lifetime_manager_paramiko" target="_blank">
+<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/ssh_process_lifetime_manager_paramiko.py" xlink:title="drunc.processes.ssh_process_lifetime_manager_paramiko" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1073.5,-137 773.25,-137 773.25,-101 1073.5,-101 1073.5,-137"/>
 <text xml:space="preserve" text-anchor="start" x="781.25" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.ssh_process_lifetime_manager_paramiko</text>
 </a>
@@ -117,17 +117,17 @@
 <path fill="none" stroke="#555555" d="M908.66,-137.45C886.14,-163.08 840.65,-210.81 792.38,-238 739.22,-267.95 673.92,-288.1 620.63,-300.93"/>
 <polygon fill="none" stroke="#555555" points="619.86,-297.51 610.93,-303.21 621.46,-304.33 619.86,-297.51"/>
 </g>
-<!-- drunc.processes.ssh_process_lifetime_manager_paramiko&#45;&gt;drunc.processes.process_metadata -->
+<!-- drunc.processes.ssh_process_lifetime_manager_paramiko&#45;&gt;drunc.processes.process_lifetime_manager -->
 <g id="edge7" class="edge">
+<title>drunc.processes.ssh_process_lifetime_manager_paramiko&#45;&gt;drunc.processes.process_lifetime_manager</title>
+<path fill="none" stroke="#555555" d="M820.66,-137.47C718.23,-154.9 561.25,-181.6 455.11,-199.65"/>
+<polygon fill="none" stroke="#555555" points="454.8,-196.16 445.53,-201.28 455.97,-203.06 454.8,-196.16"/>
+</g>
+<!-- drunc.processes.ssh_process_lifetime_manager_paramiko&#45;&gt;drunc.processes.process_metadata -->
+<g id="edge8" class="edge">
 <title>drunc.processes.ssh_process_lifetime_manager_paramiko&#45;&gt;drunc.processes.process_metadata</title>
 <path fill="none" stroke="#555555" d="M935.63,-137.27C950.86,-161.06 972.85,-204.74 955.38,-238 941.48,-264.45 914.76,-284.04 890.15,-297.42"/>
 <polygon fill="none" stroke="#555555" points="888.76,-294.2 881.49,-301.91 891.98,-300.42 888.76,-294.2"/>
-</g>
-<!-- drunc.processes.ssh_process_lifetime_manager_paramiko&#45;&gt;drunc.processes.ssh_process_lifetime_manager -->
-<g id="edge8" class="edge">
-<title>drunc.processes.ssh_process_lifetime_manager_paramiko&#45;&gt;drunc.processes.ssh_process_lifetime_manager</title>
-<path fill="none" stroke="#555555" d="M818.72,-137.47C714.36,-154.9 554.41,-181.6 446.26,-199.65"/>
-<polygon fill="none" stroke="#555555" points="445.76,-196.19 436.47,-201.29 446.91,-203.09 445.76,-196.19"/>
 </g>
 <!-- drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.connection_utils -->
 <g id="edge9" class="edge">
@@ -138,25 +138,25 @@
 <!-- drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.exit_status -->
 <g id="edge10" class="edge">
 <title>drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.exit_status</title>
-<path fill="none" stroke="#555555" d="M381.11,-136.56C300.12,-149.38 209.22,-170.36 184.38,-202 162.96,-229.26 184.51,-268.33 203.81,-293.93"/>
-<polygon fill="none" stroke="#555555" points="200.86,-295.84 209.8,-301.52 206.35,-291.5 200.86,-295.84"/>
+<path fill="none" stroke="#555555" d="M391.82,-137.47C315.67,-150.74 229.62,-171.9 206.38,-202 185.91,-228.49 202.53,-267.24 218.24,-293.02"/>
+<polygon fill="none" stroke="#555555" points="215.19,-294.75 223.54,-301.27 221.08,-290.96 215.19,-294.75"/>
+</g>
+<!-- drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.process_lifetime_manager -->
+<g id="edge11" class="edge">
+<title>drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.process_lifetime_manager</title>
+<path fill="none" stroke="#555555" d="M488.79,-137.47C459.35,-153.75 415.27,-178.13 382.99,-195.99"/>
+<polygon fill="none" stroke="#555555" points="381.33,-192.9 374.27,-200.8 384.72,-199.03 381.33,-192.9"/>
 </g>
 <!-- drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.process_metadata -->
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.process_metadata</title>
 <path fill="none" stroke="#555555" d="M659.51,-136.48C706.53,-148.17 756.22,-168.09 792.38,-202 817.41,-225.48 828.28,-264.52 832.95,-291.22"/>
 <polygon fill="none" stroke="#555555" points="829.48,-291.67 834.46,-301.03 836.4,-290.61 829.48,-291.67"/>
 </g>
-<!-- drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.ssh_process_lifetime_manager -->
-<g id="edge12" class="edge">
-<title>drunc.processes.ssh_process_lifetime_manager_shell&#45;&gt;drunc.processes.ssh_process_lifetime_manager</title>
-<path fill="none" stroke="#555555" d="M486.84,-137.47C455.47,-153.82 408.41,-178.34 374.1,-196.22"/>
-<polygon fill="none" stroke="#555555" points="372.48,-193.11 365.23,-200.84 375.72,-199.32 372.48,-193.11"/>
-</g>
 <!-- drunc.processes.ssh_shell_process -->
 <g id="node9" class="node">
 <title>drunc.processes.ssh_shell_process</title>
-<g id="a_node9"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/9c329a8445b5996f1b9ea5aa12d2a443c5265fa4/src/drunc/processes/ssh_shell_process.py" xlink:title="drunc.processes.ssh_shell_process" target="_blank">
+<g id="a_node9"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/processes/ssh_shell_process.py" xlink:title="drunc.processes.ssh_shell_process" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="771.12,-238 585.62,-238 585.62,-202 771.12,-202 771.12,-238"/>
 <text xml:space="preserve" text-anchor="start" x="593.62" y="-216.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.processes.ssh_shell_process</text>
 </a>
@@ -171,8 +171,8 @@
 <!-- drunc.processes.ssh_shell_process&#45;&gt;drunc.processes.exit_status -->
 <g id="edge14" class="edge">
 <title>drunc.processes.ssh_shell_process&#45;&gt;drunc.processes.exit_status</title>
-<path fill="none" stroke="#555555" d="M598.61,-238.47C518.77,-255.96 396.26,-282.79 313.82,-300.85"/>
-<polygon fill="none" stroke="#555555" points="313.21,-297.4 304.19,-302.96 314.71,-304.24 313.21,-297.4"/>
+<path fill="none" stroke="#555555" d="M600.55,-238.47C523.32,-255.81 405.18,-282.33 324.77,-300.38"/>
+<polygon fill="none" stroke="#555555" points="324.15,-296.93 315.16,-302.54 325.69,-303.76 324.15,-296.93"/>
 </g>
 <!-- drunc.processes.ssh_shell_process&#45;&gt;drunc.processes.process_metadata -->
 <g id="edge15" class="edge">
