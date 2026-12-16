@@ -15,8 +15,8 @@ import paramiko
 from druncschema.process_manager_pb2 import BootRequest
 
 from drunc.processes.connection_utils import wait_for
+from drunc.processes.process_lifetime_manager import ProcessLifetimeManager
 from drunc.processes.process_metadata import ProcessMetadata
-from drunc.processes.ssh_process_lifetime_manager import ProcessLifetimeManager
 from drunc.utils.utils import get_logger
 
 

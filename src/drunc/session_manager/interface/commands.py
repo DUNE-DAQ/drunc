@@ -83,10 +83,18 @@ def list_all_configs(ctx) -> None:
     required=True,
     help="The ID of the session to load.",
 )
+@click.option(
+    "--name",
+    "-n",
+    type=str,
+    default="session_name",
+    show_default=True,
+    help="The name to assign to the active session.",
+)
 @click.pass_context
-def load_session(ctx, session_file: str, session_id: str) -> None:
+def load_session(ctx, session_file: str, session_id: str, name: str) -> None:
     """Load a session based on the provided configuration file path and ID."""
     response = ctx.obj.get_driver("session_manager").load_session(
-        session_file, session_id
+        session_file, session_id, name=name
     )
     click.echo(response)
