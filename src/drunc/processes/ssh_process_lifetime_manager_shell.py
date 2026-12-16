@@ -19,11 +19,11 @@ from drunc.process_manager.configuration import PROCESS_SHUTDOWN_ORDERING
 from drunc.process_manager.utils import on_parent_exit
 from drunc.processes.connection_utils import wait_for
 from drunc.processes.exit_status import ExitStatus, ExitStatusSource
-from drunc.processes.process_metadata import ProcessMetadata
-from drunc.processes.ssh_process_lifetime_manager import (
+from drunc.processes.process_lifetime_manager import (
     ProcessLifetimeManager,
     RemotePidResult,
 )
+from drunc.processes.process_metadata import ProcessMetadata
 from drunc.processes.ssh_shell_process import RunningSSHProcess
 from drunc.utils.utils import get_logger
 
