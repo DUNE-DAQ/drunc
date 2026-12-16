@@ -596,18 +596,6 @@ class Controller(ControllerServicer):
             if child.included or include_excluded_nodes
         ]
 
-    def _populate_response_error(
-        self, response, error: Exception, command_name: str, *, log_extra=None
-    ) -> None:
-        """Populate the error fields of this controller's own response."""
-        populate_response_error(
-            response,
-            error,
-            self.log,
-            where=f"executing command '{command_name}' on '{self.name}'",
-            log_extra=log_extra,
-        )
-
     @staticmethod
     def propagate_concurrently(
         child_callable: Callable[[ChildNode, str], T],
