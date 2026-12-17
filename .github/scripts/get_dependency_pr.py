@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -19,6 +20,7 @@ from lib_github_api import (
     GitHubApiError,
     GitHubApiTransportError,
     RoutingError,
+    append_summary,
 )
 
 START_MARKER = "<!-- dependency-prs:start:v1 -->"
@@ -399,16 +401,15 @@ def main() -> int:
             run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT", ""),
         )
         arguments.output.parent.mkdir(parents=True, exist_ok=True)
-        arguments.output.write_text(
-            json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
-        )
-    except (
-        OSError,
-        ValueError,
-        json.JSONDecodeError,
-        RoutingError,
-        DependencyError,
-    ) as error:
+        arguments.output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    except (OSError, ValueError, json.JSONDecodeError, RoutingError, DependencyError) as error:
+        try:
+            append_summary(
+                "### External dependency resolution failed\n\n"
+                + html.escape(str(error), quote=False)
+            )
+        except OSError:
+            pass
         print(f"Dependency resolution failed: {error}", file=sys.stderr)
         return 1
     return 0

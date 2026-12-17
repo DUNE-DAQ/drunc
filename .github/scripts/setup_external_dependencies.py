@@ -19,6 +19,7 @@ class SetupError(Exception):
 
 
 def _run(*command: str, cwd: Path | None = None) -> None:
+    """Run a checked subprocess and convert failures into setup errors."""
     try:
         subprocess.run(command, cwd=cwd, check=True)
     except (OSError, subprocess.CalledProcessError) as error:
@@ -26,6 +27,7 @@ def _run(*command: str, cwd: Path | None = None) -> None:
 
 
 def _safe_remove(path: Path, workarea: Path) -> None:
+    """Remove a stale package path after proving it is inside the workarea."""
     if not (path.exists() or path.is_symlink()):
         return
     resolved = path.resolve(strict=False)
@@ -38,6 +40,7 @@ def _safe_remove(path: Path, workarea: Path) -> None:
 
 
 def setup_dependency(workarea: Path, dependency: dict, index: int) -> dict:
+    """Check out, classify, install, and report one manifest dependency."""
     target = dependency.get("target_repository")
     source = dependency.get("source_repository")
     sha = dependency.get("sha")
@@ -60,9 +63,12 @@ def setup_dependency(workarea: Path, dependency: dict, index: int) -> dict:
     checkout_root.mkdir(parents=True, exist_ok=True)
     _run("git", "clone", "--quiet", "--no-checkout", f"https://github.com/{source}.git", str(checkout_path))
     _run("git", "-C", str(checkout_path), "checkout", "--detach", sha)
-    actual_sha = subprocess.check_output(
-        ["git", "-C", str(checkout_path), "rev-parse", "HEAD"], text=True
-    ).strip()
+    try:
+        actual_sha = subprocess.check_output(
+            ["git", "-C", str(checkout_path), "rev-parse", "HEAD"], text=True
+        ).strip()
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise SetupError(f"Could not verify the checkout for {target}") from error
     if actual_sha.casefold() != sha.casefold():
         raise SetupError(f"Checked out {actual_sha}, expected {sha} for {target}")
 
@@ -92,6 +98,7 @@ def setup_dependency(workarea: Path, dependency: dict, index: int) -> dict:
 
 
 def main() -> int:
+    """Install every dependency described by a resolved manifest."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workarea", required=True, type=Path)
     parser.add_argument("--manifest", required=True, type=Path)

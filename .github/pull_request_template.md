@@ -21,8 +21,19 @@ ___DELETE THOSE THAT DONT APPLY___
 - Breaking change
 - Documentation
 
-## List of required branches from other repositories
-_WHAT PRs NEED TO BE INCLUDED TO MAKE THE CHANGE._
+## Dependency PRs for CI
+
+List one dependency per bullet between these markers. Use `DUNE-DAQ/repository@branch`,
+`DUNE-DAQ/repository#123`, or a full HTTPS GitHub pull request URL. Leave the block
+empty when no external dependency override is needed; all other dependencies use
+the nightly version.
+
+<!-- dependency-prs:start:v1 -->
+<!-- dependency-prs:end:v1 -->
+
+Dependency selection is resolved before the build. Draft pull requests show the
+selected external dependencies in the Actions summary but do not build a nightly.
+To refresh a completed workflow, comment `/rerun-integration-tests` on the PR.
 
 ## Change log
 
