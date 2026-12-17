@@ -3044,10 +3044,28 @@
 <path fill="none" stroke="#555555" d="M13554.35,-573.22C13535.54,-614.01 13498.16,-687.37 13451.62,-739.25 13376.95,-822.5 13266.28,-894.85 13204.86,-931.69"/>
 <polygon fill="none" stroke="#555555" points="13203.18,-928.62 13196.38,-936.74 13206.76,-934.64 13203.18,-928.62"/>
 </g>
-<!-- drunc.fsm.exceptions.MissingArgument -->
+<!-- drunc.controller.interface.shell_utils.MissingArgument -->
 <g id="node132" class="node">
+<title>drunc.controller.interface.shell_utils.MissingArgument</title>
+<g id="a_node132"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/controller/interface/shell_utils.py#L648" xlink:title="{MissingArgument|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<polygon fill="#f6c3d5" stroke="#8b7355" points="16263.88,-521.12 16263.88,-562.62 16365.38,-562.62 16365.38,-521.12 16263.88,-521.12"/>
+<text xml:space="preserve" text-anchor="start" x="16271.88" y="-549.12" font-family="Helvetica,sans-Serif" font-size="10.00">MissingArgument</text>
+<polyline fill="none" stroke="#8b7355" points="16263.88,-541.88 16365.38,-541.88"/>
+<polyline fill="none" stroke="#8b7355" points="16263.88,-541.88 16365.38,-541.88"/>
+<text xml:space="preserve" text-anchor="start" x="16313.12" y="-528.38" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+</a>
+</g>
+</g>
+<!-- drunc.controller.interface.shell_utils.MissingArgument&#45;&gt;drunc.controller.interface.shell_utils.ArgumentException -->
+<g id="edge27" class="edge">
+<title>drunc.controller.interface.shell_utils.MissingArgument&#45;&gt;drunc.controller.interface.shell_utils.ArgumentException</title>
+<path fill="none" stroke="#555555" d="M16311.88,-562.88C16302.7,-629.68 16273.05,-845.37 16261.91,-926.44"/>
+<polygon fill="none" stroke="#555555" points="16258.45,-925.94 16260.55,-936.32 16265.38,-926.89 16258.45,-925.94"/>
+</g>
+<!-- drunc.fsm.exceptions.MissingArgument -->
+<g id="node133" class="node">
 <title>drunc.fsm.exceptions.MissingArgument</title>
-<g id="a_node132"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L46" xlink:title="{MissingArgument|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node133"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L46" xlink:title="{MissingArgument|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="13705.88,-510.75 13705.88,-573 13807.38,-573 13807.38,-510.75 13705.88,-510.75"/>
 <text xml:space="preserve" text-anchor="start" x="13713.88" y="-559.5" font-family="Helvetica,sans-Serif" font-size="10.00">MissingArgument</text>
 <polyline fill="none" stroke="#8b7355" points="13705.88,-552.25 13807.38,-552.25"/>
@@ -3062,24 +3080,6 @@
 <title>drunc.fsm.exceptions.MissingArgument&#45;&gt;drunc.fsm.exceptions.FSMException</title>
 <path fill="none" stroke="#555555" d="M13752.92,-573.46C13746.27,-615.88 13728.5,-692.59 13683.62,-739.25 13550.94,-877.21 13317.98,-931.53 13213.27,-949.71"/>
 <polygon fill="none" stroke="#555555" points="13212.81,-946.24 13203.53,-951.36 13213.98,-953.14 13212.81,-946.24"/>
-</g>
-<!-- drunc.controller.interface.shell_utils.MissingArgument -->
-<g id="node133" class="node">
-<title>drunc.controller.interface.shell_utils.MissingArgument</title>
-<g id="a_node133"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/controller/interface/shell_utils.py#L648" xlink:title="{MissingArgument|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
-<polygon fill="#f6c3d5" stroke="#8b7355" points="16263.88,-521.12 16263.88,-562.62 16365.38,-562.62 16365.38,-521.12 16263.88,-521.12"/>
-<text xml:space="preserve" text-anchor="start" x="16271.88" y="-549.12" font-family="Helvetica,sans-Serif" font-size="10.00">MissingArgument</text>
-<polyline fill="none" stroke="#8b7355" points="16263.88,-541.88 16365.38,-541.88"/>
-<polyline fill="none" stroke="#8b7355" points="16263.88,-541.88 16365.38,-541.88"/>
-<text xml:space="preserve" text-anchor="start" x="16313.12" y="-528.38" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
-</a>
-</g>
-</g>
-<!-- drunc.controller.interface.shell_utils.MissingArgument&#45;&gt;drunc.controller.interface.shell_utils.ArgumentException -->
-<g id="edge27" class="edge">
-<title>drunc.controller.interface.shell_utils.MissingArgument&#45;&gt;drunc.controller.interface.shell_utils.ArgumentException</title>
-<path fill="none" stroke="#555555" d="M16311.88,-562.88C16302.7,-629.68 16273.05,-845.37 16261.91,-926.44"/>
-<polygon fill="none" stroke="#555555" points="16258.45,-925.94 16260.55,-936.32 16265.38,-926.89 16258.45,-925.94"/>
 </g>
 <!-- drunc.fsm.exceptions.MissingArgumentValue -->
 <g id="node134" class="node">
@@ -4685,10 +4685,28 @@
 <path fill="none" stroke="#555555" d="M15380.44,-1015.61C15371.02,-1045.45 15354.83,-1080.15 15327.62,-1100.75 15240.28,-1166.91 14927.53,-1111.27 14840.62,-1178 14789.57,-1217.21 14765.89,-1290.54 14755.38,-1339.11"/>
 <polygon fill="none" stroke="#555555" points="14751.97,-1338.3 14753.4,-1348.8 14758.83,-1339.7 14751.97,-1338.3"/>
 </g>
-<!-- drunc.fsm.exceptions.UnhandledArgumentType -->
+<!-- drunc.controller.interface.shell_utils.UnhandledArgumentType -->
 <g id="node217" class="node">
+<title>drunc.controller.interface.shell_utils.UnhandledArgumentType</title>
+<g id="a_node217"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/controller/interface/shell_utils.py#L668" xlink:title="{UnhandledArgumentType|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<polygon fill="#f6c3d5" stroke="#8b7355" points="16408.12,-521.12 16408.12,-562.62 16547.12,-562.62 16547.12,-521.12 16408.12,-521.12"/>
+<text xml:space="preserve" text-anchor="start" x="16416.12" y="-549.12" font-family="Helvetica,sans-Serif" font-size="10.00">UnhandledArgumentType</text>
+<polyline fill="none" stroke="#8b7355" points="16408.12,-541.88 16547.12,-541.88"/>
+<polyline fill="none" stroke="#8b7355" points="16408.12,-541.88 16547.12,-541.88"/>
+<text xml:space="preserve" text-anchor="start" x="16476.12" y="-528.38" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+</a>
+</g>
+</g>
+<!-- drunc.controller.interface.shell_utils.UnhandledArgumentType&#45;&gt;drunc.controller.interface.shell_utils.ArgumentException -->
+<g id="edge28" class="edge">
+<title>drunc.controller.interface.shell_utils.UnhandledArgumentType&#45;&gt;drunc.controller.interface.shell_utils.ArgumentException</title>
+<path fill="none" stroke="#555555" d="M16469.59,-562.9C16454.83,-599.01 16421.68,-677.05 16386.62,-739.25 16366.31,-775.31 16356.12,-781.13 16334.62,-816.5 16311.78,-854.1 16287.87,-898.91 16272.87,-927.79"/>
+<polygon fill="none" stroke="#555555" points="16269.95,-925.83 16268.46,-936.32 16276.16,-929.04 16269.95,-925.83"/>
+</g>
+<!-- drunc.fsm.exceptions.UnhandledArgumentType -->
+<g id="node218" class="node">
 <title>drunc.fsm.exceptions.UnhandledArgumentType</title>
-<g id="a_node217"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L70" xlink:title="{UnhandledArgumentType|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node218"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/fsm/exceptions.py#L70" xlink:title="{UnhandledArgumentType|message&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="14558.12,-510.75 14558.12,-573 14697.12,-573 14697.12,-510.75 14558.12,-510.75"/>
 <text xml:space="preserve" text-anchor="start" x="14566.12" y="-559.5" font-family="Helvetica,sans-Serif" font-size="10.00">UnhandledArgumentType</text>
 <polyline fill="none" stroke="#8b7355" points="14558.12,-552.25 14697.12,-552.25"/>
@@ -4703,24 +4721,6 @@
 <title>drunc.fsm.exceptions.UnhandledArgumentType&#45;&gt;drunc.fsm.exceptions.FSMException</title>
 <path fill="none" stroke="#555555" d="M14622.57,-573.25C14613.57,-617.22 14590.37,-697.88 14536.62,-739.25 14323.23,-903.51 13440.54,-947.2 13213.21,-955.82"/>
 <polygon fill="none" stroke="#555555" points="13213.33,-952.32 13203.47,-956.19 13213.59,-959.31 13213.33,-952.32"/>
-</g>
-<!-- drunc.controller.interface.shell_utils.UnhandledArgumentType -->
-<g id="node218" class="node">
-<title>drunc.controller.interface.shell_utils.UnhandledArgumentType</title>
-<g id="a_node218"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/controller/interface/shell_utils.py#L668" xlink:title="{UnhandledArgumentType|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
-<polygon fill="#f6c3d5" stroke="#8b7355" points="16408.12,-521.12 16408.12,-562.62 16547.12,-562.62 16547.12,-521.12 16408.12,-521.12"/>
-<text xml:space="preserve" text-anchor="start" x="16416.12" y="-549.12" font-family="Helvetica,sans-Serif" font-size="10.00">UnhandledArgumentType</text>
-<polyline fill="none" stroke="#8b7355" points="16408.12,-541.88 16547.12,-541.88"/>
-<polyline fill="none" stroke="#8b7355" points="16408.12,-541.88 16547.12,-541.88"/>
-<text xml:space="preserve" text-anchor="start" x="16476.12" y="-528.38" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
-</a>
-</g>
-</g>
-<!-- drunc.controller.interface.shell_utils.UnhandledArgumentType&#45;&gt;drunc.controller.interface.shell_utils.ArgumentException -->
-<g id="edge28" class="edge">
-<title>drunc.controller.interface.shell_utils.UnhandledArgumentType&#45;&gt;drunc.controller.interface.shell_utils.ArgumentException</title>
-<path fill="none" stroke="#555555" d="M16469.59,-562.9C16454.83,-599.01 16421.68,-677.05 16386.62,-739.25 16366.31,-775.31 16356.12,-781.13 16334.62,-816.5 16311.78,-854.1 16287.87,-898.91 16272.87,-927.79"/>
-<polygon fill="none" stroke="#555555" points="16269.95,-925.83 16268.46,-936.32 16276.16,-929.04 16269.95,-925.83"/>
 </g>
 <!-- drunc.controller.interface.shell_utils.UnhandledArguments -->
 <g id="node219" class="node">
