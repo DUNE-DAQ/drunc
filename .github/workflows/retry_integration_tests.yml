@@ -1,0 +1,34 @@
+name: Rerun integration tests
+
+'on':
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  actions: write
+  pull-requests: read
+
+concurrency:
+  group: rerun-integration-tests-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  rerun-integration-tests:
+    name: Rerun full integration workflow
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.type == 'User' &&
+      contains(github.event.comment.body, '/rerun-integration-tests')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Request full workflow rerun
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/retry_integration_tests.py

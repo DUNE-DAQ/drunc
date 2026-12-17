@@ -1,0 +1,155 @@
+name: Setup package
+description: Check out a package into a nightly workarea and install Python packages when detected
+
+inputs:
+  workarea:
+    description: Absolute path to the initialized DBT workarea
+    required: true
+  repository:
+    description: GitHub owner/repository for the package checkout
+    required: true
+  revision:
+    description: Immutable commit SHA to check out
+    required: true
+  workflow_checkout:
+    description: Use the exact repository revision selected by the workflow
+    required: false
+    default: "false"
+
+outputs:
+  checkout_sha:
+    description: Commit SHA checked out for this package
+    value: ${{ steps.setup.outputs.checkout_sha }}
+  selected_repository:
+    description: Repository selected for this package
+    value: ${{ steps.setup.outputs.selected_repository }}
+  selected_revision:
+    description: Commit SHA selected for this package
+    value: ${{ steps.setup.outputs.selected_revision }}
+  destination:
+    description: Workarea-relative destination selected from the source tree
+    value: ${{ steps.setup.outputs.destination }}
+  package_kind:
+    description: Detected package kind
+    value: ${{ steps.setup.outputs.package_kind }}
+  python_install:
+    description: Whether Python installation was performed
+    value: ${{ steps.setup.outputs.python_install }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check out and install package
+      id: setup
+      shell: bash
+      env:
+        WORKAREA: ${{ inputs.workarea }}
+        REPOSITORY: ${{ inputs.repository }}
+        REVISION: ${{ inputs.revision }}
+        WORKFLOW_CHECKOUT: ${{ inputs.workflow_checkout }}
+      run: |
+        set -eo pipefail
+
+        valid_repository() {
+          [[ "$1" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+        }
+
+        if [[ "$WORKFLOW_CHECKOUT" != "true" ]] && ! valid_repository "$REPOSITORY"; then
+          echo "Invalid package repository: $REPOSITORY" >&2
+          exit 1
+        fi
+        if [[ ! -d "$WORKAREA" ]]; then
+          echo "Workarea does not exist: $WORKAREA" >&2
+          exit 1
+        fi
+
+        selected_repository="$REPOSITORY"
+        selected_revision="$REVISION"
+        clone_url="https://github.com/$selected_repository.git"
+        git_config_args=()
+        
+        if [[ "$WORKFLOW_CHECKOUT" == "true" ]]; then
+          selected_repository="$GITHUB_REPOSITORY"
+          selected_revision="$GITHUB_SHA"
+          clone_url="$GITHUB_WORKSPACE"
+          git_config_args=(-c "safe.directory=$GITHUB_WORKSPACE")
+          workspace_sha="$(git "${git_config_args[@]}" -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          if [[ "$workspace_sha" != "$GITHUB_SHA" ]]; then
+            echo "Workflow checkout is at $workspace_sha, expected $GITHUB_SHA" >&2
+            exit 1
+          fi
+        elif [[ ! "$REVISION" =~ ^[0-9a-fA-F]{40,64}$ ]]; then
+          echo "Package revision must be an immutable commit SHA: $REVISION" >&2
+          exit 1
+        fi
+
+        repository_name="${selected_repository##*/}"
+        workarea_path="$(realpath -e "$WORKAREA")"
+        checkout_root="$workarea_path/.dependency-checkouts"
+        checkout_path="$checkout_root/$repository_name-$$"
+        
+        # clone the repository
+        mkdir -p "$checkout_root"
+        git "${git_config_args[@]}" clone --quiet --no-checkout "$clone_url" "$checkout_path"
+        git -C "$checkout_path" checkout --detach "$selected_revision"
+
+        checkout_sha="$(git -C "$checkout_path" rev-parse HEAD)"
+        if [[ "${checkout_sha,,}" != "${selected_revision,,}" ]]; then
+          echo "Checked out $checkout_sha, expected $selected_revision" >&2
+          exit 1
+        fi
+
+        # check if its a python package or not, determines install location
+        if [[ -f "$checkout_path/pyproject.toml" || -f "$checkout_path/setup.py" ]]; then
+          package_kind="python"
+          destination="pythoncode/$repository_name"
+          python_install="true"
+        else
+          package_kind="source"
+          destination="sourcecode/$repository_name"
+          python_install="false"
+        fi
+        package_path="$workarea_path/$destination"
+        package_parent="$(dirname "$package_path")"
+        
+        mkdir -p "$package_parent"
+        package_parent="$(realpath -e "$package_parent")"
+        case "$package_parent/" in
+          "$workarea_path/"*) ;;
+          *)
+            echo "Package destination resolves outside the workarea" >&2
+            exit 1
+            ;;
+        esac
+
+        for stale_path in \
+          "$workarea_path/pythoncode/$repository_name" \
+          "$workarea_path/sourcecode/$repository_name"; do
+          if [[ -e "$stale_path" || -L "$stale_path" ]]; then
+            stale_realpath="$(realpath -m "$stale_path")"
+            case "$stale_realpath" in
+              "$workarea_path/"*) rm -rf -- "$stale_path" ;;
+              *)
+                echo "Existing package path resolves outside the workarea" >&2
+                exit 1
+                ;;
+            esac
+          fi
+        done
+
+        mv "$checkout_path" "$package_path"
+        rm -rf "$checkout_root"
+        
+        # Install package and python if necessary
+        cd "$WORKAREA"
+        source "$WORKAREA/env.sh"
+        if [[ "$python_install" == "true" ]]; then
+          python -m pip install -e "${package_path}[dev]"
+        fi
+
+        echo "checkout_sha=$checkout_sha" >> "$GITHUB_OUTPUT"
+        echo "selected_repository=$selected_repository" >> "$GITHUB_OUTPUT"
+        echo "selected_revision=$selected_revision" >> "$GITHUB_OUTPUT"
+        echo "destination=$destination" >> "$GITHUB_OUTPUT"
+        echo "package_kind=$package_kind" >> "$GITHUB_OUTPUT"
+        echo "python_install=$python_install" >> "$GITHUB_OUTPUT"
