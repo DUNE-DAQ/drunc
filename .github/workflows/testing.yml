@@ -20,16 +20,43 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
-# Define globals used across multiple jobs
-env:
-  REPO_OWNER: ${{ github.event.pull_request.head.repo.owner.login || github.repository_owner }}
-  HEAD_REF: ${{ github.head_ref || github.ref_name }}
-
-
 jobs:
+  resolve-dependencies:
+    name: Resolve external dependencies
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout workflow repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Resolve dependency selections
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/get_dependency_pr.py \
+            --output "$RUNNER_TEMP/dependency-manifest.json"
+
+      - name: Write dependency summary
+        run: |
+          python3 .github/scripts/summarize_dependency.py \
+            --manifest "$RUNNER_TEMP/dependency-manifest.json"
+
+      - name: Upload dependency manifest
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependency-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dependency-manifest.json
+          retention-days: 1
+
   generate-release-tarball:
     name: Generate Release Tarball
-    if: github.event.pull_request.draft == false
+    needs: resolve-dependencies
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -41,8 +68,16 @@ jobs:
       - name: Checkout workflow repository
         uses: actions/checkout@v7
 
+      - name: Download dependency manifest
+        uses: actions/download-artifact@v8
+        with:
+          name: dependency-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dependency-manifest
+
       - name: Set up dev nightly
         uses: ./.github/actions/setup-dev-nightly-with-drunc
+        with:
+          dependency_manifest: ${{ runner.temp }}/dependency-manifest/dependency-manifest.json
 
       - name: Install zstd
         run: dnf install -y --disablerepo=epel zstd
