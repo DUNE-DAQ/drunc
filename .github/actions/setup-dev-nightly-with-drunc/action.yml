@@ -32,6 +32,7 @@ runs:
         WORKAREA: ${{ steps.nightly.outputs.workarea }}
       run: |
         set -eo pipefail
+        cd "$WORKAREA"
         source "$WORKAREA/env.sh"
         python "$GITHUB_WORKSPACE/.github/scripts/setup_external_dependencies.py" \
           --workarea "$WORKAREA" \
@@ -51,7 +52,7 @@ runs:
         WORKAREA: ${{ steps.nightly.outputs.workarea }}
       run: |
         set -eo pipefail
-        source "$WORKAREA/env.sh"
         cd "$WORKAREA"
+        source "$WORKAREA/env.sh"
         dbt-build --skip-python-install
         dbt-workarea-env
