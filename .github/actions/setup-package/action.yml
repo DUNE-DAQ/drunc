@@ -66,12 +66,14 @@ runs:
         selected_repository="$REPOSITORY"
         selected_revision="$REVISION"
         clone_url="https://github.com/$selected_repository.git"
+        git_config_args=()
         
         if [[ "$WORKFLOW_CHECKOUT" == "true" ]]; then
           selected_repository="$GITHUB_REPOSITORY"
           selected_revision="$GITHUB_SHA"
           clone_url="$GITHUB_WORKSPACE"
-          workspace_sha="$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          git_config_args=(-c "safe.directory=$GITHUB_WORKSPACE")
+          workspace_sha="$(git "${git_config_args[@]}" -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
           if [[ "$workspace_sha" != "$GITHUB_SHA" ]]; then
             echo "Workflow checkout is at $workspace_sha, expected $GITHUB_SHA" >&2
             exit 1
@@ -88,7 +90,7 @@ runs:
         
         # clone the repository
         mkdir -p "$checkout_root"
-        git clone --quiet --no-checkout "$clone_url" "$checkout_path"
+        git "${git_config_args[@]}" clone --quiet --no-checkout "$clone_url" "$checkout_path"
         git -C "$checkout_path" checkout --detach "$selected_revision"
 
         checkout_sha="$(git -C "$checkout_path" rev-parse HEAD)"
@@ -139,6 +141,7 @@ runs:
         rm -rf "$checkout_root"
         
         # Install package and python if necessary
+        cd "$WORKAREA"
         source "$WORKAREA/env.sh"
         if [[ "$python_install" == "true" ]]; then
           python -m pip install -e "${package_path}[dev]"

@@ -32,6 +32,7 @@ runs:
         fi
 
         workarea="$(realpath "${workareas[0]}")"
+        cd "$workarea"
         source "$workarea/env.sh"
         echo "workarea=$workarea" >> "$GITHUB_OUTPUT"
         echo "nightly_identifier=$(basename "$workarea")" >> "$GITHUB_OUTPUT"
