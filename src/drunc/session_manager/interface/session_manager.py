@@ -38,6 +38,7 @@ def serve(session_manager: SessionManager, address: str) -> None:
 
 
 @click.command()
+@click.argument("sm-port", type=int)
 @click.option(
     "-l",
     "--log-level",
@@ -45,7 +46,7 @@ def serve(session_manager: SessionManager, address: str) -> None:
     default="INFO",
     help="Set the log level (default is 'INFO').",
 )
-def session_manager_cli(log_level: str) -> None:
+def session_manager_cli(log_level: str, sm_port: int) -> None:
     """CLI interface for the Drunc session manager.
 
     This command starts the session manager service, which allows clients to manage
@@ -65,7 +66,7 @@ def session_manager_cli(log_level: str) -> None:
     logger.info("Creating session manager.")
 
     try:
-        serve(session_manager, "0.0.0.0:50000")
+        serve(session_manager, f"0.0.0.0:{sm_port}")
     except Exception as e:
         logger.error("Error whilst serving the session manager.")
         logger.exception(e)

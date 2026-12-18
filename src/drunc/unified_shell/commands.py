@@ -32,8 +32,8 @@ from drunc.process_manager.utils import (
     tabulate_process_instance_list,
 )
 from drunc.unified_shell.context import UnifiedShellContext, UnifiedShellMode
-from drunc.utils.shell_utils import InterruptedCommand, format_table_width, log_pm_cmd
-from drunc.utils.utils import get_logger, log_echo
+from drunc.utils.shell_utils import InterruptedCommand, log_pm_cmd
+from drunc.utils.utils import format_table_width, get_logger, log_echo
 
 
 @click.command("boot")
@@ -56,12 +56,23 @@ from drunc.utils.utils import get_logger, log_echo
     default=0.1,
     help="Sleep between app boot, in seconds. This may be useful if you have are using SSHPM, and have SSHD's maxstartups setting set to a low value.",
 )
+@click.option(
+    "-e",
+    "--execution-path",
+    type=click.Path(exists=True, file_okay=False, writable=True, resolve_path=True),
+    default=None,
+    help=(
+        "Define the working path for which the booted applications will operate. Sets "
+        "the current working directory for all operations."
+    ),
+)
 @click.pass_obj
 def boot(
     obj: UnifiedShellContext,
     override_logs: bool | None,
     controller_log_level: ControllerLogLevel | None,
     sleep_between_app_boot: float = 0,
+    execution_path: str | None = None,
 ) -> None:
     log = get_logger("unified_shell.boot")
     log_pm_cmd(obj)
@@ -94,6 +105,7 @@ def boot(
             log_level=controller_log_level,
             override_logs=override_logs_boot,
             sleep_between_app_boot=sleep_between_app_boot,
+            execution_path=execution_path,
         )
         if results is None:
             log.error("Boot request did not return any results.")
@@ -360,7 +372,7 @@ def terminate(
         result, "Terminated process", False, width=width
     )
 
-    table = format_table_width(obj, table, fit=fit)
+    table = format_table_width(obj._console, table, fit=fit)
     obj.print(table, soft_wrap=not fit)
     obj.delete_driver("controller")
 

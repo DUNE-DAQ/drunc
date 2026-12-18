@@ -1,6 +1,7 @@
 """Driver for the session manager service."""
 
 import grpc
+from druncschema.common_pb2 import LoggerTarget, SendLogRequest, SendLogResponse
 from druncschema.description_pb2 import Description
 from druncschema.request_response_pb2 import Request
 from druncschema.session_manager_pb2 import (
@@ -105,7 +106,11 @@ class SessionManagerDriver:
         return response
 
     def load_session(
-        self, file: str, session_id: str, timeout: int | float = 60
+        self,
+        file: str,
+        session_id: str,
+        name: str,
+        timeout: int | float = 60,
     ) -> LoadSessionResponse:
         """Load a session based on the provided configuration key.
 
@@ -125,9 +130,40 @@ class SessionManagerDriver:
             config_key=ConfigKey(
                 file=file,
                 session_id=session_id,
-            )
+            ),
+            name=name,
         )
 
         response: LoadSessionResponse = self.stub.load_session(request, timeout=timeout)
 
+        return response
+
+    def send_log(
+        self,
+        text: str,
+        severity: str = "INFO",
+        logger: LoggerTarget.ValueType = LoggerTarget.MAIN,
+        timeout: int | float = 60,
+    ) -> SendLogResponse:
+        """Send a log message to the process manager over gRPC.
+
+        Args:
+            text: The message to log.
+            severity: The log severity, such as ``INFO`` or ``ERROR``.
+            logger: The server logger target.
+            timeout: The gRPC request timeout in seconds.
+
+        Returns:
+            The response from the process manager.
+
+        Raises:
+            grpc.RpcError: If the gRPC request fails.
+        """
+        request = SendLogRequest(
+            token=copy_token(self.token),
+            text=text,
+            severity=severity,
+            logger=logger,
+        )
+        response: SendLogResponse = self.stub.send_log(request, timeout=timeout)
         return response

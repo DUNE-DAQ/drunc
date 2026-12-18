@@ -165,7 +165,7 @@ def test_list_all_configs_dals_missing(
 
 def test_load_session(session_manager, mock_context, mock_logger):
     """
-    Test loading a session with a given configuration key.
+    Test loading a session with an explicit name.
     """
     session_file = "dummy_config_file"
     session_id = "dummy_config_session_id"
@@ -173,7 +173,7 @@ def test_load_session(session_manager, mock_context, mock_logger):
     session_user = "session_user"
 
     mock_config = ConfigKey(file=session_file, session_id=session_id)
-    mock_request = LoadSessionRequest(config_key=mock_config)
+    mock_request = LoadSessionRequest(config_key=mock_config, name=session_name)
 
     response = session_manager.load_session(mock_request, mock_context)
     session = session_manager._active_sessions[session_id]
@@ -189,6 +189,31 @@ def test_load_session(session_manager, mock_context, mock_logger):
     assert response.session.config_key == mock_config
 
 
+def test_load_session_custom_name(session_manager, mock_context):
+    mock_config = ConfigKey(file="dummy_config_file", session_id="custom_session_id")
+    mock_request = LoadSessionRequest(config_key=mock_config, name="custom_name")
+
+    response = session_manager.load_session(mock_request, mock_context)
+
+    assert response.session.name == "custom_name"
+    assert session_manager._active_sessions["custom_session_id"].name == "custom_name"
+
+
+@pytest.mark.parametrize("name", [None, "", "   ", "\t\n"])
+def test_load_session_rejects_empty_name(session_manager, mock_context, name):
+    mock_request = LoadSessionRequest(
+        config_key=ConfigKey(file="dummy_config_file", session_id="session_id")
+    )
+    if name is not None:
+        mock_request.name = name
+
+    with pytest.raises(DruncSetupException) as excinfo:
+        session_manager.load_session(mock_request, mock_context)
+
+    assert "Session name must not be empty" in excinfo.value.details
+    assert not session_manager._active_sessions
+
+
 def test_load_session_duplicate_id(session_manager, mock_context):
     """
     Test loading a session with a duplicate session ID.
@@ -197,7 +222,7 @@ def test_load_session_duplicate_id(session_manager, mock_context):
     session_id = "dummy_config_session_id"
 
     mock_config = ConfigKey(file=session_file, session_id=session_id)
-    mock_request = LoadSessionRequest(config_key=mock_config)
+    mock_request = LoadSessionRequest(config_key=mock_config, name="session_name")
 
     session_manager.load_session(mock_request, mock_context)
     with pytest.raises(DruncSetupException) as excinfo:

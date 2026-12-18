@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Lock
 
 from conffwk import Configuration
+from druncschema.common_pb2 import LoggerTarget, SendLogRequest, SendLogResponse
 from druncschema.description_pb2 import CommandDescription, Description
 from druncschema.request_response_pb2 import (
     Request,
@@ -24,7 +25,7 @@ from grpc import ServicerContext
 
 from drunc.exceptions import DruncSetupException
 from drunc.session_manager.configuration import SessionManagerConfHandler
-from drunc.utils.utils import get_logger, pid_info_str
+from drunc.utils.utils import get_logger, log_echo, pid_info_str
 
 
 class SessionManager(abc.ABC, SessionManagerServicer):
@@ -88,6 +89,12 @@ class SessionManager(abc.ABC, SessionManagerServicer):
                 data_type=["None"],
                 help="Load a session based on the provided configuration key.",
                 return_type="session_manager_pb2.LoadSessionResponse",
+            ),
+            CommandDescription(
+                name="send_log",
+                data_type=["common_pb2.SendLogRequest"],
+                help="Log a message on the session manager server.",
+                return_type="common_pb2.SendLogResponse",
             ),
         ]
 
@@ -192,6 +199,17 @@ class SessionManager(abc.ABC, SessionManagerServicer):
             flag=ResponseFlag.EXECUTED_SUCCESSFULLY,
         )
 
+    def send_log(
+        self, request: SendLogRequest, context: ServicerContext
+    ) -> SendLogResponse:
+        """Log a message on the session manager server."""
+        target_log = self.log if request.logger == LoggerTarget.MAIN else log_echo
+        level = request.severity.lower()
+        getattr(target_log, level, target_log.info)(request.text)
+        return SendLogResponse(
+            token=None, name=self.name, flag=ResponseFlag.EXECUTED_SUCCESSFULLY
+        )
+
     def load_session(
         self, request: LoadSessionRequest, context: ServicerContext
     ) -> LoadSessionResponse:
@@ -206,12 +224,20 @@ class SessionManager(abc.ABC, SessionManagerServicer):
         """
         self.log.debug(f"{self.name} running load_session")
 
+        if not request.name.strip():
+            raise DruncSetupException(
+                message="Unable to load session",
+                details="Session name must not be empty or whitespace-only.",
+            )
+
         file = request.config_key.file
         session_id = request.config_key.session_id
         self.log.info(f"Loading session: '{session_id}' from file: '{file}'")
 
         session = ActiveSession(
-            name="session_name", user="session_user", config_key=request.config_key
+            name=request.name,
+            user="session_user",
+            config_key=request.config_key,
         )
 
         with self._active_sessions_lock:

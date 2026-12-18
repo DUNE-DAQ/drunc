@@ -2,7 +2,6 @@ import abc
 import re
 import sys
 import threading
-import time
 from collections import Counter
 
 from daqpytools.logging import LogHandlerConf, exceptions, setup_daq_ers_logger
@@ -168,9 +167,58 @@ class ProcessManager(abc.ABC, ProcessManagerServicer):
         return self.configuration.get_log_path()
 
     def __del__(self) -> None:
-        if hasattr(self, "opmon_publisher") and self.opmon_publisher is not None:
-            self.stop_event.set()
-            self.thread.join()
+        self.stop_opmon_publishing()
+
+    def shutdown(self) -> None:
+        """
+        Release process manager owned resources after the gRPC server has stopped.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+        self._shutdown_impl()
+
+    def _shutdown_impl(self) -> None:
+        """
+        Release the resources owned by the process manager.
+
+        Subclasses that own further resources override this and call the parent
+        implementation.
+
+        Args:
+            None
+
+        Returns:
+            None
+        """
+        self.stop_opmon_publishing()
+
+    def stop_opmon_publishing(self, timeout_s: float = 1.0) -> None:
+        """
+        Stop the opmon publishing thread, waiting at most `timeout_s` for it to exit.
+
+        Args:
+            timeout_s: Maximum time in seconds to wait for the thread to exit.
+
+        Returns:
+            None
+        """
+
+        # Check if the publishing thread and stop event exist before stopping them.
+        thread = getattr(self, "thread", None)
+        stop_event = getattr(self, "stop_event", None)
+        if thread is None or stop_event is None:
+            return
+
+        # Signal the publishing thread to stop.
+        stop_event.set()
+
+        # If the publishing thread is the current thread, it cannot be joined.
+        if thread is not threading.current_thread():
+            thread.join(timeout=timeout_s)
 
     def publish(self, q: ProcessQuery, interval_s: float = 10.0) -> None:
         tech_name = self.configuration.pm_type.name
@@ -207,7 +255,9 @@ class ProcessManager(abc.ABC, ProcessManagerServicer):
                         custom_origin={"drunc_session": sesh},
                     )
 
-            time.sleep(interval_s)
+            # Wait on the stop event rather than sleeping, so that a shutdown request
+            # stops the thread immediately
+            self.stop_event.wait(interval_s)
 
     @abc.abstractmethod
     def _boot_impl(self, boot_request: BootRequest) -> ProcessInstanceList:

@@ -295,6 +295,12 @@ def command_description_list():
             help="Load a session based on the provided configuration key.",
             return_type="session_manager_pb2.LoadSessionResponse",
         ),
+        CommandDescription(
+            name="send_log",
+            data_type=["common_pb2.SendLogRequest"],
+            help="Log a message on the session manager server.",
+            return_type="common_pb2.SendLogResponse",
+        ),
     ]
 
 

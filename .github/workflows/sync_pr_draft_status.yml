@@ -1,0 +1,53 @@
+name: Sync PR status with draft state on DRUNC Internal project
+# When a pull request's draft state changes, this workflow sets its Status on the DRUNC
+# Internal project board:
+# - Converted to draft -> In progress
+# - Ready for review   -> Ready for review
+# New PRs that are opened as non-draft are converted to draft by pr_review.yml, which
+# also triggers this workflow and sets them to In progress.
+
+on:
+  pull_request:
+    types:
+      - converted_to_draft
+      - ready_for_review
+
+# Only the latest draft state of a pull request matters, so cancel older runs
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+# Remove the default GITHUB_TOKEN permissions to use least privilege access.
+# This works generically for all workflows, so can be duplicated for other repos should they choose to use smaller project tracking boards.
+permissions: {}
+
+jobs:
+  # Allows the dunedaqbot jobs to skip where necessary: PRs from forks and runs inside
+  # forks do not receive the bot token (BOT_CI_ISSUES), so skip instead of failing.
+  bot_token:
+    uses: ./.github/workflows/bot_token_check.yml
+    with:
+      token-name: BOT_CI_ISSUES
+    secrets:
+      token: ${{ secrets.BOT_CI_ISSUES }}
+
+  sync_draft_status:
+    name: Set DRUNC Internal status from draft state
+    needs: bot_token
+    if: needs.bot_token.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # Check out the scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Do not use the default GITHUB_TOKEN
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-scripts
+
+      # Set the pull request's Status on the DRUNC Internal project
+      - name: Set DRUNC Internal status
+        env:
+          GITHUB_TOKEN: ${{ secrets.BOT_CI_ISSUES }} # Bot token with org project access
+        run: python .github/scripts/sync_pr_draft_status.py
