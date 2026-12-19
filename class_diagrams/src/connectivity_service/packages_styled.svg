@@ -12,7 +12,7 @@
 <!-- drunc.connectivity_service -->
 <g id="node1" class="node">
 <title>drunc.connectivity_service</title>
-<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/connectivity_service/__init__.py" xlink:title="drunc.connectivity_service" target="_blank">
+<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/connectivity_service/__init__.py" xlink:title="drunc.connectivity_service" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="146.5,-36 0,-36 0,0 146.5,0 146.5,-36"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.connectivity_service</text>
 </a>
@@ -21,7 +21,7 @@
 <!-- drunc.connectivity_service.client -->
 <g id="node2" class="node">
 <title>drunc.connectivity_service.client</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/connectivity_service/client.py" xlink:title="drunc.connectivity_service.client" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/connectivity_service/client.py" xlink:title="drunc.connectivity_service.client" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="366.5,-36 190,-36 190,0 366.5,0 366.5,-36"/>
 <text xml:space="preserve" text-anchor="start" x="198" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.connectivity_service.client</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- drunc.connectivity_service.exceptions -->
 <g id="node3" class="node">
 <title>drunc.connectivity_service.exceptions</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/connectivity_service/exceptions.py" xlink:title="drunc.connectivity_service.exceptions" target="_blank">
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/connectivity_service/exceptions.py" xlink:title="drunc.connectivity_service.exceptions" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="379.62,-137 176.88,-137 176.88,-101 379.62,-101 379.62,-137"/>
 <text xml:space="preserve" text-anchor="start" x="184.88" y="-115.88" font-family="Helvetica,sans-Serif" font-size="10.00">drunc.connectivity_service.exceptions</text>
 </a>

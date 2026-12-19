@@ -21,7 +21,7 @@
 <!-- drunc.utils.flask_manager.CannotStartFlaskManager -->
 <g id="node2" class="node">
 <title>drunc.utils.flask_manager.CannotStartFlaskManager</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/flask_manager.py#L66" xlink:title="{CannotStartFlaskManager|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/flask_manager.py#L66" xlink:title="{CannotStartFlaskManager|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="290.5,-95 290.5,-136.5 433.25,-136.5 433.25,-95 290.5,-95"/>
 <text xml:space="preserve" text-anchor="start" x="298.5" y="-123" font-family="Helvetica,sans-Serif" font-size="10.00">CannotStartFlaskManager</text>
 <polyline fill="none" stroke="#8b7355" points="290.5,-115.75 433.25,-115.75"/>
@@ -33,7 +33,7 @@
 <!-- drunc.utils.configuration.ConfHandler -->
 <g id="node3" class="node">
 <title>drunc.utils.configuration.ConfHandler</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/configuration.py#L116" xlink:title="{ConfHandler|class_name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;controller_id : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;db : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;initial_data : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : Logger&lt;br ALIGN=&quot;LEFT&quot;/&gt;oks_key : OKSKey \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;oks_path : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;process_id : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;process_id_infra : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;root_id : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;session_name : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;type&lt;br ALIGN=&quot;LEFT&quot;/&gt;|copy_oks_key(): OKSKey \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;from_oks(url: str, oks_key: OKSKey, session_name: str \| None): Self&lt;br ALIGN=&quot;LEFT&quot;/&gt;from_pbany(data: object, session_name: str \| None): Self&lt;br ALIGN=&quot;LEFT&quot;/&gt;from_pyobject(data: object, session_name: str \| None): Self&lt;br ALIGN=&quot;LEFT&quot;/&gt;populate_from_pbany(pbany_data: object): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/configuration.py#L116" xlink:title="{ConfHandler|class_name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;controller_id : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;db : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;initial_data : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : Logger&lt;br ALIGN=&quot;LEFT&quot;/&gt;oks_key : OKSKey \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;oks_path : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;process_id : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;process_id_infra : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;root_id : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;session_name : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;type&lt;br ALIGN=&quot;LEFT&quot;/&gt;|copy_oks_key(): OKSKey \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;from_oks(url: str, oks_key: OKSKey, session_name: str \| None): Self&lt;br ALIGN=&quot;LEFT&quot;/&gt;from_pbany(data: object, session_name: str \| None): Self&lt;br ALIGN=&quot;LEFT&quot;/&gt;from_pyobject(data: object, session_name: str \| None): Self&lt;br ALIGN=&quot;LEFT&quot;/&gt;populate_from_pbany(pbany_data: object): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="353,-309.25 353,-562.75 696.75,-562.75 696.75,-309.25 353,-309.25"/>
 <text xml:space="preserve" text-anchor="start" x="494.5" y="-549.25" font-family="Helvetica,sans-Serif" font-size="10.00">ConfHandler</text>
 <polyline fill="none" stroke="#8b7355" points="353,-542 696.75,-542"/>
@@ -61,7 +61,7 @@
 <!-- drunc.utils.configuration.ConfTypeNotSupported -->
 <g id="node4" class="node">
 <title>drunc.utils.configuration.ConfTypeNotSupported</title>
-<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/configuration.py#L80" xlink:title="{ConfTypeNotSupported|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/configuration.py#L80" xlink:title="{ConfTypeNotSupported|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="616,-95 616,-136.5 743.75,-136.5 743.75,-95 616,-95"/>
 <text xml:space="preserve" text-anchor="start" x="624" y="-123" font-family="Helvetica,sans-Serif" font-size="10.00">ConfTypeNotSupported</text>
 <polyline fill="none" stroke="#8b7355" points="616,-115.75 743.75,-115.75"/>
@@ -73,7 +73,7 @@
 <!-- drunc.utils.configuration.ConfTypes -->
 <g id="node5" class="node">
 <title>drunc.utils.configuration.ConfTypes</title>
-<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/configuration.py#L13" xlink:title="{ConfTypes|name&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/configuration.py#L13" xlink:title="{ConfTypes|name&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="786.75,-84.62 786.75,-146.88 853,-146.88 853,-84.62 786.75,-84.62"/>
 <text xml:space="preserve" text-anchor="start" x="794.75" y="-133.38" font-family="Helvetica,sans-Serif" font-size="10.00">ConfTypes</text>
 <polyline fill="none" stroke="#8b7355" points="786.75,-126.12 853,-126.12"/>
@@ -86,7 +86,7 @@
 <!-- drunc.utils.configuration.ConfigurationNotFound -->
 <g id="node6" class="node">
 <title>drunc.utils.configuration.ConfigurationNotFound</title>
-<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/configuration.py#L66" xlink:title="{ConfigurationNotFound|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node6"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/configuration.py#L66" xlink:title="{ConfigurationNotFound|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="896,-95 896,-136.5 1023.75,-136.5 1023.75,-95 896,-95"/>
 <text xml:space="preserve" text-anchor="start" x="904" y="-123" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigurationNotFound</text>
 <polyline fill="none" stroke="#8b7355" points="896,-115.75 1023.75,-115.75"/>
@@ -98,7 +98,7 @@
 <!-- drunc.utils.utils.ControlType -->
 <g id="node7" class="node">
 <title>drunc.utils.utils.ControlType</title>
-<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/utils.py#L598" xlink:title="{ControlType|name&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node7"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/utils.py#L598" xlink:title="{ControlType|name&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1067,-84.62 1067,-146.88 1140.75,-146.88 1140.75,-84.62 1067,-84.62"/>
 <text xml:space="preserve" text-anchor="start" x="1075" y="-133.38" font-family="Helvetica,sans-Serif" font-size="10.00">ControlType</text>
 <polyline fill="none" stroke="#8b7355" points="1067,-126.12 1140.75,-126.12"/>
@@ -111,7 +111,7 @@
 <!-- drunc.utils.grpc_classes.DecodedResponse -->
 <g id="node8" class="node">
 <title>drunc.utils.grpc_classes.DecodedResponse</title>
-<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_classes.py#L4" xlink:title="{DecodedResponse|children : list[&#39;DecodedResponse&#39;]&lt;br ALIGN=&quot;LEFT&quot;/&gt;data : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;flag : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;token : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;|to_string(obj: &#39;DecodedResponse&#39;, prefix: str): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node8"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/grpc_classes.py#L4" xlink:title="{DecodedResponse|children : list[&#39;DecodedResponse&#39;]&lt;br ALIGN=&quot;LEFT&quot;/&gt;data : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;flag : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;token : NoneType&lt;br ALIGN=&quot;LEFT&quot;/&gt;|to_string(obj: &#39;DecodedResponse&#39;, prefix: str): str&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1183.62,-59.12 1183.62,-172.38 1438.12,-172.38 1438.12,-59.12 1183.62,-59.12"/>
 <text xml:space="preserve" text-anchor="start" x="1265.88" y="-158.88" font-family="Helvetica,sans-Serif" font-size="10.00">DecodedResponse</text>
 <polyline fill="none" stroke="#8b7355" points="1183.62,-151.62 1438.12,-151.62"/>
@@ -153,7 +153,7 @@
 <!-- drunc.utils.flask_manager.FlaskManager -->
 <g id="node10" class="node">
 <title>drunc.utils.flask_manager.FlaskManager</title>
-<g id="a_node10"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/flask_manager.py#L72" xlink:title="{FlaskManager|app : Flask&lt;br ALIGN=&quot;LEFT&quot;/&gt;flask : Process \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;gunicorn_pid : NoneType, int \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;host : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;joined : bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;port : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;prod_app : GunicornStandaloneApplication \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;ready : bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;ready_lock : lock&lt;br ALIGN=&quot;LEFT&quot;/&gt;workers : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;|is_ready(): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;is_terminated(): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;restart_renew(): &#39;FlaskManager&#39;&lt;br ALIGN=&quot;LEFT&quot;/&gt;run(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;stop(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node10"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/flask_manager.py#L72" xlink:title="{FlaskManager|app : Flask&lt;br ALIGN=&quot;LEFT&quot;/&gt;flask : Process \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;gunicorn_pid : NoneType, int \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;host : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;joined : bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;port : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;prod_app : GunicornStandaloneApplication \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;ready : bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;ready_lock : lock&lt;br ALIGN=&quot;LEFT&quot;/&gt;workers : int&lt;br ALIGN=&quot;LEFT&quot;/&gt;|is_ready(): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;is_terminated(): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;restart_renew(): &#39;FlaskManager&#39;&lt;br ALIGN=&quot;LEFT&quot;/&gt;run(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;stop(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1606.12,-309.25 1606.12,-562.75 1863.62,-562.75 1863.62,-309.25 1606.12,-309.25"/>
 <text xml:space="preserve" text-anchor="start" x="1700.38" y="-549.25" font-family="Helvetica,sans-Serif" font-size="10.00">FlaskManager</text>
 <polyline fill="none" stroke="#8b7355" points="1606.12,-542 1863.62,-542"/>
@@ -181,7 +181,7 @@
 <!-- drunc.utils.grpc_utils.GrpcErrorDetails -->
 <g id="node11" class="node">
 <title>drunc.utils.grpc_utils.GrpcErrorDetails</title>
-<g id="a_node11"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_utils.py#L252" xlink:title="{GrpcErrorDetails|code : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;details : list[str \| Message]&lt;br ALIGN=&quot;LEFT&quot;/&gt;message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node11"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/grpc_utils.py#L252" xlink:title="{GrpcErrorDetails|code : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;details : list[str \| Message]&lt;br ALIGN=&quot;LEFT&quot;/&gt;message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1935,-71.88 1935,-159.62 2080.75,-159.62 2080.75,-71.88 1935,-71.88"/>
 <text xml:space="preserve" text-anchor="start" x="1967.75" y="-146.12" font-family="Helvetica,sans-Serif" font-size="10.00">GrpcErrorDetails</text>
 <polyline fill="none" stroke="#8b7355" points="1935,-138.88 2080.75,-138.88"/>
@@ -196,7 +196,7 @@
 <!-- drunc.utils.flask_manager.GunicornStandaloneApplication -->
 <g id="node12" class="node">
 <title>drunc.utils.flask_manager.GunicornStandaloneApplication</title>
-<g id="a_node12"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/flask_manager.py#L29" xlink:title="{GunicornStandaloneApplication|application : Flask&lt;br ALIGN=&quot;LEFT&quot;/&gt;options : dict&lt;br ALIGN=&quot;LEFT&quot;/&gt;|load(): Flask&lt;br ALIGN=&quot;LEFT&quot;/&gt;load_config(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node12"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/flask_manager.py#L29" xlink:title="{GunicornStandaloneApplication|application : Flask&lt;br ALIGN=&quot;LEFT&quot;/&gt;options : dict&lt;br ALIGN=&quot;LEFT&quot;/&gt;|load(): Flask&lt;br ALIGN=&quot;LEFT&quot;/&gt;load_config(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="1723.38,-71.88 1723.38,-159.62 1892.38,-159.62 1892.38,-71.88 1723.38,-71.88"/>
 <text xml:space="preserve" text-anchor="start" x="1731.38" y="-146.12" font-family="Helvetica,sans-Serif" font-size="10.00">GunicornStandaloneApplication</text>
 <polyline fill="none" stroke="#8b7355" points="1723.38,-138.88 1892.38,-138.88"/>
@@ -234,7 +234,7 @@
 <!-- drunc.utils.utils.IncorrectAddress -->
 <g id="node13" class="node">
 <title>drunc.utils.utils.IncorrectAddress</title>
-<g id="a_node13"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/utils.py#L454" xlink:title="{IncorrectAddress|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node13"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/utils.py#L454" xlink:title="{IncorrectAddress|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2124,-95 2124,-136.5 2221.75,-136.5 2221.75,-95 2124,-95"/>
 <text xml:space="preserve" text-anchor="start" x="2132" y="-123" font-family="Helvetica,sans-Serif" font-size="10.00">IncorrectAddress</text>
 <polyline fill="none" stroke="#8b7355" points="2124,-115.75 2221.75,-115.75"/>
@@ -246,7 +246,7 @@
 <!-- drunc.utils.shell_utils.InterruptedCommand -->
 <g id="node14" class="node">
 <title>drunc.utils.shell_utils.InterruptedCommand</title>
-<g id="a_node14"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/shell_utils.py#L20" xlink:title="{InterruptedCommand|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node14"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/shell_utils.py#L20" xlink:title="{InterruptedCommand|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2264.75,-95 2264.75,-136.5 2385,-136.5 2385,-95 2264.75,-95"/>
 <text xml:space="preserve" text-anchor="start" x="2272.75" y="-123" font-family="Helvetica,sans-Serif" font-size="10.00">InterruptedCommand</text>
 <polyline fill="none" stroke="#8b7355" points="2264.75,-115.75 2385,-115.75"/>
@@ -258,7 +258,7 @@
 <!-- drunc.utils.configuration.OKSKey -->
 <g id="node15" class="node">
 <title>drunc.utils.configuration.OKSKey</title>
-<g id="a_node15"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/configuration.py#L96" xlink:title="{OKSKey|class_name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;obj_uid : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;schema_file : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;session : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node15"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/configuration.py#L96" xlink:title="{OKSKey|class_name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;obj_uid : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;schema_file : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;session : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="476.75,-65.5 476.75,-166 573,-166 573,-65.5 476.75,-65.5"/>
 <text xml:space="preserve" text-anchor="start" x="505.75" y="-152.5" font-family="Helvetica,sans-Serif" font-size="10.00">OKSKey</text>
 <polyline fill="none" stroke="#8b7355" points="476.75,-145.25 573,-145.25"/>
@@ -281,7 +281,7 @@
 <!-- drunc.utils.grpc_utils.RichErrorClientInterceptor -->
 <g id="node16" class="node">
 <title>drunc.utils.grpc_utils.RichErrorClientInterceptor</title>
-<g id="a_node16"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_utils.py#L557" xlink:title="{RichErrorClientInterceptor|log&lt;br ALIGN=&quot;LEFT&quot;/&gt;|intercept_unary_unary(continuation, client_call_details, request)&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node16"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/grpc_utils.py#L557" xlink:title="{RichErrorClientInterceptor|log&lt;br ALIGN=&quot;LEFT&quot;/&gt;|intercept_unary_unary(continuation, client_call_details, request)&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2427.75,-84.62 2427.75,-146.88 2758,-146.88 2758,-84.62 2427.75,-84.62"/>
 <text xml:space="preserve" text-anchor="start" x="2529.88" y="-133.38" font-family="Helvetica,sans-Serif" font-size="10.00">RichErrorClientInterceptor</text>
 <polyline fill="none" stroke="#8b7355" points="2427.75,-126.12 2758,-126.12"/>
@@ -294,7 +294,7 @@
 <!-- drunc.utils.grpc_utils.RichErrorServerInterceptor -->
 <g id="node17" class="node">
 <title>drunc.utils.grpc_utils.RichErrorServerInterceptor</title>
-<g id="a_node17"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_utils.py#L437" xlink:title="{RichErrorServerInterceptor|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|intercept_service(continuation: Callable[[grpc.HandlerCallDetails], grpc.RpcMethodHandler[object, object] \| None], handler_call_details: grpc.HandlerCallDetails): grpc.RpcMethodHandler[object, object] \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node17"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/grpc_utils.py#L437" xlink:title="{RichErrorServerInterceptor|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|intercept_service(continuation: Callable[[grpc.HandlerCallDetails], grpc.RpcMethodHandler[object, object] \| None], handler_call_details: grpc.HandlerCallDetails): grpc.RpcMethodHandler[object, object] \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="2801.12,-95 2801.12,-136.5 3832.62,-136.5 3832.62,-95 2801.12,-95"/>
 <text xml:space="preserve" text-anchor="start" x="3252.38" y="-123" font-family="Helvetica,sans-Serif" font-size="10.00">RichErrorServerInterceptor</text>
 <polyline fill="none" stroke="#8b7355" points="2801.12,-115.75 3832.62,-115.75"/>
@@ -306,7 +306,7 @@
 <!-- drunc.utils.grpc_utils.ServerTimeout -->
 <g id="node18" class="node">
 <title>drunc.utils.grpc_utils.ServerTimeout</title>
-<g id="a_node18"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_utils.py#L115" xlink:title="{ServerTimeout|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node18"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/grpc_utils.py#L115" xlink:title="{ServerTimeout|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="3875.88,-84.62 3875.88,-146.88 3963.88,-146.88 3963.88,-84.62 3875.88,-84.62"/>
 <text xml:space="preserve" text-anchor="start" x="3883.88" y="-133.38" font-family="Helvetica,sans-Serif" font-size="10.00">ServerTimeout</text>
 <polyline fill="none" stroke="#8b7355" points="3875.88,-126.12 3963.88,-126.12"/>
@@ -319,7 +319,7 @@
 <!-- drunc.utils.grpc_utils.ServerUnreachable -->
 <g id="node19" class="node">
 <title>drunc.utils.grpc_utils.ServerUnreachable</title>
-<g id="a_node19"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_utils.py#L102" xlink:title="{ServerUnreachable|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node19"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/grpc_utils.py#L102" xlink:title="{ServerUnreachable|message : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4007.38,-84.62 4007.38,-146.88 4116.38,-146.88 4116.38,-84.62 4007.38,-84.62"/>
 <text xml:space="preserve" text-anchor="start" x="4015.38" y="-133.38" font-family="Helvetica,sans-Serif" font-size="10.00">ServerUnreachable</text>
 <polyline fill="none" stroke="#8b7355" points="4007.38,-126.12 4116.38,-126.12"/>
@@ -332,7 +332,7 @@
 <!-- drunc.utils.shell_utils.ShellContext -->
 <g id="node20" class="node">
 <title>drunc.utils.shell_utils.ShellContext</title>
-<g id="a_node20"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/shell_utils.py#L40" xlink:title="{ShellContext|address : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;console : Console&lt;br ALIGN=&quot;LEFT&quot;/&gt;dynamic_commands : set[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;session_name : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;shell_id : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;|&lt;I&gt;create_drivers&lt;/I&gt;(): MutableMapping[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;delete_driver(name: str): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_controller_driver(quiet_fail: bool): ControllerDriver&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_driver(name: str \| None, quiet_fail: bool): object&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_pm_driver(quiet_fail: bool): ProcessManagerDriver&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_shell_id(): str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_token(): Token&lt;br ALIGN=&quot;LEFT&quot;/&gt;has_driver(name: str): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;print(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;print_status_summary(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;reset(address: str): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;rule(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;set_driver(name: str, driver: object): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node20"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/shell_utils.py#L40" xlink:title="{ShellContext|address : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;console : Console&lt;br ALIGN=&quot;LEFT&quot;/&gt;dynamic_commands : set[str]&lt;br ALIGN=&quot;LEFT&quot;/&gt;session_name : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;shell_id : str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;|&lt;I&gt;create_drivers&lt;/I&gt;(): MutableMapping[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;delete_driver(name: str): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_controller_driver(quiet_fail: bool): ControllerDriver&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_driver(name: str \| None, quiet_fail: bool): object&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_pm_driver(quiet_fail: bool): ProcessManagerDriver&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_shell_id(): str \| None&lt;br ALIGN=&quot;LEFT&quot;/&gt;get_token(): Token&lt;br ALIGN=&quot;LEFT&quot;/&gt;has_driver(name: str): bool&lt;br ALIGN=&quot;LEFT&quot;/&gt;print(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;print_status_summary(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;reset(address: str): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;rule(): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;set_driver(name: str, driver: object): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4159.38,-0.5 4159.38,-231 4442.38,-231 4442.38,-0.5 4159.38,-0.5"/>
 <text xml:space="preserve" text-anchor="start" x="4269.75" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00">ShellContext</text>
 <polyline fill="none" stroke="#8b7355" points="4159.38,-210.25 4442.38,-210.25"/>
@@ -362,7 +362,7 @@
 <!-- drunc.utils.grpc_utils.UnpackingError -->
 <g id="node21" class="node">
 <title>drunc.utils.grpc_utils.UnpackingError</title>
-<g id="a_node21"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_utils.py#L26" xlink:title="{UnpackingError|data : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;format : type[Message]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node21"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/grpc_utils.py#L26" xlink:title="{UnpackingError|data : object&lt;br ALIGN=&quot;LEFT&quot;/&gt;format : type[Message]&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4485.5,-78.25 4485.5,-153.25 4616.25,-153.25 4616.25,-78.25 4485.5,-78.25"/>
 <text xml:space="preserve" text-anchor="start" x="4513.38" y="-139.75" font-family="Helvetica,sans-Serif" font-size="10.00">UnpackingError</text>
 <polyline fill="none" stroke="#8b7355" points="4485.5,-132.5 4616.25,-132.5"/>
@@ -393,7 +393,7 @@
 <!-- drunc.utils.grpc_utils._GRPCCallWrapper -->
 <g id="node23" class="node">
 <title>drunc.utils.grpc_utils._GRPCCallWrapper</title>
-<g id="a_node23"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/grpc_utils.py#L505" xlink:title="{_GRPCCallWrapper|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node23"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/grpc_utils.py#L505" xlink:title="{_GRPCCallWrapper|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4659.75,-95 4659.75,-136.5 4768,-136.5 4768,-95 4659.75,-95"/>
 <text xml:space="preserve" text-anchor="start" x="4667.75" y="-123" font-family="Helvetica,sans-Serif" font-size="10.00">_GRPCCallWrapper</text>
 <polyline fill="none" stroke="#8b7355" points="4659.75,-115.75 4768,-115.75"/>
@@ -405,7 +405,7 @@
 <!-- drunc.utils.configuration._OksDbProtocol -->
 <g id="node25" class="node">
 <title>drunc.utils.configuration._OksDbProtocol</title>
-<g id="a_node25"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/utils/configuration.py#L27" xlink:title="{_OksDbProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_dal(class_name: str, uid: str): object&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node25"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/utils/configuration.py#L27" xlink:title="{_OksDbProtocol|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|get_dal(class_name: str, uid: str): object&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="4811,-95 4811,-136.5 5022.75,-136.5 5022.75,-95 4811,-95"/>
 <text xml:space="preserve" text-anchor="start" x="4878.25" y="-123" font-family="Helvetica,sans-Serif" font-size="10.00">_OksDbProtocol</text>
 <polyline fill="none" stroke="#8b7355" points="4811,-115.75 5022.75,-115.75"/>

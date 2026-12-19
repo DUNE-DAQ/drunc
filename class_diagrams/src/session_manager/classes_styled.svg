@@ -12,7 +12,7 @@
 <!-- drunc.session_manager.exceptions.ChangeMeException -->
 <g id="node1" class="node">
 <title>drunc.session_manager.exceptions.ChangeMeException</title>
-<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/session_manager/exceptions.py#L6" xlink:title="{ChangeMeException|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
+<g id="a_node1"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/session_manager/exceptions.py#L6" xlink:title="{ChangeMeException|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="0,-61.88 0,-103.38 115.75,-103.38 115.75,-61.88 0,-61.88"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-89.88" font-family="Helvetica,sans-Serif" font-size="10.00">ChangeMeException</text>
 <polyline fill="none" stroke="#8b7355" points="0,-82.62 115.75,-82.62"/>
@@ -24,7 +24,7 @@
 <!-- drunc.session_manager.session_manager.SessionManager -->
 <g id="node2" class="node">
 <title>drunc.session_manager.session_manager.SessionManager</title>
-<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/session_manager/session_manager.py#L31" xlink:title="{SessionManager|configuration&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|describe(request: Request, context: ServicerContext): Description&lt;br ALIGN=&quot;LEFT&quot;/&gt;list_all_configs(request: Request, context: ServicerContext): AllConfigKeys&lt;br ALIGN=&quot;LEFT&quot;/&gt;list_all_sessions(request: Request, context: ServicerContext): AllActiveSessions&lt;br ALIGN=&quot;LEFT&quot;/&gt;load_session(request: LoadSessionRequest, context: ServicerContext): LoadSessionResponse&lt;br ALIGN=&quot;LEFT&quot;/&gt;send_log(request: SendLogRequest, context: ServicerContext): SendLogResponse&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node2"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/session_manager/session_manager.py#L31" xlink:title="{SessionManager|configuration&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;name : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|describe(request: Request, context: ServicerContext): Description&lt;br ALIGN=&quot;LEFT&quot;/&gt;list_all_configs(request: Request, context: ServicerContext): AllConfigKeys&lt;br ALIGN=&quot;LEFT&quot;/&gt;list_all_sessions(request: Request, context: ServicerContext): AllActiveSessions&lt;br ALIGN=&quot;LEFT&quot;/&gt;load_session(request: LoadSessionRequest, context: ServicerContext): LoadSessionResponse&lt;br ALIGN=&quot;LEFT&quot;/&gt;send_log(request: SendLogRequest, context: ServicerContext): SendLogResponse&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="49.62,-243 49.62,-381.75 520.12,-381.75 520.12,-243 49.62,-243"/>
 <text xml:space="preserve" text-anchor="start" x="244.75" y="-368.25" font-family="Helvetica,sans-Serif" font-size="10.00">SessionManager</text>
 <polyline fill="none" stroke="#8b7355" points="49.62,-361 520.12,-361"/>
@@ -43,7 +43,7 @@
 <!-- drunc.session_manager.configuration.SessionManagerConfHandler -->
 <g id="node3" class="node">
 <title>drunc.session_manager.configuration.SessionManagerConfHandler</title>
-<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/session_manager/configuration.py#L6" xlink:title="{SessionManagerConfHandler|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|&lt;I&gt;populate_from_dict&lt;/I&gt;(data: dict[str, object]): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node3"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/session_manager/configuration.py#L6" xlink:title="{SessionManagerConfHandler|&lt;br ALIGN=&quot;LEFT&quot;/&gt;|&lt;I&gt;populate_from_dict&lt;/I&gt;(data: dict[str, object]): None&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="159.12,-61.88 159.12,-103.38 410.62,-103.38 410.62,-61.88 159.12,-61.88"/>
 <text xml:space="preserve" text-anchor="start" x="214.38" y="-89.88" font-family="Helvetica,sans-Serif" font-size="10.00">SessionManagerConfHandler</text>
 <polyline fill="none" stroke="#8b7355" points="159.12,-82.62 410.62,-82.62"/>
@@ -63,7 +63,7 @@
 <!-- drunc.session_manager.interface.context.SessionManagerContext -->
 <g id="node4" class="node">
 <title>drunc.session_manager.interface.context.SessionManagerContext</title>
-<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/session_manager/interface/context.py#L5" xlink:title="{SessionManagerContext|shell_id : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|create_drivers(): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node4"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/session_manager/interface/context.py#L5" xlink:title="{SessionManagerContext|shell_id : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;|create_drivers(): dict[str, object]&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="454.12,-51.5 454.12,-113.75 627.62,-113.75 627.62,-51.5 454.12,-51.5"/>
 <text xml:space="preserve" text-anchor="start" x="481.62" y="-100.25" font-family="Helvetica,sans-Serif" font-size="10.00">SessionManagerContext</text>
 <polyline fill="none" stroke="#8b7355" points="454.12,-93 627.62,-93"/>
@@ -76,7 +76,7 @@
 <!-- drunc.session_manager.session_manager_driver.SessionManagerDriver -->
 <g id="node5" class="node">
 <title>drunc.session_manager.session_manager_driver.SessionManagerDriver</title>
-<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/4bc5d72fdc353dea3e122355923369c9d1708712/src/drunc/session_manager/session_manager_driver.py#L24" xlink:title="{SessionManagerDriver|address : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;channel : _Channel&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;stub&lt;br ALIGN=&quot;LEFT&quot;/&gt;token&lt;br ALIGN=&quot;LEFT&quot;/&gt;|describe(timeout: int \| float): Description&lt;br ALIGN=&quot;LEFT&quot;/&gt;list_all_configs(timeout: int \| float): AllConfigKeys&lt;br ALIGN=&quot;LEFT&quot;/&gt;list_all_sessions(timeout: int \| float): AllActiveSessions&lt;br ALIGN=&quot;LEFT&quot;/&gt;load_session(file: str, session_id: str, name: str, timeout: int \| float): LoadSessionResponse&lt;br ALIGN=&quot;LEFT&quot;/&gt;send_log(text: str, severity: str, logger: LoggerTarget.ValueType, timeout: int \| float): SendLogResponse&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
+<g id="a_node5"><a xlink:href="https://github.com/DUNE-DAQ/drunc/blob/d39d5f1437791b5dd7b34cc195d4c2e8b09642ce/src/drunc/session_manager/session_manager_driver.py#L24" xlink:title="{SessionManagerDriver|address : str&lt;br ALIGN=&quot;LEFT&quot;/&gt;channel : _Channel&lt;br ALIGN=&quot;LEFT&quot;/&gt;log : NoneType, RootLogger&lt;br ALIGN=&quot;LEFT&quot;/&gt;stub&lt;br ALIGN=&quot;LEFT&quot;/&gt;token&lt;br ALIGN=&quot;LEFT&quot;/&gt;|describe(timeout: int \| float): Description&lt;br ALIGN=&quot;LEFT&quot;/&gt;list_all_configs(timeout: int \| float): AllConfigKeys&lt;br ALIGN=&quot;LEFT&quot;/&gt;list_all_sessions(timeout: int \| float): AllActiveSessions&lt;br ALIGN=&quot;LEFT&quot;/&gt;load_session(file: str, session_id: str, name: str, timeout: int \| float): LoadSessionResponse&lt;br ALIGN=&quot;LEFT&quot;/&gt;send_log(text: str, severity: str, logger: LoggerTarget.ValueType, timeout: int \| float): SendLogResponse&lt;br ALIGN=&quot;LEFT&quot;/&gt;}" target="_blank">
 <polygon fill="#fff4b8" stroke="#8b7355" points="671.12,-0.5 671.12,-164.75 1186.62,-164.75 1186.62,-0.5 671.12,-0.5"/>
 <text xml:space="preserve" text-anchor="start" x="873.75" y="-151.25" font-family="Helvetica,sans-Serif" font-size="10.00">SessionManagerDriver</text>
 <polyline fill="none" stroke="#8b7355" points="671.12,-144 1186.62,-144"/>
