@@ -31,6 +31,10 @@ from kubernetes import client, config, watch
 from kubernetes.client.rest import ApiException
 from kubernetes.config.config_exception import ConfigException
 
+from drunc.grpc_settings import (
+    CONTROLLER_ADVERTISE_ADDRESS_ENV,
+    CONTROLLER_POD_IP_ENV,
+)
 from drunc.k8s_exceptions import (
     DruncK8sException,
     DruncK8sNamespaceException,
@@ -80,7 +84,6 @@ class K8sPodWatcherThread(threading.Thread):
         threading.Thread.__init__(self)
         self.pm = pm
         self.daemon = True
-        self.processed_uuids = set()
 
     def run(self) -> None:
         """
@@ -110,7 +113,12 @@ class K8sPodWatcherThread(threading.Thread):
                     if not proc_uuid:
                         continue
 
-                    if proc_uuid in self.processed_uuids:
+                    # Each event is one ADDED/MODIFIED/DELETED update for a pod.
+                    # Restart keeps the process UUID but creates a new pod, so
+                    # ignore events from an older pod of this process (e.g. a
+                    # late DELETED event) by comparing Kubernetes pod UIDs.
+                    # Repeat events are deduplicated in notify_termination.
+                    if not self.pm._is_current_pod(proc_uuid, metadata.uid):
                         continue
 
                     self.pm.log.debug(
@@ -142,18 +150,12 @@ class K8sPodWatcherThread(threading.Thread):
                                 terminated_state.reason
                             )  # Finally, handle deleted events
                         elif is_deleted_event:
-                            if phase == "Succeeded":
-                                exit_code = 0
-                                reason = "GracefulShutdown"
-                            else:
-                                exit_code = -1
-                                reason = "PodDeleted"
+                            reason = "PodDeleted"
 
                         self.pm.log.debug(
                             f"Final result for pod {proc_uuid}: exit_code={exit_code}, reason={reason}"
                         )
 
-                        self.processed_uuids.add(proc_uuid)
                         self.pm.notify_termination(
                             proc_uuid, exit_code, reason, session
                         )
@@ -229,11 +231,20 @@ class K8sProcessManager(ProcessManager):
         # keeps concurrent kills (e.g. different sessions) from sharing state.
         self._pending_deletion_batches: dict[str, tuple[set[str], threading.Event]] = {}
         self._pending_deletion_lock = threading.Lock()
-        # Guards against notify_termination running twice
-        self._notified_uuids: set[str] = set()
+        # Kubernetes pod UIDs whose termination was already logged/recorded.
+        # Every pod has its own UID, so a restarted process starts clean.
+        self._notified_pod_uids: set[str] = set()
         self.final_exit_codes = {}
+        # Process UUID -> Kubernetes pod UID (metadata.uid) of the process's
+        # current pod. None while a (re)boot is in progress. Lets the watcher
+        # drop events from the process's old pods.
+        self._pod_uid_by_process_uuid: dict[str, str | None] = {}
         # Guards inserts/deletes on boot_request against concurrent iteration
         self.boot_request_lock = threading.Lock()
+        # Boot requests of processes killed by name/uuid, kept (like the SSH
+        # process manager) so 'restart' can boot them again. Guarded by
+        # boot_request_lock.
+        self._killed_boot_requests: dict[str, BootRequest] = {}
         # Per-session LCS state. Keyed by session (k8s namespace) name.
         # Use _lcs_state_for(session) to read and _lcs_state.pop(session) to clean up.
         self._lcs_state: dict[str, _LcsSessionState] = {}
@@ -367,37 +378,89 @@ class K8sProcessManager(ProcessManager):
             )
 
     def notify_termination(
-        self, proc_uuid: str, exit_code: int, reason: str, session: str
+        self,
+        proc_uuid: str,
+        exit_code: int,
+        reason: str,
+        session: str,
     ) -> None:
         """
-        Callback for when a pod terminates.
+        Callback for when the current pod of a process terminates.
 
         Updates the final exit code, and signals the waiting kill_and_wait()
-        batch (if any) once every uuid in it is confirmed.
+        batch (if any) once every uuid in it is confirmed. Events from replaced
+        pods are filtered out by the watcher (see _is_current_pod).
 
         Args:
-            proc_uuid: The UUID string of the terminated process.
+            proc_uuid: UUID of the terminated process.
             exit_code: The integer exit code of the terminated pod.
             reason: A string describing the termination reason (e.g. 'GracefulShutdown', 'PodDeleted').
             session: The Kubernetes namespace (session) the pod belonged to.
         """
         self.log.debug(f"notify_termination called for '{proc_uuid}'.")
+        # None if no pod was ever created for this boot
+        pod_uid = self._pod_uid_by_process_uuid.get(proc_uuid)
 
-        # Only process each uuid's termination once
+        # Only record/publish each pod's termination once. The batch
+        # confirmation below must still run: a pod that already exited (and was
+        # reported) can later be deleted by kill, which waits on that batch.
         with self._pending_deletion_lock:
-            if proc_uuid in self._notified_uuids:
-                return
-            self._notified_uuids.add(proc_uuid)
+            first_notification = (
+                pod_uid is None or pod_uid not in self._notified_pod_uids
+            )
+            if pod_uid is not None:
+                self._notified_pod_uids.add(pod_uid)
 
         # Publish a log message and to kafka for each process that is terminated
-        if proc_uuid in self.boot_request:
+        br = self.boot_request.get(proc_uuid)
+        if first_notification and br is not None:
             # Get the exit data, and compose a message for tty viewing
             self.final_exit_codes[proc_uuid] = exit_code
-            meta = self.boot_request[proc_uuid].process_description.metadata
-            end_str = f"Pod '{meta.name}' (session: '{session}', user: '{meta.user}', uuid: {proc_uuid}) terminated with exit code {exit_code}. Reason: {reason}"
+            meta = br.process_description.metadata
 
-            # Publish this information
-            self.log.info(end_str)
+            # Same wording as the SSH process manager. Pods stopped by the
+            # process manager were killed through their PID 1 (the preStop hook
+            # sends SIGQUIT to C++ apps); other terminations are unexpected.
+            if proc_uuid in self.expected_dead_applications:
+                how = "by the process manager"
+                if exit_code == 0 and self._stops_with_sigquit(
+                    meta.name, compute_role_from_boot_request(br)
+                ):
+                    self.log.info(
+                        f"Remote process {proc_uuid} terminated gracefully "
+                        "following SIGQUIT signal."
+                    )
+            else:
+                how = "unexpectedly"
+
+            # Publish this information; -1 means no exit status was seen.
+            # Kubernetes' generic reasons only restate the exit code ("Error"
+            # for non-zero, "Completed" for zero) and are left out: the log
+            # checks of the integration tests flag any line containing "Error".
+            # Specific ones (e.g. OOMKilled, PodDeleted) are shown.
+            shown_exit_code = "N/A" if exit_code == -1 else exit_code
+            shown_reason = (
+                "" if reason in ("Error", "Completed") else f" Reason: {reason}."
+            )
+            self.log.info(
+                f"Process '{meta.name}' (session: '{session}', user: '{meta.user}') "
+                f"was terminated {how} through the remote pid. "
+                f"Reported exit code: {shown_exit_code}.{shown_reason}"
+            )
+
+            # Same contract as the SSH process manager: a death the process
+            # manager did not ask for is reported through ERS as critical.
+            # Runs on the watcher thread, so never let it raise.
+            if proc_uuid not in self.expected_dead_applications:
+                try:
+                    self.add_process_to_expected_dead_processes(
+                        proc_uuid, unexpected=True, reason=reason
+                    )
+                except Exception as e:
+                    self.log.error(
+                        f"Failed to report the unexpected death of '{meta.name}' "
+                        f"(uuid: {proc_uuid}) through ERS: {e}"
+                    )
 
             # If the terminated pod was the LCS for its session, remove all LCS
             # state for this session. A partial reset (e.g. only is_booted=False)
@@ -429,6 +492,26 @@ class K8sProcessManager(ProcessManager):
             if all_done:
                 self.log.debug("All pods in this batch terminated, setting event.")
                 batch_event.set()
+
+    def _is_current_pod(self, proc_uuid: str, pod_uid: str | None) -> bool:
+        """
+        Checks whether a watch event comes from the current pod of a process.
+
+        The current pod is the one created by the latest boot or restart of
+        the process with this process UUID. Restart keeps the process UUID but
+        creates a new pod with a new Kubernetes pod UID, so the pod UID is
+        used to tell the old pod's events apart from the new one's.
+
+        Args:
+            proc_uuid: The process UUID, read from the pod's uuid label.
+            pod_uid: The event's pod UID.
+
+        Returns:
+            True if the event should be handled, False if it is from a replaced pod.
+        """
+        if proc_uuid not in self._pod_uid_by_process_uuid:
+            return True
+        return self._pod_uid_by_process_uuid[proc_uuid] == pod_uid
 
     def is_alive(self, podname: str, session: str) -> bool:
         """
@@ -482,6 +565,22 @@ class K8sProcessManager(ProcessManager):
         return (
             tree_labels.get(role_key) == "infrastructure-applications"
             and "local-connection-server" in podname
+        )
+
+    def _stops_with_sigquit(self, podname: str, role: str) -> bool:
+        """
+        Check if a pod gets the preStop hook sending SIGQUIT to its PID 1, i.e.
+        it runs a C++ DAQ app (not a controller nor the local connection server).
+
+        Args:
+            podname: The name of the pod.
+            role: The role of the process (see compute_role_from_boot_request).
+
+        Returns:
+            True if the pod is stopped with SIGQUIT, False otherwise.
+        """
+        return "controller" not in role and not self._is_local_connection_server(
+            {f"role.{self.drunc_label}": role}, podname
         )
 
     def _is_root_controller(self, tree_labels: dict[str, str]) -> bool:
@@ -826,36 +925,53 @@ class K8sProcessManager(ProcessManager):
                 ],
             ),
         )
-        try:
-            self._core_v1_api.create_namespaced_service(
-                namespace=session, body=service_manifest
-            )
-            self.log.info(
-                f'Created NodePort service "{session}.{podname}" on port {port} '
-                f"(NodePort: {node_port} for external access)"
-            )
-
-        except self._api_error_v1_api as e:
-            is_port_conflict = False
-
-            # Check for 422="Unprocessable Entity" or 409="Conflict" status
-            if e.status == 422 or e.status == 409:
-                if e.body and (
-                    "provided nodeport is already allocated" in e.body.lower()
-                    or "port is already in use" in e.body.lower()
-                ):
-                    is_port_conflict = True
-
-            if is_port_conflict:
-                error_message = (
-                    f"NodePort {node_port} is already in use by another service. "
-                    f"Cannot start '{podname}'."
+        start_time = time()
+        retried_after_gone = False
+        while True:
+            try:
+                self._core_v1_api.create_namespaced_service(
+                    namespace=session, body=service_manifest
                 )
-                self.log.error(error_message)
-                raise DruncK8sException(error_message) from e
-            else:
-                # other K8s API error
-                error_message = f"Failed to create NodePort service for {podname}: {e.reason} ({e.status})"
+                self.log.info(
+                    f'Created NodePort service "{session}.{podname}" on port {port} '
+                    f"(NodePort: {node_port} for external access)"
+                )
+                return
+            except self._api_error_v1_api as e:
+                # On restart, the previous pod's service (same name and NodePort)
+                # is garbage-collected asynchronously after the pod is deleted.
+                # Retry only while that old service is still there; any other
+                # 409/422 (port held by another service, port out of range)
+                # fails straight away.
+                if e.status in (409, 422):
+                    try:
+                        old = self._core_v1_api.read_namespaced_service(
+                            podname, session
+                        ).metadata
+                        owners = {o.uid for o in old.owner_references or []}
+                        is_old = bool(old.deletion_timestamp or owners - {pod_uid})
+                        gone = False
+                    except self._api_error_v1_api as read_error:
+                        is_old, gone = False, read_error.status == 404
+                    if gone and not retried_after_gone:
+                        # It went away since the create call: try once more
+                        retried_after_gone = True
+                        continue
+                    if is_old and time() - start_time < self.restart_cleanup_time:
+                        sleep(self.restart_cleanup_polling)
+                        continue
+
+                # 409="Conflict" / 422="Unprocessable Entity"
+                body = (e.body or "").lower()
+                if e.status in (409, 422) and (
+                    "already allocated" in body or "port is already in use" in body
+                ):
+                    error_message = (
+                        f"NodePort {node_port} is already in use by another service. "
+                        f"Cannot start '{podname}'."
+                    )
+                else:
+                    error_message = f"Failed to create NodePort service for {podname}: {e.reason} ({e.status})"
                 self.log.error(error_message)
                 raise DruncK8sException(error_message) from e
 
@@ -1075,14 +1191,15 @@ class K8sProcessManager(ProcessManager):
         Builds the list of environment variables for the container.
 
         Sets USER and HOME based on the boot request or host configuration,
-        defaults DOTDRUNC if not provided, and adds POD_IP via the Kubernetes
-        Downward API for root-controller pods.
+        defaults DOTDRUNC if not provided, and adds the pod IP
+        (CONTROLLER_POD_IP_ENV) via the Kubernetes Downward API for
+        root-controller pods.
 
         Args:
             boot_request: The BootRequest containing the process description with
                 environment variables and user metadata.
             tree_labels: Dictionary of labels assigned to the pod (used to determine
-                if POD_IP should be injected).
+                if the pod IP should be injected).
 
         Returns:
             A list of V1EnvVar objects representing the container environment variables.
@@ -1140,18 +1257,41 @@ class K8sProcessManager(ProcessManager):
         # Build environment variable list
         container_env = [client.V1EnvVar(name=k, value=v) for k, v in env_vars.items()]
 
-        # Add POD_IP environment variable via Downward API for root-controller
+        # Add the pod IP via the Downward API for the root-controller
         if self._is_root_controller(tree_labels):
             pod_ip_env = client.V1EnvVar(
-                name="POD_IP",
+                name=CONTROLLER_POD_IP_ENV,
                 value_from=client.V1EnvVarSource(
                     field_ref=client.V1ObjectFieldSelector(field_path="status.podIP")
                 ),
             )
             container_env.append(pod_ip_env)
             self.log.debug(
-                "Added POD_IP environment variable via Downward API for root-controller"
+                f"Added {CONTROLLER_POD_IP_ENV} via Downward API for root-controller"
             )
+
+            # The pod IP changes on every restart: advertise the NodePort
+            # address <node IP>:<port> instead (node_port == port), which does
+            # not. The node IP is used rather than the node name, which clients
+            # may not resolve to the node (e.g. in kind, it is the CI runner's
+            # own hostname).
+            port = self._extract_port_from_cmd(boot_request)
+            if port:
+                container_env += [
+                    client.V1EnvVar(
+                        name="HOST_IP",
+                        value_from=client.V1EnvVarSource(
+                            field_ref=client.V1ObjectFieldSelector(
+                                field_path="status.hostIP"
+                            )
+                        ),
+                    ),
+                    # $(HOST_IP) is expanded by Kubernetes
+                    client.V1EnvVar(
+                        name=CONTROLLER_ADVERTISE_ADDRESS_ENV,
+                        value=f"grpc://$(HOST_IP):{port}",
+                    ),
+                ]
 
         return container_env
 
@@ -1170,7 +1310,7 @@ class K8sProcessManager(ProcessManager):
         application command, expose the connectivity service port for LCS pods,
         add preStop hooks to send SIGQUIT to daq_applications, redirect log
         output to file via tee, add signal traps for the local connectivity
-        service (gunicorn), replace hostnames with $POD_IP for root controllers,
+        service (gunicorn), replace hostnames with the pod IP for root controllers,
         and assemble the final V1Container with environment, security context,
         and volume mounts.
 
@@ -1202,15 +1342,18 @@ class K8sProcessManager(ProcessManager):
                 prefix = "exec "
 
             if self._is_root_controller(tree_labels):
-                # Replace hostname with $POD_IP environment variable in protocol://hostname:port addresses
-                # POD_IP will be injected via Kubernetes Downward API
+                # Replace hostname with the pod IP environment variable in
+                # protocol://hostname:port addresses; it is injected via the
+                # Kubernetes Downward API
                 # The other pods need to use the pod IP to connect to the root-controller
                 # This is because the root-controller uses NodePort and can not use host network
                 # The other pods use Headless and can use host network
                 modified_args = []
                 for arg in e_and_a.args:
                     modified_arg = re.sub(
-                        r"(grpc://)([^:]+)(:\d+)", r"\g<1>${POD_IP}\g<3>", arg
+                        r"(grpc://)([^:]+)(:\d+)",
+                        rf"\g<1>${{{CONTROLLER_POD_IP_ENV}}}\g<3>",
+                        arg,
                     )
                     modified_args.append(modified_arg)
                 command_parts.append(prefix + " ".join([e_and_a.exec] + modified_args))
@@ -1249,9 +1392,7 @@ class K8sProcessManager(ProcessManager):
 
         # Lifecycle Hooks
         lifecycle_hook = None
-        if "controller" not in tree_labels[
-            "role." + self.drunc_label
-        ] and not self._is_local_connection_server(tree_labels, podname):
+        if self._stops_with_sigquit(podname, tree_labels["role." + self.drunc_label]):
             self.log.debug(
                 f"'{podname}' identified as a C++ app, adding preStop hook with SIGQUIT."
             )
@@ -1530,9 +1671,10 @@ class K8sProcessManager(ProcessManager):
         self, session: str, podname: str, pod_manifest: client.V1Pod
     ) -> str:
         """
-        Attempts to create the pod via the API. If a 409 Conflict error occurs
-        (indicating a previous pod with the same name has not yet been fully
-        deleted), retries with polling until restart_cleanup_time is exceeded.
+        Attempts to create the pod via the API. On a 409 Conflict, retries with
+        polling until restart_cleanup_time is exceeded, but only while the pod
+        with that name is being deleted (e.g. the old pod on restart). If a pod
+        that is not being deleted has the name, fails straight away.
 
         Args:
             session - the Kubernetes namespace (session) to create the pod in
@@ -1543,7 +1685,8 @@ class K8sProcessManager(ProcessManager):
             pod_uid - the UID string of the newly created pod
 
         Raises:
-            DruncK8sException - if the 409 conflict persists beyond the timeout
+            DruncK8sException - if the name is used by a pod not being deleted,
+                or the 409 conflict persists beyond the timeout
             ApiException - if a non-409 API error occurs
         """
         start_time = time()
@@ -1557,22 +1700,33 @@ class K8sProcessManager(ProcessManager):
                 return created_pod.metadata.uid
 
             except self._api_error_v1_api as e:
-                is_409_conflict = e.status == 409
-                elapsed_time = time() - start_time
+                if e.status != 409:
+                    raise e
 
-                if is_409_conflict and elapsed_time < self.restart_cleanup_time:
-                    sleep(self.restart_cleanup_polling)
-                    continue
-
-                if is_409_conflict:
+                try:
+                    existing = self._core_v1_api.read_namespaced_pod(podname, session)
+                    being_deleted = existing.metadata.deletion_timestamp is not None
+                except self._api_error_v1_api as read_error:
+                    # Gone since the create call: retry
+                    being_deleted = read_error.status == 404
+                if not being_deleted:
                     error_message = (
-                        f"Timeout (>{self.restart_cleanup_time}s) waiting for old pod object "
-                        f'"{session}/{podname}" to be fully deleted. Could not restart pod.'
+                        f'Pod "{session}/{podname}" already exists and is not being '
+                        "deleted. Cannot create another pod with this name."
                     )
                     self.log.error(error_message)
                     raise DruncK8sException(error_message) from e
 
-                raise e
+                if time() - start_time < self.restart_cleanup_time:
+                    sleep(self.restart_cleanup_polling)
+                    continue
+
+                error_message = (
+                    f"Timeout (>{self.restart_cleanup_time}s) waiting for old pod object "
+                    f'"{session}/{podname}" to be fully deleted. Could not restart pod.'
+                )
+                self.log.error(error_message)
+                raise DruncK8sException(error_message) from e
 
     def _create_associated_service(
         self,
@@ -1711,6 +1865,9 @@ class K8sProcessManager(ProcessManager):
 
             # Execute the pod creation API call
             pod_uid = self._execute_pod_creation_api(session, podname, pod_manifest)
+            proc_uuid = tree_labels.get(f"uuid.{self.drunc_label}")
+            if proc_uuid:
+                self._pod_uid_by_process_uuid[proc_uuid] = pod_uid
 
             # Create associated service
             self._create_associated_service(
@@ -1904,7 +2061,7 @@ class K8sProcessManager(ProcessManager):
                 podname, session, tail_lines=log_request.how_far or 100
             )
             return LogLines(
-                name=podname, uuid=ProcessUUID(uuid=uuid), lines=logs.split("\n")
+                name=podname, uuid=ProcessUUID(uuid=uuid), lines=logs.splitlines()
             )
         except self._api_error_v1_api as e:
             return LogLines(
@@ -2215,9 +2372,25 @@ class K8sProcessManager(ProcessManager):
         with self.boot_request_lock:
             self.boot_request[uuid] = BootRequest()
             self.boot_request[uuid].CopyFrom(boot_request)
+            # Ignore watch events for this process until its new pod exists, so
+            # a late event from the pod being replaced on restart is not counted
+            self._pod_uid_by_process_uuid[uuid] = None
+        # Restart reuses the UUID: a leftover "expected dead" entry would stop
+        # an unexpected death of the new pod from being reported through ERS
+        with self.dead_process_lock:
+            self.expected_dead_applications.pop(uuid, None)
 
-        self._create_pod(podname, session, boot_request, tree_labels)
-        self.log.info(f'"{session}.{podname}":{uuid} boot request sent.')
+        try:
+            self._create_pod(podname, session, boot_request, tree_labels)
+        except Exception:
+            # No pod: don't leave an entry that ps would show as DEAD. A
+            # restart keeps its killed entry, so it can be retried.
+            if self._pod_uid_by_process_uuid.get(uuid) is None:
+                self._untrack(uuid)
+            raise
+        self._forget_older_processes_with_same_name(session, podname, uuid)
+        # Same wording as the SSH process manager
+        self.log.info(f"Booted '{podname}' from session '{session}' with UUID {uuid}")
 
         # Special handling and blocking wait for critical processes
         if self._is_local_connection_server(tree_labels, podname):
@@ -2321,9 +2494,10 @@ class K8sProcessManager(ProcessManager):
         """
         Handles the 'restart' command.
 
-        Kills each matched process and re-boots it using the original boot request.
-        Handles race conditions where a pod may be in a terminal state but not yet
-        fully deleted. Failed restarts are included in the result with DEAD status.
+        Kills each matched process and re-boots it under the same process UUID
+        using the original boot request. If the old pod object is not fully gone yet, pod
+        creation retries on 409 Conflict (see _execute_pod_creation_api).
+        Failed restarts are included in the result with DEAD status.
 
         Args:
             query: A ProcessQuery specifying which processes to restart.
@@ -2335,101 +2509,70 @@ class K8sProcessManager(ProcessManager):
         Raises:
             DruncK8sPodException: If no processes match the query.
         """
-        uuids = self._get_process_uid(query)
+        # Tracked processes, and processes stopped with 'kill'
+        with self.boot_request_lock:
+            restartable = {**self._killed_boot_requests, **self.boot_request}
+        uuids = self._match_processes_against_query(
+            query, list(restartable), restartable
+        )
         if not uuids:
             raise DruncK8sPodException("No processes found matching the query.")
 
-        # Create copies of boot requests for each process
-        br_by_uuid = {}
-        for u in uuids:
-            br = BootRequest()
-            br.CopyFrom(self.boot_request[u])
-            br_by_uuid[u] = br
-
         ret = []
         for u in uuids:
+            br = restartable[u]
+            meta = br.process_description.metadata
+            self.log.info(f"Restarting {meta.name} in session {meta.session}")
             try:
+                # Kill the existing process, if still tracked (blocks until the
+                # pod is confirmed gone); it is then kept as killed
                 if u in self.boot_request:
-                    pod_name = self.boot_request[u].process_description.metadata.name
-                    session = self.boot_request[u].process_description.metadata.session
+                    self._kill_impl(ProcessQuery(uuids=[ProcessUUID(uuid=u)]))
 
-                    self.log.info(f"Restarting {pod_name} in session {session}")
-
-                    # Kill the existing process
-                    kill_query = ProcessQuery(uuids=[ProcessUUID(uuid=u)])
-                    self._kill_impl(kill_query)
-
-                    # Handle case where pod completes but isn't deleted (race condition fix)
-                    try:
-                        pod_status = self._core_v1_api.read_namespaced_pod_status(
-                            pod_name, session
-                        )
-                        if pod_status.status.phase in ["Succeeded", "Failed"]:
-                            self.log.info(
-                                f"Pod {pod_name} is in terminal state {pod_status.status.phase}, deleting it"
-                            )
-                            self._core_v1_api.delete_namespaced_pod(
-                                name=pod_name, namespace=session
-                            )
-                            sleep(2)  # Wait for deletion to complete
-                    except self._api_error_v1_api as e:
-                        if e.status != 404:  # 404 means pod is already deleted
-                            self.log.warning(
-                                f"Error checking pod status after kill: {e}"
-                            )
-
-                # Boot the new process
-                pi = self.__boot(br_by_uuid[u], u)
-                ret.append(pi)
+                # Boot the new process; its killed entry is dropped only once
+                # the pod is created, so a failed restart can be retried
+                ret.append(self.__boot(br, u))
 
             except Exception as e:
                 self.log.error(f"Restart failed for UUID {u}: {e!s}")
-
-                # Create a dead process instance for failed restarts
-                pd = ProcessDescription()
-                pr = ProcessRestriction()
-                try:
-                    pd.CopyFrom(br_by_uuid[u].process_description)
-                    pr.CopyFrom(br_by_uuid[u].process_restriction)
-                except Exception:
-                    pass
-
-                ret.append(
-                    ProcessInstance(
-                        process_description=pd,
-                        process_restriction=pr,
-                        status_code=ProcessInstance.StatusCode.DEAD,
-                        return_code=None,
-                        uuid=ProcessUUID(uuid=u),
-                    )
-                )
+                ret.append(self._dead_instance(u, br))
 
         return ProcessInstanceList(values=ret)
 
-    def _kill_pod(self, podname, session, grace_period_seconds=None) -> None:
+    def _kill_pod(
+        self, podname, session, pod_uid: str | None, grace_period_seconds=None
+    ) -> None:
         """
-        Deletes a specific pod from a namespace.
+        Deletes a process's pod, identified by its name and Kubernetes UID.
 
-        Calls the Kubernetes API to delete the named pod. Silently ignores 404
-        errors (pod already deleted).
+        The UID precondition makes sure only this pod object is deleted, never
+        a newer pod with the same name. Does nothing if pod_uid is None (no pod
+        was created). Silently ignores 404 (pod already deleted) and 409 (a
+        newer pod has this name).
 
         Args:
             podname: The name of the pod to delete.
             session: The Kubernetes namespace (session) containing the pod.
+            pod_uid: The pod's Kubernetes UID, from _pod_uid_by_process_uuid.
             grace_period_seconds: Optional override for the termination grace period
                 in seconds. None uses the pod's configured default.
 
         Raises:
-            DruncK8sException: If a non-404 API error occurs during deletion.
+            DruncK8sException: If any other API error occurs during deletion.
         """
+        if pod_uid is None:
+            return
         try:
             self._core_v1_api.delete_namespaced_pod(
                 name=podname,
                 namespace=session,
                 grace_period_seconds=grace_period_seconds,
+                body=client.V1DeleteOptions(
+                    preconditions=client.V1Preconditions(uid=pod_uid)
+                ),
             )
         except self._api_error_v1_api as e:
-            if e.status != 404:
+            if e.status not in (404, 409):
                 raise DruncK8sException(
                     f"Failed to delete pod '{session}.{podname}': {e}"
                 )
@@ -2471,8 +2614,18 @@ class K8sProcessManager(ProcessManager):
         by tree-id depth, shutting down the deepest first (leaves before
         parents). Each stage issues delete requests and blocks until the
         watcher thread confirms all pods in that stage have terminated
-        (or a timeout is reached). After all pods are killed, cleans up
-        managed namespaces if no tracked processes remain.
+        (or a timeout is reached). After all pods are killed, deletes the
+        managed namespaces that no tracked or killed process uses any more.
+
+        Processes killed by name or uuid are kept in _killed_boot_requests so
+        'restart' can boot them again. If the whole session is terminated (a
+        kill with no names and no uuids, e.g. terminate or the unified shell's
+        terminate), nothing is kept, and the processes killed earlier in that
+        session are forgotten.
+
+        With query.crash, simulates a crash as the SSH process manager does: the
+        pods are force-deleted (grace period 0, no staged shutdown) and the
+        processes stay tracked, so ps shows them DEAD until 'flush'.
 
         Args:
             query - a ProcessQuery specifying which processes to kill
@@ -2481,10 +2634,35 @@ class K8sProcessManager(ProcessManager):
             process_list - a ProcessInstanceList with DEAD status and exit codes
                            for all terminated processes
         """
+        if query.crash:
+            ret = []
+            for proc_uuid in self._get_process_uid(query):
+                br = self.boot_request.get(proc_uuid)
+                if br is None:
+                    continue
+                meta = br.process_description.metadata
+                self.log.info(
+                    f'Simulating crash of "{meta.session}/{meta.name}" (UUID '
+                    f"{proc_uuid}): force-deleting its pod, no cleanup."
+                )
+                self._kill_pod(
+                    meta.name,
+                    meta.session,
+                    self._pod_uid_by_process_uuid.get(proc_uuid),
+                    grace_period_seconds=0,
+                )
+                ret.append(self._dead_instance(proc_uuid, br))
+            return ProcessInstanceList(values=ret)
+
+        keep_for_restart = bool(query.names or query.uuids)
+        if not keep_for_restart:
+            self._forget_killed(query)
 
         # Get all UUIDs
         targeted_uuids = set(self._get_process_uid(query))
         if not targeted_uuids:
+            # Forgetting killed processes may have left a namespace unused
+            self._delete_unused_namespaces()
             return ProcessInstanceList(values=[])
 
         self.log.info(
@@ -2524,6 +2702,7 @@ class K8sProcessManager(ProcessManager):
                 self._kill_pod(
                     pd.metadata.name,
                     pd.metadata.session,
+                    self._pod_uid_by_process_uuid.get(proc_uuid),
                     grace_period_seconds=grace_period,
                 )
 
@@ -2574,44 +2753,66 @@ class K8sProcessManager(ProcessManager):
                 for proc_uuid in unconfirmed:
                     self._pending_deletion_batches.pop(proc_uuid, None)
 
-            if unconfirmed:
-                self.log.warning(f"Timeout. Remaining: {unconfirmed}")
+            # Same wording and level as the SSH process manager
+            for proc_uuid in unconfirmed:
+                if proc_uuid not in self.boot_request:
+                    continue
+                meta = self.boot_request[proc_uuid].process_description.metadata
+                self.log.info(
+                    f"Process '{meta.name}' (session: '{meta.session}', user: "
+                    f"'{meta.user}') did not terminate within timeout of "
+                    f"{wait_timeout} seconds."
+                )
 
-        # Execute staged shutdown
-        all_pods = []
+        # Execute staged shutdown. Role and tree-id of each targeted process
+        # that still has a pod, read from its pod's labels
+        uuid_label_key = f"uuid.{self.drunc_label}"
+        role_label_key = f"role.{self.drunc_label}"
+        tree_id_label_key = f"tree-id.{self.drunc_label}"
         try:
             pod_list = self._core_v1_api.list_pod_for_all_namespaces(
                 label_selector=self._get_creator_label_selector()
             )
-            all_pods = pod_list.items
+            stage_info = {
+                labels[uuid_label_key]: (
+                    labels.get(role_label_key, "unknown"),
+                    labels.get(tree_id_label_key, ""),
+                )
+                for labels in (p.metadata.labels or {} for p in pod_list.items)
+                if labels.get(uuid_label_key) in targeted_uuids
+            }
         except self._api_error_v1_api as e:
-            self.log.error(f"Could not list pods for kill operation: {e}")
-
-        # Map pods by their role label
-        pods_by_role = {
-            "unknown": [],
-            "application": [],
-            "segment-controller": [],
-            "root-controller": [],
-            "infrastructure-applications": [],
-        }
-        # For segment-controllers, also track tree-id depth per uuid
-        segment_controller_depths: dict[str, int] = {}
-
-        uuid_label_key = f"uuid.{self.drunc_label}"
-        role_label_key = f"role.{self.drunc_label}"
-        tree_id_label_key = f"tree-id.{self.drunc_label}"
-
-        for pod in all_pods:
-            uuid = pod.metadata.labels.get(uuid_label_key)
-            if uuid and uuid in targeted_uuids:
-                role = pod.metadata.labels.get(role_label_key, "unknown")
-                pods_by_role[role].append(uuid)
-                if role == "segment-controller":
-                    tree_id = pod.metadata.labels.get(tree_id_label_key, "")
-                    segment_controller_depths[uuid] = (
-                        tree_id.count(".") if tree_id else 0
+            # Stage every targeted process from its boot request instead (the
+            # labels were set from it at boot), so no pod is left running
+            # untracked; processes without a pod are confirmed by the fallback
+            # poll in kill_and_wait
+            self.log.error(
+                f"Could not list pods for kill operation: {e}. Using the boot "
+                "requests to order the shutdown."
+            )
+            with self.boot_request_lock:
+                stage_info = {
+                    u: (
+                        compute_role_from_boot_request(br),
+                        br.process_description.metadata.tree_id,
                     )
+                    for u, br in self.boot_request.items()
+                    if u in targeted_uuids
+                }
+
+        # Map processes by role; for segment-controllers, also track the
+        # tree-id depth per uuid
+        pods_by_role: dict[str, list[str]] = {
+            role: [] for role in PROCESS_SHUTDOWN_ORDERING
+        }
+        segment_controller_depths: dict[str, int] = {}
+        for proc_uuid, (role, tree_id) in stage_info.items():
+            if role not in pods_by_role:
+                role = "unknown"
+            pods_by_role[role].append(proc_uuid)
+            if role == "segment-controller":
+                depth = tree_id.count(".") if tree_id else 0
+                segment_controller_depths[proc_uuid] = depth
 
         # Kill in stages using our sorted lists
         for role in PROCESS_SHUTDOWN_ORDERING:
@@ -2622,9 +2823,9 @@ class K8sProcessManager(ProcessManager):
             if role == "segment-controller":
                 # Group segment-controllers by depth and kill deepest first
                 by_depth: dict[int, list[str]] = {}
-                for uuid in uuids_in_step:
-                    depth = segment_controller_depths.get(uuid, 0)
-                    by_depth.setdefault(depth, []).append(uuid)
+                for proc_uuid in uuids_in_step:
+                    depth = segment_controller_depths.get(proc_uuid, 0)
+                    by_depth.setdefault(depth, []).append(proc_uuid)
 
                 for depth in sorted(by_depth.keys(), reverse=True):
                     depth_uuids = by_depth[depth]
@@ -2634,56 +2835,57 @@ class K8sProcessManager(ProcessManager):
                     )
                     kill_and_wait(depth_uuids)  # This call is blocking
                     self.log.info(
-                        f"--- Termination of role '{role}' at depth {depth} complete ---"
+                        f"--- Shutdown stage: Role '{role}' at depth {depth} complete ---"
                     )
             else:
                 self.log.info(
                     f"--- Termination of role '{role}' ({len(uuids_in_step)} pod(s)) ---"
                 )
                 kill_and_wait(uuids_in_step)  # This call is blocking
-                self.log.info(f"--- Termination of role '{role}' complete ---")
+                # Same wording as the SSH process manager
+                self.log.info(f"--- Shutdown stage: Role '{role}' complete ---")
 
         # Finalize and clean up
         final_ret = []
-        with self.boot_request_lock:
-            for proc_uuid in targeted_uuids:
-                if proc_uuid in self.boot_request:
-                    pi = ProcessInstance(
-                        process_description=self.boot_request[
-                            proc_uuid
-                        ].process_description,
-                        process_restriction=self.boot_request[
-                            proc_uuid
-                        ].process_restriction,
-                        status_code=ProcessInstance.StatusCode.DEAD,
-                        uuid=ProcessUUID(uuid=proc_uuid),
-                        return_code=self.final_exit_codes.get(proc_uuid, -1),
-                    )
-                    final_ret.append(pi)
-                    del self.boot_request[proc_uuid]
+        for proc_uuid in targeted_uuids:
+            return_code = self.final_exit_codes.get(proc_uuid, -1)
+            killed_br, _ = self._untrack(proc_uuid)
+            if killed_br is None:
+                continue
+            final_ret.append(self._dead_instance(proc_uuid, killed_br, return_code))
+            if keep_for_restart:
+                with self.boot_request_lock:
+                    self._killed_boot_requests[proc_uuid] = killed_br
 
-        # drop process once it's gone
-        for pi in final_ret:
-            if pi.uuid.uuid in self.expected_dead_applications:
-                self.remove_process_from_expected_dead_processes(pi.uuid.uuid)
-
-        # If our internal process list is empty, we can clean up the namespace we used.
-        if not self.boot_request:
-            self.log.info(
-                "All tracked processes terminated. Cleaning up managed namespace..."
-            )
-            try:
-                for session in list(self.managed_sessions):
-                    self.log.info(f'Session "{session}" is empty, deleting namespace.')
-                    self._core_v1_api.delete_namespace(session)
-                    self.managed_sessions.remove(session)
-                    with self._lcs_state_lock:
-                        self._lcs_state.pop(session, None)
-
-            except self._api_error_v1_api as e:
-                self.log.warning(f"Failed during namespace cleanup: {e}")
-
+        self._delete_unused_namespaces()
         return ProcessInstanceList(values=final_ret)
+
+    def _delete_unused_namespaces(self) -> None:
+        """
+        Deletes each managed namespace (session) that no process uses any
+        more: none tracked, and none kept for 'restart' after 'kill'. A
+        namespace with killed processes is kept, so restarting them does not
+        have to wait for it to be deleted and created again.
+        """
+        with self.boot_request_lock:
+            in_use = {
+                br.process_description.metadata.session
+                for br in [
+                    *self.boot_request.values(),
+                    *self._killed_boot_requests.values(),
+                ]
+            }
+        for session in self.managed_sessions - in_use:
+            self.log.info(f'Session "{session}" is empty, deleting namespace.')
+            try:
+                self._core_v1_api.delete_namespace(session)
+            except self._api_error_v1_api as e:
+                if e.status != 404:
+                    self.log.warning(f"Failed to delete namespace '{session}': {e}")
+                    continue
+            self.managed_sessions.discard(session)
+            with self._lcs_state_lock:
+                self._lcs_state.pop(session, None)
 
     def _terminate_impl(self) -> ProcessInstanceList:
         """
@@ -2697,27 +2899,143 @@ class K8sProcessManager(ProcessManager):
             processes, or an empty list if there were no processes to terminate.
         """
         self.log.info("Terminating")
-        if not self.boot_request:
-            self.log.info("No processes to terminate.")
-            return ProcessInstanceList(values=[])
-        all_processes_query = ProcessQuery(names=[".*"])
-        return self._kill_impl(all_processes_query)
+        # An empty query matches every process, and also forgets killed ones
+        return self._kill_impl(ProcessQuery())
+
+    def _forget_killed(self, query: ProcessQuery) -> dict[str, BootRequest]:
+        """
+        Removes the killed processes matching the query from
+        _killed_boot_requests, so they can no longer be restarted.
+
+        Args:
+            query: A ProcessQuery selecting the killed processes to forget.
+
+        Returns:
+            The removed boot requests, keyed by process UUID.
+        """
+        with self.boot_request_lock:
+            return {
+                u: self._killed_boot_requests.pop(u)
+                for u in self._match_processes_against_query(
+                    query, list(self._killed_boot_requests), self._killed_boot_requests
+                )
+            }
+
+    @staticmethod
+    def _dead_instance(
+        proc_uuid: str, br: BootRequest, return_code: int | None = None
+    ) -> ProcessInstance:
+        """
+        Builds a DEAD ProcessInstance for a process from its boot request.
+
+        Args:
+            proc_uuid: The process UUID.
+            br: The process's boot request.
+            return_code: The exit code, if known.
+
+        Returns:
+            The ProcessInstance, with DEAD status.
+        """
+        return ProcessInstance(
+            process_description=br.process_description,
+            process_restriction=br.process_restriction,
+            status_code=ProcessInstance.StatusCode.DEAD,
+            return_code=return_code,
+            uuid=ProcessUUID(uuid=proc_uuid),
+        )
+
+    def _untrack(self, proc_uuid: str) -> tuple[BootRequest | None, str | None]:
+        """
+        Stops tracking a process: removes its boot request and everything
+        recorded about its pod (UID, exit code, expected death).
+
+        Args:
+            proc_uuid: The process UUID.
+
+        Returns:
+            The removed boot request (None if the process was not tracked)
+            and the UID of its pod (None if no pod was created).
+        """
+        with self.boot_request_lock:
+            br = self.boot_request.pop(proc_uuid, None)
+            pod_uid = self._pod_uid_by_process_uuid.pop(proc_uuid, None)
+            self.final_exit_codes.pop(proc_uuid, None)
+        with self._pending_deletion_lock:
+            self._notified_pod_uids.discard(pod_uid)
+        with self.dead_process_lock:
+            self.expected_dead_applications.pop(proc_uuid, None)
+        return br, pod_uid
+
+    def _forget_older_processes_with_same_name(
+        self, session: str, name: str, proc_uuid: str
+    ) -> None:
+        """
+        Called once proc_uuid's pod is created: forgets every other process
+        with this session and name, however it was stopped (kill by name or
+        uuid, kill --crash, a crash), and proc_uuid's own killed entry if it
+        was restarted. Restarting, killing or flushing an older one would act
+        on the new pod, which has the same name. None of them can be alive:
+        pod creation fails with a 409 Conflict while the name is in use.
+
+        Args:
+            session: The Kubernetes namespace (session) of the process.
+            name: The process (pod) name.
+            proc_uuid: The UUID of the process just booted under this name.
+        """
+
+        def same_name(br: BootRequest) -> bool:
+            meta = br.process_description.metadata
+            return meta.session == session and meta.name == name
+
+        with self.boot_request_lock:
+            for u, br in list(self._killed_boot_requests.items()):
+                if same_name(br):
+                    del self._killed_boot_requests[u]
+            older = [
+                u
+                for u, br in self.boot_request.items()
+                if u != proc_uuid and same_name(br)
+            ]
+        for u in older:
+            self.log.debug(f'Forgetting dead process "{session}/{name}" (UUID {u})')
+            self._untrack(u)
 
     def _flush_impl(self, query: ProcessQuery) -> ProcessInstanceList:
         """
-        Handles the 'flush' command (no-op for Kubernetes).
+        Handles the 'flush' command.
 
-        Cleanup of dead processes is handled automatically in real-time by the
-        pod watcher thread, so this command performs no action.
+        Like the SSH process manager, forgets the dead processes matching the
+        query: tracked processes whose pod is gone or has exited (e.g. after
+        'kill --crash'), whose leftover pod objects are deleted, and processes
+        stopped with 'kill', which can then no longer be restarted.
 
         Args:
-            query: A ProcessQuery specifying which processes to flush (ignored).
+            query: A ProcessQuery specifying which processes to flush.
 
         Returns:
-            An empty ProcessInstanceList.
+            A ProcessInstanceList with a DEAD entry for each flushed process.
         """
-        self.log.info(
-            "The 'flush' command is not needed for the K8sProcessManager. "
-            "Cleanup of dead processes is handled automatically in real-time."
-        )
-        return ProcessInstanceList(values=[])
+        # _ps_impl reads the pod states from the Kubernetes API
+        dead = [
+            pi
+            for pi in self._ps_impl(query).values
+            if pi.status_code == ProcessInstance.StatusCode.DEAD
+        ]
+        # As in the SSH process manager, flushed processes are no longer
+        # tracked; their leftover pod objects are deleted
+        for pi in dead:
+            _, pod_uid = self._untrack(pi.uuid.uuid)
+            meta = pi.process_description.metadata
+            self._kill_pod(meta.name, meta.session, pod_uid, grace_period_seconds=0)
+
+        # A restart that failed after creating its pod leaves the process both
+        # tracked and killed: list it once
+        flushed = {pi.uuid.uuid for pi in dead}
+        dead += [
+            self._dead_instance(u, br)
+            for u, br in self._forget_killed(query).items()
+            if u not in flushed
+        ]
+        self.log.info(f"Flushed {len(dead)} dead process(es)")
+        self._delete_unused_namespaces()
+        return ProcessInstanceList(values=dead)

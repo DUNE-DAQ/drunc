@@ -41,7 +41,10 @@ rc_port = find_free_port(50020, 52000)
 pm_port = find_free_port(50020, 52000)
 
 
-# The commands to run in dunerc and the process manager shell
+# The commands to run in dunerc and the process manager shell. The wait after
+# boot must cover the root controller connecting to all its children before it
+# logs "Controller ready" (checked in test_process_logs): on K8s this takes
+# about 16 s (3-4 s per child controller).
 dunerc_commands = f"""
     echo test_local_echo
     echo --server  test_server_echo
@@ -55,7 +58,7 @@ dunerc_commands = f"""
     echo pre_boot
     ps
     boot
-    wait 15
+    wait 30
     echo post_boot
     ps
     echo post_boot_done
