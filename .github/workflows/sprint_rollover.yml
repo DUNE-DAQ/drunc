@@ -51,8 +51,5 @@ jobs:
           ORG: DUNE-DAQ
           PROJECT_NUMBER: 8 # Specify which project should be scraped, this is the ID of the DRUNC Internal project
           SPRINT_FIELD: Sprint
-          DRY_RUN: ${{ github.event_name == 'schedule' || inputs.dry_run }}
-          # Commented out to allow this workflow to run a couple of times through cron without changing the project
-          # board to validate functionality. Will be reinstated start of 2027.
-          # DRY_RUN: ${{ inputs.dry_run || false }} 
+          DRY_RUN: ${{ inputs.dry_run || false }}
         run: python .github/scripts/sprint_rollover.py
