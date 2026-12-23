@@ -19,7 +19,8 @@ from druncschema.process_manager_pb2 import (
 )
 
 from drunc.processes.connection_utils import wait_for
-from drunc.processes.exit_status import ExitStatus, ExitStatusSource
+from drunc.processes.exit_status import ExitStatus
+from drunc.processes.ssh_exit_status import SSHExitStatusSource
 
 
 def create_boot_request(process_name, tree_id, log_file, test_file_path):
@@ -68,7 +69,7 @@ def create_boot_request(process_name, tree_id, log_file, test_file_path):
 class ExitMessageScenario:
     name: str
     kill_mode: str
-    expected_source: ExitStatusSource
+    expected_source: SSHExitStatusSource
     expected_message_fragment: str
     expected_reported_exit_code: Optional[int] = None
 
@@ -93,42 +94,42 @@ def boot_processes_and_verify_exit_state_messages(
         ExitMessageScenario(
             name="case_client_sigquit",
             kill_mode="client_sigquit",
-            expected_source=ExitStatusSource.CLIENT_MONITORING,
+            expected_source=SSHExitStatusSource.CLIENT_MONITORING,
             expected_message_fragment="was terminated unexpectedly with SIGQUIT on the SSH client (SIGHUP on the server)",
             expected_reported_exit_code=None,
         ),
         ExitMessageScenario(
             name="case_client_sigkill",
             kill_mode="client_sigkill",
-            expected_source=ExitStatusSource.CLIENT_MONITORING,
+            expected_source=SSHExitStatusSource.CLIENT_MONITORING,
             expected_message_fragment="was terminated unexpectedly by a SIGKILL to the SSH client (SIGHUP on the server)",
             expected_reported_exit_code=None,
         ),
         ExitMessageScenario(
             name="case_remote_sigquit",
             kill_mode="remote_sigquit",
-            expected_source=ExitStatusSource.REMOTE_MONITORING,
+            expected_source=SSHExitStatusSource.REMOTE_MONITORING,
             expected_message_fragment="was terminated unexpectedly through the remote pid",
             expected_reported_exit_code=0,
         ),
         ExitMessageScenario(
             name="case_remote_sigkill",
             kill_mode="remote_sigkill",
-            expected_source=ExitStatusSource.REMOTE_MONITORING,
+            expected_source=SSHExitStatusSource.REMOTE_MONITORING,
             expected_message_fragment="was terminated unexpectedly through the remote pid by a SIGKILL (error code 128 + 9)",
             expected_reported_exit_code=None,
         ),
         ExitMessageScenario(
             name="case_manual_remote_pid",
             kill_mode="manual_remote_pid",
-            expected_source=ExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID,
+            expected_source=SSHExitStatusSource.MANUAL_KILL_THROUGH_REMOTE_PID,
             expected_message_fragment="was terminated by the process manager through the remote pid",
             expected_reported_exit_code=0,
         ),
         ExitMessageScenario(
             name="case_manual_ssh_client",
             kill_mode="manual_ssh_client",
-            expected_source=ExitStatusSource.MANUAL_KILL_THROUGH_SSH_CLIENT,
+            expected_source=SSHExitStatusSource.MANUAL_KILL_THROUGH_SSH_CLIENT,
             expected_message_fragment="was terminated with a SIGKILL by the process manager through the SSH client",
             expected_reported_exit_code=None,
         ),
@@ -310,27 +311,22 @@ def verify_log_output(ssh_manager, process_uuids, process_info, timeout=10.0):
     """
     Verify that all processes have generated expected log output.
 
-    Polls remote log files until they contain startup and heartbeat messages,
-    or until timeout is reached.
+    Polls each process's log via read_logs() until it contains startup and
+    heartbeat messages, or until timeout is reached.
 
     Args:
         ssh_manager: SSH process lifetime manager instance
         process_uuids: List of process UUIDs to verify
-        process_info: Dictionary mapping UUIDs to process information including log_file
+        process_info: Dictionary mapping UUIDs to process information including name
         timeout: Maximum time in seconds to wait for log verification
 
     Raises:
         AssertionError: If log verification fails for any process
     """
 
-    def check_log_lines(log_file):
-        """Check if log file contains expected startup and heartbeat messages."""
-        log_lines = ssh_manager.read_log_file(
-            hostname="localhost",
-            user=getpass.getuser(),
-            log_file=log_file,
-            num_lines=100,
-        )
+    def check_log_lines(process_uuid):
+        """Check if the process log contains expected startup and heartbeat messages."""
+        log_lines = ssh_manager.read_logs(process_uuid, num_lines=100)
 
         if not len(log_lines) > 0:
             return False
@@ -341,10 +337,9 @@ def verify_log_output(ssh_manager, process_uuids, process_info, timeout=10.0):
     print("\n=== Checking log output ===")
     for process_uuid in process_uuids:
         process_name = process_info[process_uuid]["name"]
-        log_file = process_info[process_uuid]["log_file"]
 
         log_lines_correct = wait_for(
-            lambda lf=log_file: check_log_lines(lf),
+            lambda u=process_uuid: check_log_lines(u),
             True,
             timeout=timeout,
             poll_interval=0.5,

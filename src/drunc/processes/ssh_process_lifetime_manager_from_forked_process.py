@@ -19,6 +19,7 @@ from typing import (
     Dict,
     List,
     Optional,
+    Self,
     Tuple,
     TypedDict,
     TypeVar,
@@ -28,6 +29,8 @@ from typing import (
 
 from druncschema.process_manager_pb2 import BootRequest
 
+from drunc.process_manager.configuration import ProcessManagerConfHandler
+from drunc.process_manager.ssh_process_manager_settings import ssh_host_key_options
 from drunc.processes.exit_status import ExitStatus
 from drunc.processes.process_lifetime_manager import (
     ProcessLifetimeManager,
@@ -263,12 +266,18 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
                 The exception is reconstructed as a RuntimeError from the
                 serialised message forwarded by the child process.
         """
-        self.log = (
-            logger
-            if logger is not None
-            else get_logger("ssh_process_lifetime_manager_forked", rich_handler=True)
+        super().__init__(
+            logger=(
+                logger
+                if logger is not None
+                else get_logger(
+                    "ssh_process_lifetime_manager_forked", rich_handler=True
+                )
+            ),
+            on_process_exit=on_process_exit,
         )
-        self._on_process_exit = on_process_exit
+        self.disable_host_key_check = disable_host_key_check
+        self.disable_localhost_host_key_check = disable_localhost_host_key_check
 
         # Queues for IPC between parent and child.
         self._request_queue: multiprocessing.Queue[Optional[Request]] = (
@@ -338,6 +347,22 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
             daemon=True,
         )
         self._callback_dispatcher.start()
+
+    @classmethod
+    def from_configuration(
+        cls,
+        configuration: ProcessManagerConfHandler,
+        logger: Optional[logging.Logger] = None,
+        on_process_exit: Optional[
+            Callable[[str, Optional[ExitStatus], Optional[Exception]], None]
+        ] = None,
+    ) -> Self:
+        """Build the manager, reading the SSH host key options from the configuration."""
+        return cls(
+            **ssh_host_key_options(configuration),
+            logger=logger,
+            on_process_exit=on_process_exit,
+        )
 
     def _call(self, method_name: str, *args: object, **kwargs: object) -> object:
         """
@@ -544,6 +569,18 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         """
         return cast(bool, self._call("is_process_alive", uuid))
 
+    def get_process_role(self, uuid: str) -> Optional[str]:
+        """
+        Return the role of a managed process from the child process.
+
+        Args:
+            uuid: Process UUID.
+
+        Returns:
+            The process role, or None if it is not yet known.
+        """
+        return cast(Optional[str], self._call("get_process_role", uuid))
+
     def pop_early_exit_status(self, uuid: str) -> Optional[ExitStatus]:
         """
         Retrieve and remove the exit status of a process that exited unexpectedly.
@@ -704,6 +741,20 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
             Stderr content as a string, or None if not available.
         """
         return cast(Optional[str], self._call("get_process_stderr", uuid))
+
+    def read_logs(self, uuid: str, num_lines: int = 100) -> List[str]:
+        """
+        Read the last lines of a process's log file via the child process,
+        which records the log location when it starts the process.
+
+        Args:
+            uuid:      Process UUID.
+            num_lines: Number of lines to retrieve from the end of the log.
+
+        Returns:
+            List of log lines.
+        """
+        return cast(List[str], self._call("read_logs", uuid, num_lines))
 
     def read_log_file(
         self,

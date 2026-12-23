@@ -51,3 +51,20 @@ class SSHProcessManagerSettings:
                 )
 
         return settings
+
+
+def ssh_host_key_options(configuration: object) -> dict[str, bool]:
+    """
+    Read the SSH host key options from a process manager configuration.
+
+    Returns the keyword arguments ``disable_host_key_check`` and
+    ``disable_localhost_host_key_check``, both False when the configuration
+    has no SSH settings.
+    """
+    settings = getattr(configuration, "settings", None)
+    if not isinstance(settings, SSHProcessManagerSettings):
+        settings = SSHProcessManagerSettings()
+    return {
+        "disable_host_key_check": settings.disable_host_key_check,
+        "disable_localhost_host_key_check": settings.disable_localhost_host_key_check,
+    }

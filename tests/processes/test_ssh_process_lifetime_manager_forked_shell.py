@@ -455,3 +455,30 @@ def test_forked_manager_on_process_exit_callback(tmp_path):
         verify_cleanup_complete(manager, pid_snapshots=pid_snapshots)
     finally:
         manager.shutdown()
+
+
+def test_forked_manager_from_configuration_reads_host_key_options():
+    from types import SimpleNamespace
+
+    from drunc.process_manager.ssh_process_manager_settings import (
+        SSHProcessManagerSettings,
+    )
+    from drunc.processes.ssh_process_lifetime_manager_from_forked_process import (
+        SSHProcessLifetimeManagerShellOnForkedProcess,
+    )
+
+    configuration = SimpleNamespace(
+        settings=SSHProcessManagerSettings(
+            disable_host_key_check=True, disable_localhost_host_key_check=False
+        )
+    )
+
+    manager = SSHProcessLifetimeManagerShellOnForkedProcess.from_configuration(
+        configuration
+    )
+    try:
+        assert isinstance(manager, SSHProcessLifetimeManagerShellOnForkedProcess)
+        assert manager.disable_host_key_check is True
+        assert manager.disable_localhost_host_key_check is False
+    finally:
+        manager.shutdown()
