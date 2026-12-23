@@ -544,6 +544,18 @@ class SSHProcessLifetimeManagerShellOnForkedProcess(ProcessLifetimeManager):
         """
         return cast(bool, self._call("is_process_alive", uuid))
 
+    def get_process_role(self, uuid: str) -> Optional[str]:
+        """
+        Return the role of a managed process from the child process.
+
+        Args:
+            uuid: Process UUID.
+
+        Returns:
+            The process role, or None if it is not yet known.
+        """
+        return cast(Optional[str], self._call("get_process_role", uuid))
+
     def pop_early_exit_status(self, uuid: str) -> Optional[ExitStatus]:
         """
         Retrieve and remove the exit status of a process that exited unexpectedly.

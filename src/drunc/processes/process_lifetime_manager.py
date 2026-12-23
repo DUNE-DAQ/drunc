@@ -7,11 +7,13 @@ including process startup, monitoring, termination, and output capture.
 
 import logging
 from abc import ABC, abstractmethod
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional
 
 from druncschema.process_manager_pb2 import BootRequest
 
+from drunc.process_manager.configuration import PROCESS_SHUTDOWN_ORDERING
 from drunc.processes.connection_utils import wait_for
 from drunc.processes.exit_status import ExitStatus
 from drunc.utils.utils import get_logger
@@ -156,6 +158,21 @@ class ProcessLifetimeManager(ABC):
         pass
 
     @abstractmethod
+    def get_process_role(self, uuid: str) -> Optional[str]:
+        """
+        Return the shutdown role of a process (one of PROCESS_SHUTDOWN_ORDERING).
+
+        Used by kill_processes() to order shutdown.
+
+        Args:
+            uuid: Process UUID
+
+        Returns:
+            The process role, or None if it is not (yet) known
+        """
+        pass
+
+    @abstractmethod
     def pop_early_exit_status(self, uuid: str) -> Optional[ExitStatus]:
         """
         If a process was killed before kill_process was called. This method
@@ -234,16 +251,15 @@ class ProcessLifetimeManager(ABC):
         """
         pass
 
-    @abstractmethod
     def kill_processes(
         self, uuids: List[str], process_timeouts: Optional[Dict[str, float]] = None
     ) -> Dict[str, Optional[ExitStatus]]:
         """
         Kill multiple processes by their UUIDs in role-based shutdown order.
 
-        Processes are separated by role and terminated in stages to ensure clean
-        shutdown. Within each role, processes are killed asynchronously. After
-        role-based termination, any remaining processes are killed asynchronously
+        Executes a staged shutdown following PROCESS_SHUTDOWN_ORDERING. Processes
+        within each role are terminated asynchronously. After all roles complete,
+        any remaining processes (e.g. with unknown role) are killed asynchronously
         as a fallback.
 
         Args:
@@ -256,7 +272,58 @@ class ProcessLifetimeManager(ABC):
             Dictionary mapping process UUIDs to their exit statuses. None indicates
             exit code could not be determined.
         """
-        pass
+        if not uuids:
+            self.log.debug("No processes to kill")
+            return {}
+
+        if process_timeouts is None:
+            process_timeouts = {}
+
+        # Ensure all UUIDs have timeout values
+        for uuid in uuids:
+            if uuid not in process_timeouts:
+                process_timeouts[uuid] = self.DEFAULT_TIMEOUT_FOR_KILLING_PROCESS
+
+        all_exit_statuses: Dict[str, Optional[ExitStatus]] = {}
+        killed_uuids: set[str] = set()
+
+        # Execute role-based shutdown in stages
+        for role in PROCESS_SHUTDOWN_ORDERING:
+            uuids_in_role = [
+                uuid for uuid in uuids if self.get_process_role(uuid) == role
+            ]
+
+            # Match k8s PM behavior: if role is absent, do not log/start/end a stage.
+            if not uuids_in_role:
+                continue
+
+            self.log.info(
+                f"--- Termination of role '{role}' ({len(uuids_in_role)} process(es)) ---"
+            )
+            role_exit_statuses = self.kill_processes_by_role(
+                role, uuids, process_timeouts=process_timeouts
+            )
+            all_exit_statuses.update(role_exit_statuses)
+            killed_uuids.update(role_exit_statuses.keys())
+
+            if role_exit_statuses:
+                self.log.info(f"--- Shutdown stage: Role '{role}' complete ---")
+
+        # Identify processes not killed during role-based shutdown
+        remaining_uuids = [uuid for uuid in uuids if uuid not in killed_uuids]
+
+        if remaining_uuids:
+            self.log.info(
+                f"Fallback: Killing {len(remaining_uuids)} process(es) without "
+                f"role metadata asynchronously"
+            )
+            all_exit_statuses.update(
+                self._kill_processes_concurrently(
+                    remaining_uuids, process_timeouts, context="fallback termination"
+                )
+            )
+
+        return all_exit_statuses
 
     @abstractmethod
     def kill_all_processes(
@@ -277,7 +344,6 @@ class ProcessLifetimeManager(ABC):
         """
         pass
 
-    @abstractmethod
     def kill_processes_by_role(
         self,
         role: str,
@@ -287,8 +353,8 @@ class ProcessLifetimeManager(ABC):
         """
         Kill all processes with the specified role from candidate UUID list.
 
-        Filters candidate UUIDs by role metadata and terminates matching processes
-        asynchronously for parallel shutdown within the role.
+        Filters candidate UUIDs by get_process_role() and terminates matching
+        processes asynchronously for parallel shutdown within the role.
 
         Args:
             role: Process role to match (e.g., "application", "controller")
@@ -300,7 +366,63 @@ class ProcessLifetimeManager(ABC):
             Dictionary mapping terminated process UUIDs to their exit statuses.
             Only includes processes matching the specified role.
         """
-        pass
+        self.log.debug(f"process_timeouts: {process_timeouts}")
+        if process_timeouts is None:
+            process_timeouts = {}
+
+        uuids_to_kill = []
+        for uuid in candidate_uuids:
+            if self.get_process_role(uuid) != role:
+                continue
+            uuids_to_kill.append(uuid)
+            process_timeouts.setdefault(uuid, self.DEFAULT_TIMEOUT_FOR_KILLING_PROCESS)
+
+        if not uuids_to_kill:
+            return {}
+
+        self.log.info(f"Killing {len(uuids_to_kill)} process(es) with role '{role}'")
+
+        return self._kill_processes_concurrently(
+            uuids_to_kill,
+            process_timeouts,
+            context=f"termination with role '{role}'",
+        )
+
+    def _kill_processes_concurrently(
+        self,
+        uuids: List[str],
+        process_timeouts: Dict[str, float],
+        context: str,
+    ) -> Dict[str, Optional[ExitStatus]]:
+        """
+        Call kill_process() for every UUID in parallel and collect the results.
+
+        Args:
+            uuids: Process UUIDs to terminate (non-empty)
+            process_timeouts: Timeout in seconds for each UUID
+            context: Description used in error messages
+
+        Returns:
+            Dictionary mapping process UUIDs to their exit statuses; None for
+            processes whose kill_process() raised.
+        """
+        exit_statuses: Dict[str, Optional[ExitStatus]] = {}
+
+        with ThreadPoolExecutor(max_workers=len(uuids)) as executor:
+            future_to_uuid = {
+                executor.submit(self.kill_process, uuid, process_timeouts[uuid]): uuid
+                for uuid in uuids
+            }
+
+            for future in as_completed(future_to_uuid):
+                uuid = future_to_uuid[future]
+                try:
+                    exit_statuses[uuid] = future.result()
+                except Exception as e:
+                    self.log.error(f"Error during {context} of process {uuid}: {e}")
+                    exit_statuses[uuid] = None
+
+        return exit_statuses
 
     @abstractmethod
     def get_process_stdout(self, uuid: str) -> Optional[str]:
