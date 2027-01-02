@@ -8549,13 +8549,13 @@ including the remote process ID for signal delivery.</p>
     <div class="doc doc-contents ">
 
         <p>Determines the role of a process based on its tree_id and executable type.</p>
-<div class="language-text highlight"><pre><span></span><code>- empty tree_id                             -&gt; "unknown"
-- is_controller + tree_id == "0"            -&gt; "root-controller"
-- is_controller + tree_id starts with "0."  -&gt; "segment-controller"
-- is_controller + otherwise                 -&gt; "infrastructure-applications"
-- not controller + tree_id starts with "0." -&gt; "application"
-- not controller + otherwise                -&gt; "infrastructure-applications"
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>- empty tree_id                             -&gt; "unknown"
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>- is_controller + tree_id == "0"            -&gt; "root-controller"
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>- is_controller + tree_id starts with "0."  -&gt; "segment-controller"
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>- is_controller + otherwise                 -&gt; "infrastructure-applications"
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>- not controller + tree_id starts with "0." -&gt; "application"
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>- not controller + otherwise                -&gt; "infrastructure-applications"
+</span></code></pre></div>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
